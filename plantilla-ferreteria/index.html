@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferretería</title>
+<meta name="description" content="Ferretería de barrio: herramientas, tornillería, fontanería, electricidad, pintura y servicios como copia de llaves y corte de madera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN DE LA FERRETERÍA
+   Para personalizar la web para un cliente, cambia SOLO este bloque.
+   ===================================================================== */
+const CONFIG = {
+  nombre: "Ferretería El Tornillo",
+  eslogan: "Lo que necesitas para arreglarlo, hoy.",
+  descripcion: "Ferretería de barrio con miles de referencias y consejo de verdad. Si no sabes cómo se llama la pieza, tráela o mándanos una foto: nosotros te la encontramos.",
+  desde: 1987,                       // año de apertura
+  telefono: "+34 600 000 000",
+  whatsapp: "34600000000",           // sin + ni espacios
+  email: "hola@ferreteriaeltornillo.es",
+  direccion: "Calle del Ejemplo, 12",
+  ciudad: "28000 Madrid",
+  parking: "Aparcamiento fácil en la puerta",
+
+  colores: {
+    acento: "#F26A1B",               // color principal (botones, detalles)
+    oscuro: "#1B1D20"                // fondos oscuros
+  },
+
+  // Horario: lista de tramos [apertura, cierre]. Vacío = cerrado.
+  horario: {
+    lunes:     [["09:00", "14:00"], ["17:00", "20:30"]],
+    martes:    [["09:00", "14:00"], ["17:00", "20:30"]],
+    miercoles: [["09:00", "14:00"], ["17:00", "20:30"]],
+    jueves:    [["09:00", "14:00"], ["17:00", "20:30"]],
+    viernes:   [["09:00", "14:00"], ["17:00", "20:30"]],
+    sabado:    [["09:30", "14:00"]],
+    domingo:   []
+  },
+
+  // Cifras de confianza (deja la lista vacía para ocultarlas)
+  cifras: [
+    { valor: "+12.000", texto: "referencias en tienda" },
+    { valor: "24 h",    texto: "para encargos especiales" },
+    { valor: "5 min",   texto: "una copia de llave" }
+  ],
+
+  // "¿Qué necesitas hoy?": problemas habituales del cliente
+  necesidades: [
+    { icono: "gota",   titulo: "Tengo una fuga",          texto: "Grifos, latiguillos, juntas, sifones y cinta de teflón. Te decimos qué pieza es." },
+    { icono: "llave",  titulo: "Necesito una copia",      texto: "Llaves planas, de seguridad y mandos de garaje. Al momento." },
+    { icono: "rodillo",titulo: "Voy a pintar",            texto: "Te preparamos el color a medida y te llevas todo lo necesario en una sola visita." },
+    { icono: "rayo",   titulo: "Se ha fundido algo",      texto: "Bombillas, enchufes, interruptores, cables y regletas para salir del paso." },
+    { icono: "taladro",titulo: "Quiero colgar algo",      texto: "Tacos y tornillos según tu pared: ladrillo, pladur u hormigón. Sin agujeros de más." },
+    { icono: "candado",titulo: "Mejorar la seguridad",    texto: "Bombines antibumping, cerrojos, candados y cerraduras para puertas y trasteros." }
+  ],
+
+  // Servicios en tienda (precio opcional: deja "" para no mostrarlo)
+  servicios: [
+    { icono: "llave",   titulo: "Copia de llaves",        precio: "desde 2,50 €", texto: "Planas, de seguridad y de coche." },
+    { icono: "tijera",  titulo: "Corte de madera",        precio: "desde 0,50 € el corte", texto: "Tableros y listones a tu medida." },
+    { icono: "rodillo", titulo: "Pintura a medida",       precio: "", texto: "Mezclamos el color exacto que buscas." },
+    { icono: "afilar",  titulo: "Afilado",                precio: "desde 3 €", texto: "Cuchillos, tijeras y herramientas de jardín." },
+    { icono: "camion",  titulo: "Entrega a domicilio",    precio: "", texto: "Para pedidos grandes y profesionales de la zona." },
+    { icono: "caja",    titulo: "Encargos",               precio: "", texto: "¿No lo tenemos? Te lo pedimos para mañana." }
+  ],
+
+  // Secciones de la tienda (pasillos)
+  categorias: [
+    { icono: "martillo", titulo: "Herramientas",       texto: "Manual y eléctrica" },
+    { icono: "tuerca",   titulo: "Tornillería",        texto: "A granel y en caja" },
+    { icono: "gota",     titulo: "Fontanería",         texto: "Grifería y accesorios" },
+    { icono: "rayo",     titulo: "Electricidad",       texto: "Iluminación y material" },
+    { icono: "rodillo",  titulo: "Pintura",            texto: "Interior, exterior y útiles" },
+    { icono: "hoja",     titulo: "Jardín",             texto: "Riego y herramientas" },
+    { icono: "candado",  titulo: "Cerrajería",         texto: "Bombines y cerrojos" },
+    { icono: "casa",     titulo: "Hogar y menaje",     texto: "Orden, limpieza y cocina" }
+  ],
+
+  // Marcas con las que trabaja la tienda (deja la lista vacía para ocultar)
+  marcas: ["Bosch", "Makita", "Stanley", "Bellota", "Titan", "Fischer", "Pattex", "Tesa"],
+
+  redes: {
+    instagram: "",                   // ej: "https://instagram.com/tuferreteria"
+    facebook: ""
+  }
+};
+</script>
+
+<style>
+:root {
+  --accent: #F26A1B;
+  --dark: #1B1D20;
+  --dark-2: #25282C;
+  --paper: #F5F2EC;
+  --card: #FFFFFF;
+  --ink: #1B1D20;
+  --ink-2: #555A62;
+  --ink-3: #8A8F96;
+  --line: #E2DDD3;
+  --ok: #1E9E5A;
+  --closed: #D23C3C;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20,20,20,.05), 0 8px 24px -12px rgba(20,20,20,.18);
+  --wrap: 1180px;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-spacing: .2px; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 22px; border-radius: 10px;
+  font-family: var(--body); font-weight: 700; font-size: 16px;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn .icon { width: 20px; height: 20px; }
+.btn-accent { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -10px var(--accent); }
+.btn-ghost { border-color: rgba(255,255,255,.28); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.btn-dark { background: var(--dark); color: #fff; }
+
+/* ---------- Barra superior ---------- */
+.topbar { background: var(--dark); color: #C9CCD1; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 38px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(30,158,90,.2); }
+.status.closed .dot { background: var(--closed); box-shadow: 0 0 0 4px rgba(210,60,60,.2); }
+.topbar-right { display: flex; gap: 22px; }
+.topbar-right a:hover { color: #fff; }
+
+/* ---------- Cabecera ---------- */
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(27,29,32,.94); backdrop-filter: blur(10px);
+  color: #fff;
+}
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 42px; height: 42px; border-radius: 10px; background: var(--accent);
+  display: grid; place-items: center; color: #fff;
+}
+.logo-mark .icon { width: 24px; height: 24px; stroke-width: 2.2; }
+.logo-name { font-family: var(--display); font-weight: 800; font-size: 25px; text-transform: uppercase; letter-spacing: .5px; line-height: 1; }
+.logo-name small { display: block; font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #9BA0A7; margin-top: 4px; }
+nav.main { display: flex; align-items: center; gap: 30px; font-weight: 600; font-size: 15px; }
+nav.main a:not(.btn) { color: #D3D6DA; position: relative; padding: 6px 0; }
+nav.main a:not(.btn):hover { color: #fff; }
+nav.main a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--accent); transition: right .2s; }
+nav.main a:not(.btn):hover::after { right: 0; }
+nav.main .btn { padding: 10px 16px; font-size: 15px; }
+.menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background-color: var(--dark);
+  /* tablero perforado de ferretería */
+  background-image: radial-gradient(circle at center, rgba(255,255,255,.075) 2px, transparent 2.6px);
+  background-size: 26px 26px;
+  color: #fff;
+  padding: 84px 0 96px;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(0,0,0,0) 0%, var(--dark) 85%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .9fr; gap: 56px; align-items: center; }
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent);
+}
+.tag::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.hero h1 { font-size: clamp(46px, 7vw, 84px); font-weight: 800; text-transform: uppercase; margin: 18px 0 22px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { font-size: 19px; color: #C5C9CE; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 38px; font-size: 15px; color: #AEB3B9; }
+.hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-facts .icon { width: 18px; height: 18px; color: var(--accent); }
+
+/* Tarjeta tipo etiqueta colgada */
+.photo-card {
+  position: relative; background: var(--paper); color: var(--ink);
+  border-radius: 18px; padding: 30px 28px 26px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+  transform: rotate(1.2deg);
+}
+.photo-card::before { /* agujero de la etiqueta */
+  content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--dark); box-shadow: inset 0 2px 3px rgba(0,0,0,.5);
+}
+.photo-card .ico-big {
+  width: 58px; height: 58px; border-radius: 14px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; margin: 14px 0 18px;
+}
+.photo-card .ico-big .icon { width: 30px; height: 30px; }
+.photo-card h3 { font-size: 32px; font-weight: 800; text-transform: uppercase; }
+.photo-card p { color: var(--ink-2); margin: 10px 0 22px; font-size: 16px; }
+.photo-card .btn { width: 100%; }
+.photo-card .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+.photo-card .steps div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.photo-card .steps b { display: block; font-family: var(--display); font-size: 22px; color: var(--accent); }
+.today { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2); }
+.today strong { color: var(--ink); }
+
+/* ---------- Cinta métrica (separador) ---------- */
+.tape {
+  height: 34px; background-color: #F5C518;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.75) 0 2px, transparent 2px 60px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 1px, transparent 1px 12px);
+  background-size: 100% 16px, 100% 8px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 0;
+  border-top: 1px solid rgba(0,0,0,.2); border-bottom: 1px solid rgba(0,0,0,.2);
+  position: relative; overflow: hidden;
+}
+.tape span {
+  position: absolute; bottom: 4px; left: 0; right: 0;
+  display: flex; font-family: var(--display); font-weight: 700; font-size: 13px; color: rgba(0,0,0,.8);
+}
+.tape span i { font-style: normal; width: 60px; flex-shrink: 0; padding-left: 4px; }
+
+/* ---------- Secciones ---------- */
+section { padding: 96px 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(38px, 5vw, 58px); font-weight: 800; text-transform: uppercase; margin-top: 12px; }
+.sec-head p { color: var(--ink-2); max-width: 430px; }
+
+/* ¿Qué necesitas hoy? */
+.needs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.need {
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.need:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
+.need-top { display: flex; align-items: center; gap: 14px; }
+.need .ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 12%, white); color: var(--accent); }
+.need h3 { font-size: 26px; font-weight: 700; }
+.need p { color: var(--ink-2); font-size: 16px; flex: 1; }
+.need .ask { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); font-size: 15px; }
+.need .ask .icon { width: 18px; height: 18px; transition: transform .2s; }
+.need:hover .ask { color: var(--accent); }
+.need:hover .ask .icon { transform: translateX(4px); }
+
+/* Servicios */
+.services-sec { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.service { padding: 30px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; gap: 18px; align-items: flex-start; }
+.service .ic { color: var(--accent); margin-top: 4px; }
+.service .ic .icon { width: 30px; height: 30px; }
+.service h3 { font-size: 24px; font-weight: 700; }
+.service p { color: var(--ink-2); font-size: 16px; margin-top: 4px; }
+.price { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; background: var(--dark); color: #fff; }
+
+/* Pasillos */
+.aisles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.aisle {
+  position: relative; background: var(--dark); color: #fff; border-radius: var(--radius);
+  padding: 22px 22px 24px; overflow: hidden; min-height: 170px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform .2s;
+}
+.aisle:hover { transform: translateY(-3px); }
+.aisle::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.06) 1.6px, transparent 2px);
+  background-size: 18px 18px;
+}
+.aisle > * { position: relative; }
+.aisle .num { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 2px; color: #8E949B; display: flex; justify-content: space-between; align-items: center; }
+.aisle .num .icon { color: var(--accent); width: 28px; height: 28px; }
+.aisle h3 { font-size: 28px; font-weight: 800; text-transform: uppercase; }
+.aisle p { color: #A9AEB5; font-size: 15px; margin-top: 2px; }
+.aisle:hover { box-shadow: inset 0 -4px 0 var(--accent); }
+
+.brands { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; align-items: center; }
+.brands .lbl { font-size: 14px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 1.5px; margin-right: 8px; }
+.brands span:not(.lbl) { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .5px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink-2); }
+
+/* Por qué nosotros */
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.why-list { display: grid; gap: 22px; margin-top: 30px; }
+.why-item { display: flex; gap: 16px; }
+.why-item .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--dark); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
+.why-item .ic .icon { width: 22px; height: 22px; }
+.why-item h3 { font-family: var(--body); font-size: 18px; font-weight: 700; line-height: 1.3; }
+.why-item p { color: var(--ink-2); font-size: 16px; margin-top: 2px; }
+.stats { display: grid; gap: 14px; }
+.stat { display: flex; align-items: baseline; gap: 18px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 22px 26px; }
+.stat b { font-family: var(--display); font-size: 54px; font-weight: 800; line-height: 1; min-width: 150px; }
+.stat span { color: var(--ink-2); font-weight: 600; }
+
+/* Visítanos */
+.visit-sec { background: var(--dark); color: #fff; }
+.visit-sec .sec-head p { color: #AEB3B9; }
+.visit { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+.panel { background: var(--dark-2); border: 1px solid rgba(255,255,255,.07); border-radius: 18px; padding: 30px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+.hours td { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.hours td:last-child { text-align: right; color: #C9CCD1; }
+.hours tr.is-today td { color: #fff; font-weight: 700; }
+.hours tr.is-today td:first-child::after { content: "HOY"; margin-left: 10px; font-size: 11px; letter-spacing: 1px; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 4px; vertical-align: 2px; }
+.hours .cl { color: #E0716F !important; }
+.panel .status { font-size: 15px; margin-bottom: 18px; }
+.contact-lines { display: grid; gap: 16px; margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+.contact-lines a, .contact-lines div { display: flex; gap: 14px; align-items: flex-start; color: #D3D6DA; }
+.contact-lines .icon { color: var(--accent); margin-top: 2px; }
+.contact-lines a:hover { color: #fff; }
+.contact-lines small { display: block; color: #8E949B; font-size: 14px; }
+.map { border-radius: 18px; overflow: hidden; min-height: 420px; background: var(--dark-2); border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; }
+.map iframe { flex: 1; width: 100%; border: 0; min-height: 360px; filter: grayscale(.35) contrast(1.05); }
+.map .map-foot { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.map .map-foot span { color: #AEB3B9; font-size: 15px; }
+
+/* CTA final */
+.cta { background: var(--accent); color: #fff; padding: 70px 0; }
+.cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.cta h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; text-transform: uppercase; max-width: 720px; }
+.cta p { margin-top: 10px; font-size: 18px; opacity: .92; }
+.cta .btn-dark:hover { background: #000; }
+
+/* Pie */
+footer { background: #121315; color: #8E949B; padding: 56px 0 30px; font-size: 15px; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.07); }
+footer h4 { color: #fff; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 14px; }
+footer .logo-name { color: #fff; }
+footer p { margin-top: 14px; max-width: 340px; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+footer a:hover { color: #fff; }
+.copy { padding-top: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+
+/* WhatsApp flotante + barra móvil */
+.fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff;
+  display: grid; place-items: center; box-shadow: 0 12px 28px -8px rgba(0,0,0,.45);
+  transition: transform .2s;
+}
+.fab:hover { transform: scale(1.07); }
+.fab .icon { width: 28px; height: 28px; }
+.mobile-bar { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero .wrap, .why, .visit { grid-template-columns: 1fr; }
+  .hero { padding: 60px 0 70px; }
+  .photo-card { transform: none; max-width: 520px; }
+  .needs, .services { grid-template-columns: repeat(2, 1fr); }
+  .aisles { grid-template-columns: repeat(2, 1fr); }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .foot > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; padding-bottom: 72px; }
+  .wrap { padding: 0 16px; }
+  section { padding: 68px 0; }
+  .topbar-right a.hide-sm { display: none; }
+  .menu-toggle { display: block; }
+  nav.main {
+    position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--dark); padding: 8px 16px 18px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: none;
+  }
+  nav.main.open { display: flex; }
+  nav.main a:not(.btn) { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  nav.main .btn { margin-top: 14px; }
+  .needs, .services { grid-template-columns: 1fr; }
+  .service { padding: 24px 20px; }
+  .aisle { min-height: 140px; padding: 18px; }
+  .aisle h3 { font-size: 23px; }
+  .stat b { font-size: 42px; min-width: 110px; }
+  .panel { padding: 22px; }
+  .foot { grid-template-columns: 1fr; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .fab { display: none; }
+  .mobile-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,.1);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-bar a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #D3D6DA; font-size: 12px; font-weight: 600; padding: 6px 0; border-radius: 10px; }
+  .mobile-bar a .icon { width: 22px; height: 22px; }
+  .mobile-bar a.main-act { background: var(--accent); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tuerca" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.25v9.5L12 21.5l-8.5-4.75v-9.5z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5"/><path d="m11 12 9.5-9.5"/><path d="m16 7 3 3"/><path d="m18.5 4.5 2.5 2.5"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 21.5a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 12.5 5 14.5a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-rodillo" viewBox="0 0 24 24"><rect x="2.5" y="3" width="15" height="6" rx="2"/><path d="M17.5 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7.5a2 2 0 0 0-2 2v1"/><rect x="8" y="15" width="4" height="6.5" rx="1"/></symbol>
+    <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 3.5 13.5H12l-1 8.5 9.5-11.5H12z"/></symbol>
+    <symbol id="i-taladro" viewBox="0 0 24 24"><path d="M3 6h11a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H3z"/><path d="M16 9h5"/><path d="M7 12l-1.5 8h4.5l1-8"/><path d="M3 6v6"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2.5"/></symbol>
+    <symbol id="i-tijera" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="m14.5 14.5 5.5 5.5"/><path d="M8.1 8.1 12 12"/></symbol>
+    <symbol id="i-afilar" viewBox="0 0 24 24"><path d="M3 21 14.5 9.5"/><path d="M14.5 9.5 19 5l1.5 1.5c1 1 1 2.5 0 3.5L16 14.5z"/><path d="M5 15l4 4"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M14 17.5V6a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 6v10.5a1 1 0 0 0 1 1h1.5"/><path d="M15 17.5H9"/><path d="M19.5 17.5H21a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="17.5" r="2"/><circle cx="7" cy="17.5" r="2"/></symbol>
+    <symbol id="i-caja" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></symbol>
+    <symbol id="i-martillo" viewBox="0 0 24 24"><path d="m14 12-8.5 8.5a2.1 2.1 0 0 1-3-3L11 9"/><path d="M17.6 15 22 10.6"/><path d="m20.9 11.7-2-2a2 2 0 0 1-.6-1.4V7.1l-2.3-1.2A6 6 0 0 0 13.3 5.3H11l1 1.3a3 3 0 0 1 .2 3.1L11 12l3 3 2-.9"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9.5 21.5V14h5v7.5"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><path d="M14.5 4h-5L7.5 6.5H4.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-ruta" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 20.5 4.4 16A8.6 8.6 0 0 1 3.5 12 8.5 8.5 0 1 1 12 20.5a8.6 8.6 0 0 1-4-1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="status" data-status><span class="dot"></span><span data-status-text>Comprobando horario…</span></span>
+    <div class="topbar-right">
+      <a class="hide-sm" data-href="mapa" target="_blank" rel="noopener" data-text="direccionCorta"></a>
+      <a data-href="tel" data-text="telefono"></a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Inicio">
+      <span class="logo-mark"><svg class="icon"><use href="#i-tuerca"/></svg></span>
+      <span class="logo-name"><span data-text="nombre"></span><small data-text="desdeTexto"></small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <nav class="main">
+      <a href="#necesidades">¿Qué necesitas?</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#productos">Productos</a>
+      <a href="#visitanos">Horario y ubicación</a>
+      <a class="btn btn-accent" data-href="tel"><svg class="icon"><use href="#i-tel"/></svg>Llamar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Ferretería de barrio</span>
+        <h1 data-html="esloganHtml"></h1>
+        <p class="lead" data-text="descripcion"></p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" data-href="wa-foto" target="_blank" rel="noopener"><svg class="icon"><use href="#i-camara"/></svg>Mándanos una foto</a>
+          <a class="btn btn-ghost" data-href="ruta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ruta"/></svg>Cómo llegar</a>
+        </div>
+        <div class="hero-facts">
+          <span><svg class="icon"><use href="#i-persona"/></svg>Atención personal</span>
+          <span><svg class="icon"><use href="#i-caja"/></svg>Encargos en 24 h</span>
+          <span data-if="parking"><svg class="icon"><use href="#i-parking"/></svg><span data-text="parking"></span></span>
+        </div>
+      </div>
+
+      <aside class="photo-card">
+        <div class="ico-big"><svg class="icon"><use href="#i-camara"/></svg></div>
+        <h3>¿No sabes cómo se llama la pieza?</h3>
+        <p>Hazle una foto y envíanosla por WhatsApp. Te decimos si la tenemos y te la guardamos.</p>
+        <div class="steps">
+          <div><b>1</b>Haz la foto</div>
+          <div><b>2</b>Envíala</div>
+          <div><b>3</b>Pasa a recogerla</div>
+        </div>
+        <a class="btn btn-dark" data-href="wa-foto" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Enviar foto por WhatsApp</a>
+        <div class="today"><span>Hoy</span><strong data-today></strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true"><span data-tape></span></div>
+
+  <!-- NECESIDADES -->
+  <section id="necesidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Empieza por aquí</span>
+          <h2>¿Qué necesitas hoy?</h2>
+        </div>
+        <p>Cuéntanos el problema y te decimos qué te hace falta. Sin tecnicismos y sin comprar de más.</p>
+      </div>
+      <div class="needs" data-list="necesidades"></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="services-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag">En el mostrador</span>
+          <h2>Servicios en tienda</h2>
+        </div>
+        <p>Lo que no encuentras en una gran superficie: te lo hacemos al momento y con cuidado.</p>
+      </div>
+      <div class="services" data-list="servicios"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Nuestros pasillos</span>
+          <h2>Todo en un sitio</h2>
+        </div>
+        <p>Desde un tornillo suelto hasta la herramienta para toda la vida. Y si no está, te lo pedimos.</p>
+      </div>
+      <div class="aisles" data-list="categorias"></div>
+      <div class="brands" data-list="marcas"></div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ -->
+  <section class="services-sec" id="por-que">
+    <div class="wrap why">
+      <div>
+        <span class="tag">Por qué venir</span>
+        <div class="sec-head" style="margin-bottom:0"><h2>Consejo de verdad, cerca de casa</h2></div>
+        <div class="why-list">
+          <div class="why-item"><span class="ic"><svg class="icon"><use href="#i-persona"/></svg></span><div><h3>Te atiende alguien que sabe</h3><p>Te explicamos cómo hacerlo y qué necesitas, aunque sea para un arreglo pequeño.</p></div></div>
+          <div class="why-item"><span class="ic"><svg class="icon"><use href="#i-tuerca"/></svg></span><div><h3>Compra solo lo que necesitas</h3><p>Tornillería a granel y piezas sueltas. Nada de blísters de 50 cuando necesitas 4.</p></div></div>
+          <div class="why-item"><span class="ic"><svg class="icon"><use href="#i-check"/></svg></span><div><h3>Calidad que dura</h3><p>Trabajamos con marcas fiables y te decimos con sinceridad qué merece la pena.</p></div></div>
+        </div>
+      </div>
+      <div class="stats" data-list="cifras"></div>
+    </div>
+  </section>
+
+  <!-- VISÍTANOS -->
+  <section id="visitanos" class="visit-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Te esperamos</span>
+          <h2>Horario y ubicación</h2>
+        </div>
+        <p>Pásate por la tienda o llámanos antes para confirmar que tenemos lo que buscas.</p>
+      </div>
+      <div class="visit">
+        <div class="panel">
+          <span class="status" data-status><span class="dot"></span><span data-status-text></span></span>
+          <table class="hours"><tbody data-hours></tbody></table>
+          <div class="contact-lines">
+            <a data-href="mapa" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span><span data-text="direccion"></span><small data-text="ciudad"></small></span></a>
+            <a data-href="tel"><svg class="icon"><use href="#i-tel"/></svg><span><span data-text="telefono"></span><small>Llámanos sin compromiso</small></span></a>
+            <a data-href="wa" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>WhatsApp<small>Consultas, fotos de piezas y encargos</small></span></a>
+            <a data-href="mail" data-if="email"><svg class="icon"><use href="#i-mail"/></svg><span><span data-text="email"></span><small>Presupuestos para profesionales</small></span></a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe data-map title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-foot">
+            <span data-text="direccionCorta"></span>
+            <a class="btn btn-accent" data-href="ruta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ruta"/></svg>Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2>Trae la pieza rota. Sales con la buena.</h2>
+        <p>O mándanos una foto y te la tenemos preparada.</p>
+      </div>
+      <a class="btn btn-dark" data-href="wa-foto" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Escribir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">
+          <span class="logo-mark"><svg class="icon"><use href="#i-tuerca"/></svg></span>
+          <span class="logo-name"><span data-text="nombre"></span><small data-text="desdeTexto"></small></span>
+        </div>
+        <p data-text="descripcion"></p>
+      </div>
+      <div>
+        <h4>Visítanos</h4>
+        <ul>
+          <li data-text="direccion"></li>
+          <li data-text="ciudad"></li>
+          <li><a data-href="tel" data-text="telefono"></a></li>
+          <li data-if="email"><a data-href="mail" data-text="email"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>La tienda</h4>
+        <ul>
+          <li><a href="#necesidades">¿Qué necesitas?</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#visitanos">Horario</a></li>
+          <li data-if="instagram"><a data-href="instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li data-if="facebook"><a data-href="facebook" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span data-year></span> <span data-text="nombre"></span>. Todos los derechos reservados.</span>
+      <span>Aviso legal · Privacidad · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" data-href="wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
+
+<nav class="mobile-bar" aria-label="Acciones rápidas">
+  <a data-href="tel"><svg class="icon"><use href="#i-tel"/></svg>Llamar</a>
+  <a class="main-act" data-href="wa-foto" target="_blank" rel="noopener"><svg class="icon"><use href="#i-camara"/></svg>Enviar foto</a>
+  <a data-href="ruta" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ruta"/></svg>Cómo llegar</a>
+</nav>
+
+<script>
+(function () {
+  const C = CONFIG;
+  const $$ = (s, el = document) => el.querySelectorAll(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const icon = n => `<svg class="icon"><use href="#i-${n}"/></svg>`;
+  const wa = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const fullAddr = `${C.direccion}, ${C.ciudad}`;
+
+  // Colores
+  document.documentElement.style.setProperty("--accent", C.colores.acento);
+  document.documentElement.style.setProperty("--dark", C.colores.oscuro);
+  document.title = `${C.nombre} · Ferretería en ${C.ciudad.replace(/^\d+\s*/, "")}`;
+
+  // Textos
+  const words = C.eslogan.trim().split(" ");
+  const textos = {
+    ...C,
+    direccionCorta: fullAddr,
+    desdeTexto: C.desde ? `Ferretería · desde ${C.desde}` : "Ferretería",
+    esloganHtml: words.length > 2
+      ? esc(words.slice(0, -2).join(" ")) + " <em>" + esc(words.slice(-2).join(" ")) + "</em>"
+      : esc(C.eslogan)
+  };
+  $$("[data-text]").forEach(el => el.textContent = textos[el.dataset.text] ?? "");
+  $$("[data-html]").forEach(el => el.innerHTML = textos[el.dataset.html] ?? "");
+  $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+
+  // Enlaces
+  const links = {
+    tel: "tel:" + C.telefono.replace(/\s/g, ""),
+    mail: "mailto:" + C.email,
+    wa: wa(`Hola, ${C.nombre}. Tengo una consulta:`),
+    "wa-foto": wa(`Hola, ${C.nombre}. Os mando una foto de la pieza que necesito:`),
+    mapa: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${C.nombre}, ${fullAddr}`),
+    ruta: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fullAddr),
+    instagram: C.redes.instagram,
+    facebook: C.redes.facebook
+  };
+  $$("[data-href]").forEach(el => el.href = links[el.dataset.href]);
+  const flags = { parking: C.parking, email: C.email, instagram: C.redes.instagram, facebook: C.redes.facebook };
+  $$("[data-if]").forEach(el => { if (!flags[el.dataset.if]) el.remove(); });
+  $$("[data-map]").forEach(el => el.src = "https://www.google.com/maps?q=" + encodeURIComponent(fullAddr) + "&output=embed");
+
+  // Listas
+  const render = {
+    necesidades: n => `
+      <a class="need" href="${wa(`Hola, ${C.nombre}. ${n.titulo}: `)}" target="_blank" rel="noopener">
+        <div class="need-top"><span class="ic">${icon(n.icono)}</span><h3>${esc(n.titulo)}</h3></div>
+        <p>${esc(n.texto)}</p>
+        <span class="ask">Pregúntanos ${icon("flecha")}</span>
+      </a>`,
+    servicios: s => `
+      <div class="service">
+        <span class="ic">${icon(s.icono)}</span>
+        <div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p>${s.precio ? `<span class="price">${esc(s.precio)}</span>` : ""}</div>
+      </div>`,
+    categorias: (c, i) => `
+      <div class="aisle">
+        <span class="num">PASILLO ${String(i + 1).padStart(2, "0")} ${icon(c.icono)}</span>
+        <div><h3>${esc(c.titulo)}</h3><p>${esc(c.texto)}</p></div>
+      </div>`,
+    cifras: c => `<div class="stat"><b>${esc(c.valor)}</b><span>${esc(c.texto)}</span></div>`,
+    marcas: m => `<span>${esc(m)}</span>`
+  };
+  $$("[data-list]").forEach(el => {
+    const key = el.dataset.list, items = C[key] || [];
+    if (!items.length) { el.remove(); return; }
+    el.innerHTML = (key === "marcas" ? '<span class="lbl">Marcas</span>' : "") + items.map(render[key]).join("");
+  });
+
+  // Cinta métrica
+  const tape = document.querySelector("[data-tape]");
+  if (tape) tape.innerHTML = Array.from({ length: 60 }, (_, i) => `<i>${i * 10 || ""}</i>`).join("");
+
+  // Horario y estado abierto/cerrado
+  const dias = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+  const nombres = { lunes: "Lunes", martes: "Martes", miercoles: "Miércoles", jueves: "Jueves", viernes: "Viernes", sabado: "Sábado", domingo: "Domingo" };
+  const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const fmt = tramos => tramos.length ? tramos.map(t => `${t[0]} – ${t[1]}`).join(" · ") : "Cerrado";
+
+  const now = new Date();
+  const hoy = dias[now.getDay()];
+  const ahora = now.getHours() * 60 + now.getMinutes();
+
+  const tbody = document.querySelector("[data-hours]");
+  if (tbody) tbody.innerHTML = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"].map(d => {
+    const t = C.horario[d] || [];
+    return `<tr class="${d === hoy ? "is-today" : ""}"><td>${nombres[d]}</td><td class="${t.length ? "" : "cl"}">${fmt(t)}</td></tr>`;
+  }).join("");
+
+  $$("[data-today]").forEach(el => el.textContent = fmt(C.horario[hoy] || []));
+
+  let abierto = false, texto = "";
+  const tramoActual = (C.horario[hoy] || []).find(t => ahora >= mins(t[0]) && ahora < mins(t[1]));
+  if (tramoActual) {
+    abierto = true;
+    texto = `Abierto ahora · cierra a las ${tramoActual[1]}`;
+  } else {
+    const luego = (C.horario[hoy] || []).find(t => mins(t[0]) > ahora);
+    if (luego) texto = `Cerrado · abre hoy a las ${luego[0]}`;
+    else {
+      for (let i = 1; i <= 7; i++) {
+        const d = dias[(now.getDay() + i) % 7], t = C.horario[d] || [];
+        if (t.length) { texto = `Cerrado · abre ${i === 1 ? "mañana" : "el " + nombres[d].toLowerCase()} a las ${t[0][0]}`; break; }
+      }
+    }
+  }
+  $$("[data-status]").forEach(el => el.classList.toggle("closed", !abierto));
+  $$("[data-status-text]").forEach(el => el.textContent = texto || "Consulta nuestro horario");
+
+  // Menú móvil
+  const toggle = document.querySelector(".menu-toggle"), nav = document.querySelector("nav.main");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  $$("a", nav).forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }));
+})();
+</script>
+</body>
+</html>
