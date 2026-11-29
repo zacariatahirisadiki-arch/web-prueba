@@ -3,530 +3,397 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carnicería Al Baraka | Carne Halal</title>
-  <meta name="description" content="Carnicería Al Baraka: carne halal fresca y de calidad. Cordero, ternera, pollo y más. Pide por WhatsApp.">
+  <title>Carnicería Al Baraka | Carne halal en Madrid</title>
+  <meta name="description" content="Carnicería Al Baraka: carne halal certificada, cortada al momento en Calle Mayor 25, Madrid. Cordero, ternera, pollo, merguez y pinchos. Pide por WhatsApp y recoge sin esperas.">
+  <meta name="theme-color" content="#120c0a">
+  <meta property="og:title" content="Carnicería Al Baraka · Carne halal en Madrid">
+  <meta property="og:description" content="Carne halal certificada, cortada al momento. Pide por WhatsApp y recoge sin esperas.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120c0a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d8a25a' font-family='serif'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --verde: #1f3d2b;
-      --verde-oscuro: #142a1d;
-      --verde-claro: #2e5a3f;
-      --crema: #f5efe1;
-      --crema-oscuro: #e8dcc2;
-      --dorado: #c9a45c;
-      --texto: #1c1c1c;
-      --whatsapp: #25d366;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--crema);
-      color: var(--texto);
-      line-height: 1.6;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
-
-    .contenedor { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-    /* ---------- Navegación ---------- */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--verde-oscuro);
-      box-shadow: 0 2px 10px rgba(0,0,0,.2);
-    }
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px;
-    }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem; color: var(--crema); font-weight: 700;
-    }
-    .logo span { color: var(--dorado); }
-    .menu { display: flex; gap: 28px; list-style: none; }
-    .menu a {
-      color: var(--crema); font-weight: 500; font-size: .95rem;
-      transition: color .2s;
-    }
-    .menu a:hover { color: var(--dorado); }
-    .menu-toggle {
-      display: none; background: none; border: none; cursor: pointer;
-      width: 40px; height: 40px; padding: 8px;
-    }
-    .menu-toggle span {
-      display: block; height: 2px; background: var(--crema);
-      margin: 5px 0; transition: .3s;
-    }
-
-    /* ---------- Portada ---------- */
-    .portada {
-      min-height: calc(100vh - 64px);
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; color: var(--crema);
-      background:
-        linear-gradient(rgba(20,42,29,.82), rgba(20,42,29,.9)),
-        radial-gradient(circle at 20% 20%, var(--verde-claro), var(--verde-oscuro));
-      padding: 60px 20px;
-      position: relative; overflow: hidden;
-    }
-    .portada::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(201,164,92,.12) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-    .portada-contenido { position: relative; max-width: 720px; }
-    .sello {
-      display: inline-block;
-      border: 1px solid var(--dorado); color: var(--dorado);
-      padding: 6px 18px; border-radius: 50px;
-      font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    .arabe {
-      font-size: 2rem; color: var(--dorado); margin-bottom: 6px;
-      font-family: serif;
-    }
-    .portada h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 7vw, 4.4rem);
-      line-height: 1.1; margin-bottom: 18px;
-    }
-    .portada p {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--crema-oscuro); margin-bottom: 34px;
-    }
-    .botones { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 15px 30px; border-radius: 50px;
-      font-weight: 600; font-size: 1rem;
-      transition: transform .2s, box-shadow .2s, background .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-whatsapp {
-      background: var(--whatsapp); color: #fff;
-      box-shadow: 0 6px 20px rgba(37,211,102,.35);
-    }
-    .btn-whatsapp:hover { box-shadow: 0 10px 26px rgba(37,211,102,.5); }
-    .btn-borde { border: 2px solid var(--crema); color: var(--crema); }
-    .btn-borde:hover { background: var(--crema); color: var(--verde-oscuro); }
-    .btn svg { width: 22px; height: 22px; fill: currentColor; }
-
-    /* ---------- Secciones ---------- */
-    section { padding: 80px 0; }
-    .titulo-seccion { text-align: center; margin-bottom: 48px; }
-    .titulo-seccion small {
-      color: var(--dorado); font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase; font-size: .85rem;
-    }
-    .titulo-seccion h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 5vw, 2.6rem);
-      color: var(--verde); margin-top: 6px;
-    }
-    .titulo-seccion .linea {
-      width: 60px; height: 3px; background: var(--dorado);
-      margin: 14px auto 0; border-radius: 2px;
-    }
-
-    /* ---------- Productos ---------- */
-    .productos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 26px;
-    }
-    .tarjeta {
-      background: #fffdf7;
-      border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--crema-oscuro);
-      box-shadow: 0 4px 16px rgba(31,61,43,.07);
-      transition: transform .25s, box-shadow .25s;
-      display: flex; flex-direction: column;
-    }
-    .tarjeta:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(31,61,43,.15);
-    }
-    .tarjeta-icono {
-      height: 150px;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
-      font-size: 4rem;
-    }
-    .tarjeta-cuerpo { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-    .tarjeta h3 {
-      font-family: 'Playfair Display', serif;
-      color: var(--verde); font-size: 1.35rem; margin-bottom: 8px;
-    }
-    .tarjeta p { color: #555; font-size: .95rem; flex: 1; }
-    .tarjeta-pie {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 18px; padding-top: 16px;
-      border-top: 1px dashed var(--crema-oscuro);
-    }
-    .precio { font-weight: 700; color: var(--verde); font-size: 1.15rem; }
-    .precio small { font-weight: 400; color: #777; font-size: .8rem; }
-    .pedir {
-      font-size: .88rem; font-weight: 600; color: var(--verde);
-      background: var(--crema); padding: 8px 14px; border-radius: 50px;
-      transition: background .2s, color .2s;
-    }
-    .pedir:hover { background: var(--verde); color: var(--crema); }
-
-    /* ---------- Horarios ---------- */
-    .horarios { background: var(--verde); color: var(--crema); }
-    .horarios .titulo-seccion h2 { color: var(--crema); }
-    .horarios-caja {
-      max-width: 560px; margin: 0 auto;
-      background: rgba(245,239,225,.06);
-      border: 1px solid rgba(201,164,92,.35);
-      border-radius: 16px; padding: 14px 30px;
-    }
-    .dia {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 15px 0;
-      border-bottom: 1px solid rgba(245,239,225,.12);
-    }
-    .dia:last-child { border-bottom: none; }
-    .dia span:first-child { font-weight: 600; }
-    .dia span:last-child { color: var(--crema-oscuro); text-align: right; }
-    .dia.hoy span { color: var(--dorado); }
-    .cerrado { color: #e8a598 !important; }
-    .nota-horario {
-      text-align: center; margin-top: 22px;
-      color: var(--crema-oscuro); font-size: .92rem;
-    }
-
-    /* ---------- Ubicación ---------- */
-    .ubicacion-grid {
-      display: grid; grid-template-columns: 1fr 1.6fr; gap: 30px;
-      align-items: stretch;
-    }
-    .info-contacto {
-      background: #fffdf7; border-radius: 16px; padding: 30px;
-      border: 1px solid var(--crema-oscuro);
-      display: flex; flex-direction: column; gap: 22px;
-    }
-    .info-item { display: flex; gap: 14px; align-items: flex-start; }
-    .info-item .ico {
-      flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px;
-      background: var(--verde); color: var(--crema);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-    .info-item h4 { color: var(--verde); margin-bottom: 2px; }
-    .info-item p, .info-item a { color: #555; font-size: .95rem; }
-    .info-item a:hover { color: var(--verde); }
-    .mapa {
-      border-radius: 16px; overflow: hidden; min-height: 360px;
-      border: 1px solid var(--crema-oscuro);
-    }
-    .mapa iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
-
-    /* ---------- Pie ---------- */
-    footer {
-      background: var(--verde-oscuro); color: var(--crema-oscuro);
-      padding: 50px 0 26px; text-align: center;
-    }
-    footer .logo { font-size: 1.6rem; display: inline-block; margin-bottom: 10px; }
-    footer p { font-size: .95rem; }
-    .telefono-pie {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 1.4rem; font-weight: 600; color: var(--dorado);
-      margin: 18px 0;
-    }
-    .telefono-pie:hover { color: var(--crema); }
-    .copy {
-      margin-top: 26px; padding-top: 20px;
-      border-top: 1px solid rgba(245,239,225,.12);
-      font-size: .85rem; opacity: .7;
-    }
-
-    /* ---------- Botón flotante WhatsApp ---------- */
-    .whatsapp-flotante {
-      position: fixed; bottom: 22px; right: 22px; z-index: 200;
-      width: 60px; height: 60px; border-radius: 50%;
-      background: var(--whatsapp); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,.25);
-      animation: pulso 2.2s infinite;
-    }
-    .whatsapp-flotante svg { width: 32px; height: 32px; fill: #fff; }
-    @keyframes pulso {
-      0%   { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
-      70%  { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
-      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
-    }
-
-    /* ---------- Móvil ---------- */
-    @media (max-width: 800px) {
-      .menu-toggle { display: block; }
-      .menu {
-        position: absolute; top: 64px; left: 0; right: 0;
-        flex-direction: column; gap: 0;
-        background: var(--verde-oscuro);
-        max-height: 0; overflow: hidden;
-        transition: max-height .3s ease;
-      }
-      .menu.abierto { max-height: 320px; }
-      .menu li a {
-        display: block; padding: 16px 20px;
-        border-top: 1px solid rgba(245,239,225,.08);
-      }
-      .menu-toggle.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-      .menu-toggle.abierto span:nth-child(2) { opacity: 0; }
-      .menu-toggle.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-      section { padding: 60px 0; }
-      .ubicacion-grid { grid-template-columns: 1fr; }
-      .productos-grid { grid-template-columns: 1fr; }
-      .horarios-caja { padding: 8px 20px; }
-    }
-    @media (max-width: 420px) {
-      .btn { width: 100%; justify-content: center; }
-      .dia { font-size: .92rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261129">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="lib/manifest.js?v=20261129"></script>
+  <script defer src="main.js?v=20261129"></script>
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- Navegación -->
-  <header>
-    <nav class="contenedor">
-      <a href="#inicio" class="logo">Al <span>Baraka</span></a>
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="menu">
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#horarios">Horarios</a></li>
-        <li><a href="#ubicacion">Ubicación</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+  <!-- Pantalla de carga (se oculta sola a los 4,5 s aunque falle el JS) -->
+  <div class="splash" aria-hidden="true">
+    <span class="splash-glyph">البركة</span>
+    <span class="splash-line"></span>
+  </div>
+
+  <header class="nav">
+    <a class="nav-logo" href="#inicio" aria-label="Al Baraka, inicio">
+      <span class="nav-logo-ar" lang="ar">البركة</span>
+      <span class="nav-logo-es">Al Baraka</span>
+    </a>
+    <nav class="nav-menu" id="menu" aria-label="Principal">
+      <a href="#casa">La casa</a>
+      <a href="#productos">Productos</a>
+      <a href="#pedido">Pedido</a>
+      <a href="#encargos">Encargos</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ubicacion">Dónde estamos</a>
     </nav>
+    <a class="btn btn-sm btn-primary nav-cta" href="#pedido">Hacer pedido</a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <!-- Portada -->
-  <section class="portada" id="inicio">
-    <div class="portada-contenido">
-      <span class="sello">100% Halal certificado</span>
-      <div class="arabe" lang="ar">البركة</div>
-      <h1>Carnicería Al Baraka</h1>
-      <p>Carne fresca halal de la mejor calidad, cortada a tu gusto cada día. Tradición, confianza y sabor para tu familia.</p>
-      <div class="botones">
-        <a class="btn btn-whatsapp" href="https://wa.me/34600000000?text=Hola%20Carnicer%C3%ADa%20Al%20Baraka%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
-          Pedir por WhatsApp
-        </a>
-        <a class="btn btn-borde" href="#productos">Ver productos</a>
-      </div>
-    </div>
-  </section>
+  <main id="contenido">
 
-  <!-- Productos -->
-  <section id="productos">
-    <div class="contenedor">
-      <div class="titulo-seccion">
-        <small>Nuestra selección</small>
-        <h2>Productos</h2>
-        <div class="linea"></div>
-      </div>
-
-      <div class="productos-grid">
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🐑</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Cordero</h3>
-            <p>Pierna, paletilla, costillas y chuletas de cordero tierno, ideal para tajines y asados.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">14,90 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cordero" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🐄</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Ternera</h3>
-            <p>Filetes, entrecot, carne para guisar y piezas enteras de ternera seleccionada.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">12,50 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20ternera" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🐔</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Pollo</h3>
-            <p>Pollo entero, pechugas, muslos y alitas. Fresco cada mañana y limpio a tu gusto.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">4,95 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20pollo" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🥩</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Carne picada</h3>
-            <p>Picada al momento de ternera, cordero o mixta. Perfecta para kefta y albóndigas.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">9,90 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20carne%20picada" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🌭</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Merguez y salchichas</h3>
-            <p>Merguez casera especiada y salchichas halal elaboradas en nuestro obrador.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">10,50 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20merguez" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-icono" aria-hidden="true">🍢</div>
-          <div class="tarjeta-cuerpo">
-            <h3>Pinchos y marinados</h3>
-            <p>Pinchos morunos, pollo marinado y brochetas listas para la plancha o barbacoa.</p>
-            <div class="tarjeta-pie">
-              <span class="precio">11,90 € <small>/kg</small></span>
-              <a class="pedir" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20pinchos%20marinados" target="_blank" rel="noopener">Pedir</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Horarios -->
-  <section class="horarios" id="horarios">
-    <div class="contenedor">
-      <div class="titulo-seccion">
-        <small>Te esperamos</small>
-        <h2>Horarios</h2>
-        <div class="linea"></div>
-      </div>
-
-      <div class="horarios-caja">
-        <div class="dia" data-dia="1"><span>Lunes</span><span>9:00 – 14:00 · 17:00 – 21:00</span></div>
-        <div class="dia" data-dia="2"><span>Martes</span><span>9:00 – 14:00 · 17:00 – 21:00</span></div>
-        <div class="dia" data-dia="3"><span>Miércoles</span><span>9:00 – 14:00 · 17:00 – 21:00</span></div>
-        <div class="dia" data-dia="4"><span>Jueves</span><span>9:00 – 14:00 · 17:00 – 21:00</span></div>
-        <div class="dia" data-dia="5"><span>Viernes</span><span>9:00 – 13:00 · 15:30 – 21:00</span></div>
-        <div class="dia" data-dia="6"><span>Sábado</span><span>9:00 – 21:00</span></div>
-        <div class="dia" data-dia="0"><span>Domingo</span><span class="cerrado">Cerrado</span></div>
-      </div>
-      <p class="nota-horario">Horario especial durante el Ramadán y el Eid. Consúltanos por WhatsApp.</p>
-    </div>
-  </section>
-
-  <!-- Ubicación -->
-  <section id="ubicacion">
-    <div class="contenedor">
-      <div class="titulo-seccion">
-        <small>Visítanos</small>
-        <h2>Ubicación</h2>
-        <div class="linea"></div>
-      </div>
-
-      <div class="ubicacion-grid">
-        <div class="info-contacto">
-          <div class="info-item">
-            <div class="ico" aria-hidden="true">📍</div>
-            <div>
-              <h4>Dirección</h4>
-              <p>Calle Mayor, 25<br>28013 Madrid</p>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="ico" aria-hidden="true">📞</div>
-            <div>
-              <h4>Teléfono</h4>
-              <a href="tel:+34600000000">+34 600 000 000</a>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="ico" aria-hidden="true">💬</div>
-            <div>
-              <h4>WhatsApp</h4>
-              <a href="https://wa.me/34600000000" target="_blank" rel="noopener">Haz tu pedido y recógelo sin esperas</a>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="ico" aria-hidden="true">✔️</div>
-            <div>
-              <h4>Certificado Halal</h4>
-              <p>Sacrificio según el rito islámico, con total garantía.</p>
-            </div>
-          </div>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-meta"><span class="dot" data-estado-dot></span><span data-estado>Calle Mayor 25 · Madrid</span></p>
+        <span class="hero-glyph" lang="ar" aria-hidden="true">البركة</span>
+        <h1 class="hero-title">
+          <span class="line">Carne halal,</span>
+          <span class="line"><em>cortada delante de ti.</em></span>
+        </h1>
+        <p class="hero-sub">Cordero, ternera y pollo de sacrificio certificado. Lo preparas por WhatsApp, lo cortamos a tu gusto y lo recoges sin hacer cola.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pedido">Preparar mi pedido</a>
+          <a class="btn btn-ghost" href="tel:+34600000000">Llamar a la tienda</a>
         </div>
+        <ul class="hero-facts">
+          <li><strong><span data-count-to="100">100</span>%</strong> halal certificado</li>
+          <li><strong><span data-count-to="6">6</span> días</strong> a la semana</li>
+          <li><strong>0 min</strong> de cola con pedido previo</li>
+        </ul>
+      </div>
+      <a class="hero-scroll" href="#casa" aria-label="Bajar a la siguiente sección"><span></span></a>
+    </section>
 
-        <div class="mapa">
-          <iframe
-            title="Mapa de ubicación de Carnicería Al Baraka"
-            src="https://www.google.com/maps?q=Calle+Mayor+25,+Madrid&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Cordero</span><i lang="ar">خروف</i><span>Ternera</span><i lang="ar">عجل</i><span>Pollo</span><i lang="ar">دجاج</i><span>Kefta</span><i lang="ar">كفتة</i><span>Merguez</span><i lang="ar">مرقاز</i><span>Pinchos</span><i lang="ar">أسياخ</i>
+        <span>Cordero</span><i lang="ar">خروف</i><span>Ternera</span><i lang="ar">عجل</i><span>Pollo</span><i lang="ar">دجاج</i><span>Kefta</span><i lang="ar">كفتة</i><span>Merguez</span><i lang="ar">مرقاز</i><span>Pinchos</span><i lang="ar">أسياخ</i>
+      </div>
+    </div>
+
+    <!-- ============ LA CASA ============ -->
+    <section class="casa" id="casa">
+      <div class="wrap">
+        <p class="kicker reveal">La casa</p>
+        <h2 class="casa-title reveal">Una carnicería de barrio, <em>de las de toda la vida.</em> Aquí el cuchillo se afila a diario y al cliente se le llama por su nombre.</h2>
+        <div class="pilares">
+          <article class="pilar reveal">
+            <span class="pilar-n">01</span>
+            <h3>Halal de verdad</h3>
+            <p>Sacrificio según el rito islámico, con certificado y trazabilidad de cada pieza. Si quieres verlo, te lo enseñamos.</p>
+          </article>
+          <article class="pilar reveal">
+            <span class="pilar-n">02</span>
+            <h3>A tu medida</h3>
+            <p>Filete fino para empanar, trozos para tajín, costilla para la brasa. Dinos el plato y elegimos el corte.</p>
+          </article>
+          <article class="pilar reveal">
+            <span class="pilar-n">03</span>
+            <h3>Hecho en casa</h3>
+            <p>Merguez, kefta y marinados preparados en nuestro obrador, con especias que mezclamos nosotros.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Pie -->
-  <footer id="contacto">
-    <div class="contenedor">
-      <a href="#inicio" class="logo">Carnicería Al <span>Baraka</span></a>
-      <p>Carne halal fresca · Calidad y confianza</p>
-      <a class="telefono-pie" href="tel:+34600000000">📞 +34 600 000 000</a>
-      <p>Calle Mayor, 25 · 28013 Madrid</p>
-      <div class="copy">© <span id="anio"></span> Carnicería Al Baraka. Todos los derechos reservados.</div>
+    <!-- ============ PRODUCTOS (scroll horizontal fijado) ============ -->
+    <section class="showcase" id="productos" aria-labelledby="productos-t">
+      <div class="showcase-sticky">
+        <div class="showcase-head wrap">
+          <p class="kicker">El mostrador</p>
+          <h2 id="productos-t">Lo que cortamos <em>cada mañana</em></h2>
+          <p class="showcase-hint" aria-hidden="true">Desliza <span>→</span></p>
+        </div>
+        <div class="showcase-track">
+          <article class="card" data-tilt>
+            <div class="card-art art-1" aria-hidden="true"><span lang="ar">خروف</span></div>
+            <div class="card-body">
+              <span class="card-n">01 / 06</span>
+              <h3>Cordero</h3>
+              <p>Pierna, paletilla, costillas y chuletas. Tierno, ideal para tajín, horno y brasa.</p>
+              <div class="card-foot">
+                <span class="precio">14,90 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="cordero">Añadir</button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <div class="card-art art-2" aria-hidden="true"><span lang="ar">عجل</span></div>
+            <div class="card-body">
+              <span class="card-n">02 / 06</span>
+              <h3>Ternera</h3>
+              <p>Filetes, entrecot, carne para guisar y piezas enteras de ternera seleccionada.</p>
+              <div class="card-foot">
+                <span class="precio">12,50 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="ternera">Añadir</button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <div class="card-art art-3" aria-hidden="true"><span lang="ar">دجاج</span></div>
+            <div class="card-body">
+              <span class="card-n">03 / 06</span>
+              <h3>Pollo</h3>
+              <p>Entero, pechugas, muslos y alitas. Fresco cada mañana y limpio a tu gusto.</p>
+              <div class="card-foot">
+                <span class="precio">4,95 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="pollo">Añadir</button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <div class="card-art art-4" aria-hidden="true"><span lang="ar">كفتة</span></div>
+            <div class="card-body">
+              <span class="card-n">04 / 06</span>
+              <h3>Carne picada</h3>
+              <p>Picada al momento: ternera, cordero o mixta. Perfecta para kefta y albóndigas.</p>
+              <div class="card-foot">
+                <span class="precio">9,90 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="picada">Añadir</button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <div class="card-art art-5" aria-hidden="true"><span lang="ar">مرقاز</span></div>
+            <div class="card-body">
+              <span class="card-n">05 / 06</span>
+              <h3>Merguez</h3>
+              <p>Merguez casera especiada y salchichas halal elaboradas en nuestro obrador.</p>
+              <div class="card-foot">
+                <span class="precio">10,50 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="merguez">Añadir</button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-tilt>
+            <div class="card-art art-6" aria-hidden="true"><span lang="ar">أسياخ</span></div>
+            <div class="card-body">
+              <span class="card-n">06 / 06</span>
+              <h3>Pinchos marinados</h3>
+              <p>Pinchos morunos, pollo marinado y brochetas listas para la plancha o la barbacoa.</p>
+              <div class="card-foot">
+                <span class="precio">11,90 € <small>/kg</small></span>
+                <button class="card-add" type="button" data-add="pinchos">Añadir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PEDIDO ============ -->
+    <section class="pedido" id="pedido" aria-labelledby="pedido-t">
+      <div class="wrap pedido-grid">
+        <div class="pedido-intro">
+          <p class="kicker reveal">Pedido por WhatsApp</p>
+          <h2 id="pedido-t" class="reveal">Elige, nosotros <em>cortamos.</em></h2>
+          <p class="reveal">Marca los kilos, cuéntanos cómo lo quieres y a qué hora pasas. El mensaje se envía a nuestro WhatsApp y te avisamos cuando esté listo. Pagas al recoger.</p>
+          <ol class="pasos reveal">
+            <li><span>1</span>Elige productos y cantidad</li>
+            <li><span>2</span>Envía el mensaje por WhatsApp</li>
+            <li><span>3</span>Recoge sin esperar</li>
+          </ol>
+        </div>
+
+        <form class="pedido-form" id="pedido-form" novalidate>
+          <fieldset class="lineas">
+            <legend>Productos</legend>
+            <div class="linea" data-id="cordero" data-precio="14.90">
+              <span class="linea-nombre">Cordero <small>14,90 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos cordero">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más cordero">+</button></div>
+            </div>
+            <div class="linea" data-id="ternera" data-precio="12.50">
+              <span class="linea-nombre">Ternera <small>12,50 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos ternera">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más ternera">+</button></div>
+            </div>
+            <div class="linea" data-id="pollo" data-precio="4.95">
+              <span class="linea-nombre">Pollo <small>4,95 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos pollo">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más pollo">+</button></div>
+            </div>
+            <div class="linea" data-id="picada" data-precio="9.90">
+              <span class="linea-nombre">Carne picada <small>9,90 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos carne picada">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más carne picada">+</button></div>
+            </div>
+            <div class="linea" data-id="merguez" data-precio="10.50">
+              <span class="linea-nombre">Merguez <small>10,50 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos merguez">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más merguez">+</button></div>
+            </div>
+            <div class="linea" data-id="pinchos" data-precio="11.90">
+              <span class="linea-nombre">Pinchos marinados <small>11,90 €/kg</small></span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Menos pinchos">−</button><output aria-live="polite">0 kg</output><button type="button" data-step="1" aria-label="Más pinchos">+</button></div>
+            </div>
+          </fieldset>
+
+          <div class="campos">
+            <label class="campo">
+              <span>Tu nombre</span>
+              <input type="text" name="nombre" autocomplete="name" placeholder="Ej. Fátima">
+            </label>
+            <label class="campo">
+              <span>¿Cuándo pasas?</span>
+              <select name="cuando">
+                <option>Hoy, lo antes posible</option>
+                <option>Hoy por la tarde</option>
+                <option>Mañana por la mañana</option>
+                <option>Mañana por la tarde</option>
+              </select>
+            </label>
+            <label class="campo campo-full">
+              <span>¿Cómo lo quieres? <small>(opcional)</small></span>
+              <textarea name="notas" rows="2" placeholder="Ej. el cordero en trozos para tajín, el pollo sin piel"></textarea>
+            </label>
+          </div>
+
+          <div class="pedido-total">
+            <div>
+              <span class="pedido-total-label">Total aproximado</span>
+              <strong data-total>0,00 €</strong>
+            </div>
+            <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+          </div>
+          <p class="pedido-error" role="alert" hidden></p>
+          <noscript><p class="pedido-noscript">También puedes escribirnos directamente: <a href="https://wa.me/34600000000">WhatsApp +34 600 000 000</a>.</p></noscript>
+
+          <div class="pedido-ok" hidden>
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <h3>Pedido preparado</h3>
+            <p>Se ha abierto WhatsApp con tu mensaje. Solo tienes que darle a enviar. <a href="#" data-wa-retry>¿No se abrió? Pulsa aquí.</a></p>
+            <button class="btn btn-ghost btn-sm" type="button" data-reset>Hacer otro pedido</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ENCARGOS (tarjetas que giran) ============ -->
+    <section class="encargos" id="encargos" aria-labelledby="encargos-t">
+      <div class="wrap">
+        <p class="kicker reveal">Encargos</p>
+        <h2 id="encargos-t" class="reveal">Para las fechas <em>que importan</em></h2>
+        <p class="encargos-sub reveal">Pasa el ratón o toca cada tarjeta.</p>
+        <div class="flips">
+          <button class="flip" type="button" aria-label="Eid al-Adha: ver detalle">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-ar" lang="ar">عيد الأضحى</span><span class="flip-es">Eid al-Adha</span></span>
+              <span class="flip-face flip-back"><strong>Cordero entero</strong><span>Reserva con antelación. Lo despiezamos como prefieras y te damos día y hora de recogida.</span></span>
+            </span>
+          </button>
+          <button class="flip" type="button" aria-label="Ramadán: ver detalle">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-ar" lang="ar">رمضان</span><span class="flip-es">Ramadán</span></span>
+              <span class="flip-face flip-back"><strong>Horario especial</strong><span>Abrimos hasta el iftar y preparamos carne para harira y chorba ya troceada.</span></span>
+            </span>
+          </button>
+          <button class="flip" type="button" aria-label="Barbacoa: ver detalle">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-ar" lang="ar">مشوي</span><span class="flip-es">Barbacoa</span></span>
+              <span class="flip-face flip-back"><strong>Pack parrilla</strong><span>Pinchos, merguez, chuletas y kefta para el número de personas que nos digas.</span></span>
+            </span>
+          </button>
+          <button class="flip" type="button" aria-label="Celebraciones: ver detalle">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-ar" lang="ar">عرس</span><span class="flip-es">Bodas y fiestas</span></span>
+              <span class="flip-face flip-back"><strong>Grandes cantidades</strong><span>Bodas, aqiqa y comidas familiares. Precio especial por volumen.</span></span>
+            </span>
+          </button>
+        </div>
+        <div class="encargos-cta reveal">
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%20Al%20Baraka%2C%20quiero%20hacer%20un%20encargo" target="_blank" rel="noopener">Consultar un encargo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HORARIOS ============ -->
+    <section class="horarios" id="horarios" aria-labelledby="horarios-t">
+      <div class="wrap horarios-grid">
+        <div>
+          <p class="kicker reveal">Horarios</p>
+          <h2 id="horarios-t" class="reveal">Abrimos <em>seis días</em> a la semana</h2>
+          <p class="estado-grande reveal" data-estado-largo>Lunes a sábado, mañana y tarde.</p>
+          <p class="nota reveal">Horario especial durante el Ramadán y el Eid. Consúltanos por WhatsApp.</p>
+        </div>
+        <ul class="dias reveal">
+          <li data-dia="1"><span>Lunes</span><span>9:00 – 14:00 · 17:00 – 21:00</span></li>
+          <li data-dia="2"><span>Martes</span><span>9:00 – 14:00 · 17:00 – 21:00</span></li>
+          <li data-dia="3"><span>Miércoles</span><span>9:00 – 14:00 · 17:00 – 21:00</span></li>
+          <li data-dia="4"><span>Jueves</span><span>9:00 – 14:00 · 17:00 – 21:00</span></li>
+          <li data-dia="5"><span>Viernes</span><span>9:00 – 13:00 · 15:30 – 21:00</span></li>
+          <li data-dia="6"><span>Sábado</span><span>9:00 – 21:00</span></li>
+          <li data-dia="0" class="cerrado"><span>Domingo</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section class="ubicacion" id="ubicacion" aria-labelledby="ubicacion-t">
+      <div class="wrap ubicacion-grid">
+        <div class="ubicacion-info">
+          <p class="kicker reveal">Dónde estamos</p>
+          <h2 id="ubicacion-t" class="reveal">Calle Mayor, <em>25</em></h2>
+          <p class="reveal">28013 Madrid. A dos minutos de Sol.</p>
+          <ul class="contacto reveal">
+            <li><a href="tel:+34600000000"><span class="c-label">Teléfono</span><span class="c-valor">+34 600 000 000</span></a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%20Al%20Baraka" target="_blank" rel="noopener"><span class="c-label">WhatsApp</span><span class="c-valor">Escríbenos</span></a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Mayor+25,+28013+Madrid" target="_blank" rel="noopener"><span class="c-label">Cómo llegar</span><span class="c-valor">Abrir en Google Maps</span></a></li>
+          </ul>
+        </div>
+        <div class="mapa reveal">
+          <iframe title="Mapa de Carnicería Al Baraka, Calle Mayor 25, Madrid" src="https://www.google.com/maps?q=Calle+Mayor+25,+Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS ============ -->
+    <section class="faq" aria-labelledby="faq-t">
+      <div class="wrap faq-wrap">
+        <h2 id="faq-t" class="reveal">Preguntas <em>frecuentes</em></h2>
+        <div class="faq-list reveal">
+          <details>
+            <summary>¿Toda la carne es halal?</summary>
+            <p>Sí. Todo lo que vendemos procede de sacrificio halal certificado. Puedes pedirnos el certificado en tienda cuando quieras.</p>
+          </details>
+          <details>
+            <summary>¿Cómo pago el pedido de WhatsApp?</summary>
+            <p>Al recogerlo, en efectivo o con tarjeta. El total del formulario es aproximado: el peso final puede variar un poco según la pieza.</p>
+          </details>
+          <details>
+            <summary>¿Hacéis envíos a domicilio?</summary>
+            <p>Escríbenos por WhatsApp con tu dirección y te decimos si llegamos a tu zona.</p>
+          </details>
+          <details>
+            <summary>¿Puedo pedir un corte concreto?</summary>
+            <p>Claro. Indícalo en el campo «¿Cómo lo quieres?» del pedido o díselo al carnicero en el mostrador.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <span class="footer-ar" lang="ar">البركة</span>
+        <p class="footer-name">Carnicería Al Baraka</p>
+        <p class="footer-tag">Carne halal · Calidad y confianza</p>
+      </div>
+      <div class="footer-cols">
+        <p>Calle Mayor, 25<br>28013 Madrid</p>
+        <p><a href="tel:+34600000000">+34 600 000 000</a><br><a href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
     </div>
+    <p class="wrap footer-copy">© <span id="anio">2026</span> Carnicería Al Baraka. Todos los derechos reservados.</p>
   </footer>
 
-  <!-- Botón flotante WhatsApp -->
-  <a class="whatsapp-flotante" href="https://wa.me/34600000000?text=Hola%20Carnicer%C3%ADa%20Al%20Baraka" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <a class="wa-float" href="https://wa.me/34600000000?text=Hola%20Al%20Baraka" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
   </a>
-
-  <script>
-    // Menú móvil
-    const toggle = document.querySelector('.menu-toggle');
-    const menu = document.querySelector('.menu');
-    toggle.addEventListener('click', () => {
-      const abierto = menu.classList.toggle('abierto');
-      toggle.classList.toggle('abierto', abierto);
-      toggle.setAttribute('aria-expanded', abierto);
-    });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.classList.remove('abierto');
-      toggle.classList.remove('abierto');
-      toggle.setAttribute('aria-expanded', false);
-    }));
-
-    // Resaltar el día de hoy en el horario
-    const hoy = new Date().getDay();
-    const fila = document.querySelector(`.dia[data-dia="${hoy}"]`);
-    if (fila) fila.classList.add('hoy');
-
-    // Año actual
-    document.getElementById('anio').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
