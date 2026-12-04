@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="trigo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ EDITAR: título y descripción para Google -->
+  <title>Obrador La Espiga · Panadería artesana de masa madre</title>
+  <meta name="description" content="Panadería artesana en el barrio. Pan de masa madre, bollería de mantequilla y tartas por encargo, horneado cada madrugada. Encarga por WhatsApp.">
+  <meta name="theme-color" content="#F5EDE0">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Obrador La Espiga · Panadería artesana">
+  <meta property="og:description" content="Pan de masa madre horneado cada madrugada. Encarga por WhatsApp.">
+  <meta property="og:image" content="assets/img/og-imagen.webp">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Manrope:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261204">
+
+  <!-- ✏️ EDITAR: datos del negocio para Google (ficha de panadería) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Obrador La Espiga",
+    "image": "assets/img/og-imagen.webp",
+    "telephone": "+34 600 000 000",
+    "priceRange": "€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle del Horno, 12",
+      "addressLocality": "Madrid",
+      "postalCode": "28001",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "17:00", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "14:00" }
+    ]
+  }
+  </script>
+
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/manifest.js?v=20261204"></script>
+  <script defer src="main.js?v=20261204"></script>
+</head>
+
+<!-- ✏️ EDITAR: número de WhatsApp con prefijo de país, sin + ni espacios -->
+<body data-whatsapp="34600000000">
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- =================== Ilustraciones (sprite SVG) =================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Espiga de trigo: usa el color del texto -->
+    <symbol id="i-espiga" viewBox="0 0 200 200">
+      <path d="M100 192 C 101 150, 100 108, 100 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <ellipse cx="100" cy="30" rx="10" ry="20"/>
+        <ellipse cx="84" cy="62" rx="10" ry="21" transform="rotate(-32 84 62)"/>
+        <ellipse cx="116" cy="62" rx="10" ry="21" transform="rotate(32 116 62)"/>
+        <ellipse cx="84" cy="94" rx="10" ry="21" transform="rotate(-32 84 94)"/>
+        <ellipse cx="116" cy="94" rx="10" ry="21" transform="rotate(32 116 94)"/>
+        <ellipse cx="84" cy="126" rx="10" ry="21" transform="rotate(-32 84 126)"/>
+        <ellipse cx="116" cy="126" rx="10" ry="21" transform="rotate(32 116 126)"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-hogaza" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="168" rx="76" ry="9" fill="#3A2314" opacity=".16"/>
+      <path d="M24 128 C 22 82, 58 52, 100 52 C 142 52, 178 82, 176 128 C 175 150, 140 162, 100 162 C 60 162, 25 150, 24 128 Z" fill="#B8682E"/>
+      <path d="M28 134 C 50 154, 150 154, 172 134 C 168 152, 138 162, 100 162 C 62 162, 32 152, 28 134 Z" fill="#8A4B22" opacity=".6"/>
+      <path d="M44 110 C 48 80, 74 64, 102 63 C 128 62, 150 74, 160 96 C 140 84, 118 80, 98 81 C 74 82, 56 92, 44 110 Z" fill="#DE9F58" opacity=".8"/>
+      <path d="M62 132 C 78 100, 112 78, 150 74" fill="none" stroke="#F3E3C3" stroke-width="10" stroke-linecap="round"/>
+      <path d="M58 126 C 74 94, 110 72, 148 68" fill="none" stroke="#8A4B22" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#FBF4E6" opacity=".9"><circle cx="80" cy="71" r="2.4"/><circle cx="121" cy="68" r="1.9"/><circle cx="141" cy="81" r="2.1"/><circle cx="64" cy="88" r="1.7"/><circle cx="104" cy="61" r="1.5"/><circle cx="92" cy="74" r="1.2"/><circle cx="133" cy="73" r="1.3"/></g>
+      <path d="M24 128 C 22 82, 58 52, 100 52 C 142 52, 178 82, 176 128 C 175 150, 140 162, 100 162 C 60 162, 25 150, 24 128 Z" fill="none" stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-barra" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="158" rx="82" ry="8" fill="#3A2314" opacity=".16"/>
+      <g transform="rotate(-18 100 100)">
+        <rect x="14" y="76" width="172" height="50" rx="25" fill="#C9783A"/>
+        <path d="M18 108 C 60 124, 140 124, 182 106 L 182 110 C 176 122, 160 126, 150 126 L 50 126 C 36 126, 22 120, 18 108 Z" fill="#8A4B22" opacity=".5"/>
+        <rect x="26" y="82" width="148" height="15" rx="7.5" fill="#E3A866" opacity=".75"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M36 112 L 56 88 M 64 112 L 84 88 M 92 112 L 112 88 M 120 112 L 140 88 M 148 112 L 166 90" stroke="#F3E3C3" stroke-width="7"/>
+          <path d="M33 108 L 52 85 M 61 108 L 80 85 M 89 108 L 108 85 M 117 108 L 136 85 M 145 108 L 162 87" stroke="#8A4B22" stroke-width="3"/>
+        </g>
+        <rect x="14" y="76" width="172" height="50" rx="25" fill="none" stroke="#3A2314" stroke-width="3.5"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-croissant" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="162" rx="72" ry="8" fill="#3A2314" opacity=".16"/>
+      <g stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round">
+        <ellipse cx="36" cy="138" rx="17" ry="11" transform="rotate(-52 36 138)" fill="#A85A26"/>
+        <ellipse cx="164" cy="138" rx="17" ry="11" transform="rotate(52 164 138)" fill="#A85A26"/>
+        <ellipse cx="60" cy="118" rx="26" ry="20" transform="rotate(-36 60 118)" fill="#BE6C30"/>
+        <ellipse cx="140" cy="118" rx="26" ry="20" transform="rotate(36 140 118)" fill="#BE6C30"/>
+        <ellipse cx="100" cy="106" rx="35" ry="37" fill="#CC7C3B"/>
+      </g>
+      <g fill="#E8AE69" opacity=".85">
+        <ellipse cx="92" cy="92" rx="18" ry="12" transform="rotate(-12 92 92)"/>
+        <ellipse cx="54" cy="110" rx="11" ry="6" transform="rotate(-36 54 110)"/>
+        <ellipse cx="134" cy="108" rx="11" ry="6" transform="rotate(36 134 108)"/>
+      </g>
+      <g fill="none" stroke="#8A4B22" stroke-width="3" stroke-linecap="round">
+        <path d="M75 98 Q 100 86 125 98"/>
+        <path d="M70 120 Q 100 108 130 120"/>
+        <path d="M78 138 Q 100 130 122 138"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-ensaimada" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="170" rx="74" ry="8" fill="#3A2314" opacity=".16"/>
+      <ellipse cx="100" cy="108" rx="70" ry="62" fill="#E2AE6C"/>
+      <ellipse cx="96" cy="98" rx="52" ry="40" fill="#EEC489" opacity=".8"/>
+      <path d="M104.0 106.0 L104.8 107.5 L104.9 109.5 L104.1 111.6 L102.2 113.4 L99.4 114.7 L96.0 115.0 L92.3 114.1 L89.0 111.9 L86.4 108.5 L85.2 104.3 L85.6 99.5 L87.8 94.9 L91.8 91.0 L97.3 88.4 L103.8 87.5 L110.6 88.8 L116.9 92.1 L121.8 97.5 L124.7 104.3 L125.1 111.9 L122.6 119.6 L117.3 126.3 L109.7 131.3 L100.4 133.8 L90.3 133.4 L80.6 129.9 L72.4 123.5 L66.7 114.7 L64.3 104.3 L65.8 93.5 L71.1 83.4 L79.9 75.2 L91.5 69.9 L104.7 68.3 L118.0 70.8 L130.1 77.2 L139.5 87.2 L145.1 99.7 L146.0 113.5 L141.9 127.2 L133.0 139.2 L120.1 148.1 L104.5 152.8 L87.7 152.6 L71.5 147.4 L57.7 137.4 L48.0 123.6 L43.5 107.3 L45.0 90.3" fill="none" stroke="#A9662E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#FFFDF8" opacity=".92"><circle cx="70" cy="80" r="2.2"/><circle cx="88" cy="70" r="1.6"/><circle cx="118" cy="76" r="2"/><circle cx="136" cy="96" r="1.7"/><circle cx="128" cy="124" r="2.3"/><circle cx="104" cy="140" r="1.8"/><circle cx="76" cy="134" r="2"/><circle cx="58" cy="110" r="1.6"/><circle cx="98" cy="98" r="1.9"/><circle cx="112" cy="112" r="1.4"/><circle cx="84" cy="118" r="1.5"/><circle cx="150" cy="116" r="1.4"/><circle cx="62" cy="94" r="1.3"/><circle cx="142" cy="82" r="1.2"/><circle cx="92" cy="150" r="1.3"/><circle cx="120" cy="92" r="1.1"/></g>
+      <ellipse cx="100" cy="108" rx="70" ry="62" fill="none" stroke="#3A2314" stroke-width="3.5"/>
+    </symbol>
+
+    <symbol id="i-centeno" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="160" rx="82" ry="8" fill="#3A2314" opacity=".16"/>
+      <ellipse cx="100" cy="112" rx="82" ry="46" fill="#6B3E22"/>
+      <path d="M36 104 C 44 76, 156 76, 164 104 C 150 92, 50 92, 36 104 Z" fill="#8C5530"/>
+      <ellipse cx="100" cy="100" rx="62" ry="26" fill="#EADCC2" opacity=".9"/>
+      <g fill="none" stroke="#6B3E22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M48 100 l14 -4 l10 6 l14 -8 l12 5"/>
+        <path d="M98 99 l13 -7 l10 6 l14 -5 l14 6"/>
+        <path d="M70 112 l12 -3 l9 4 l12 -4"/>
+        <path d="M112 112 l10 -4 l12 3 l10 -3"/>
+        <path d="M82 88 l8 2 l10 -3"/>
+      </g>
+      <ellipse cx="100" cy="112" rx="82" ry="46" fill="none" stroke="#3A2314" stroke-width="3.5"/>
+    </symbol>
+
+    <symbol id="i-tarta" viewBox="0 0 200 200">
+      <ellipse cx="108" cy="170" rx="80" ry="8" fill="#3A2314" opacity=".16"/>
+      <g stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round">
+        <polygon points="36,118 176,100 176,150 36,168" fill="#E8B96A"/>
+        <polygon points="176,100 150,70 150,120 176,150" fill="#C98F45"/>
+        <polygon points="36,118 150,70 176,100" fill="#FFF8EC"/>
+      </g>
+      <polygon points="38,140 174,122 174,130 38,148" fill="#FBF4E6"/>
+      <polygon points="38,148 174,130 174,134 38,152" fill="#B3473A"/>
+      <polygon points="152,96 174,122 174,130 152,104" fill="#FBF4E6" opacity=".7"/>
+      <g stroke="#3A2314" stroke-width="3" stroke-linejoin="round">
+        <circle cx="118" cy="88" r="11" fill="#FFFDF8"/>
+        <path d="M138 66 C 126 62, 120 76, 128 86 C 132 92, 140 94, 144 94 C 150 92, 156 86, 156 78 C 156 68, 148 62, 138 66 Z" fill="#C0392B"/>
+      </g>
+      <path d="M140 64 l-4 -10 M 140 64 l 8 -7 M 140 64 l -10 -3" stroke="#5F7A2F" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#F6D58E"><circle cx="140" cy="76" r="1.4"/><circle cx="148" cy="82" r="1.4"/><circle cx="136" cy="86" r="1.4"/></g>
+    </symbol>
+
+    <symbol id="i-magdalena" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="172" rx="56" ry="7" fill="#3A2314" opacity=".16"/>
+      <g stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round">
+        <polygon points="54,112 146,112 132,168 68,168" fill="#C9603F"/>
+      </g>
+      <g stroke="#3A2314" stroke-width="2" opacity=".35"><path d="M72 116 L78 164 M88 116 L91 164 M100 116 L100 164 M112 116 L109 164 M128 116 L122 164"/></g>
+      <path d="M46 116 C 40 64, 160 64, 154 116 C 130 124, 70 124, 46 116 Z" fill="#D58E45" stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M62 98 C 66 80, 100 70, 122 78 C 106 78, 80 84, 62 98 Z" fill="#EDB672"/>
+      <g fill="#FFFDF8"><rect x="84" y="86" width="5" height="3" rx="1" transform="rotate(20 84 86)"/><rect x="104" y="80" width="5" height="3" rx="1" transform="rotate(-15 104 80)"/><rect x="120" y="92" width="5" height="3" rx="1" transform="rotate(30 120 92)"/><rect x="96" y="98" width="5" height="3" rx="1"/><rect x="74" y="100" width="5" height="3" rx="1" transform="rotate(-25 74 100)"/><rect x="134" y="104" width="5" height="3" rx="1" transform="rotate(10 134 104)"/></g>
+    </symbol>
+
+    <symbol id="i-empanada" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="152" rx="80" ry="8" fill="#3A2314" opacity=".16"/>
+      <path d="M28 140 C 28 80, 172 80, 172 140 Z" fill="#D58E45" stroke="#3A2314" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M48 128 C 56 104, 112 96, 140 110 C 110 106, 70 112, 48 128 Z" fill="#EDB672"/>
+      <g fill="#C27434" stroke="#3A2314" stroke-width="2.2"><ellipse cx="28.4" cy="134.8" rx="6.5" ry="4.2" transform="rotate(-45 28.4 134.8)"/><ellipse cx="31.8" cy="124.2" rx="6.5" ry="4.2" transform="rotate(-26 31.8 124.2)"/><ellipse cx="38.4" cy="115.3" rx="6.5" ry="4.2" transform="rotate(-9 38.4 115.3)"/><ellipse cx="47.6" cy="108.0" rx="6.5" ry="4.2" transform="rotate(4 47.6 108.0)"/><ellipse cx="58.8" cy="102.3" rx="6.5" ry="4.2" transform="rotate(14 58.8 102.3)"/><ellipse cx="71.7" cy="98.2" rx="6.5" ry="4.2" transform="rotate(22 71.7 98.2)"/><ellipse cx="85.6" cy="95.8" rx="6.5" ry="4.2" transform="rotate(29 85.6 95.8)"/><ellipse cx="100.0" cy="95.0" rx="6.5" ry="4.2" transform="rotate(35 100.0 95.0)"/><ellipse cx="114.4" cy="95.8" rx="6.5" ry="4.2" transform="rotate(42 114.4 95.8)"/><ellipse cx="128.3" cy="98.2" rx="6.5" ry="4.2" transform="rotate(49 128.3 98.2)"/><ellipse cx="141.2" cy="102.3" rx="6.5" ry="4.2" transform="rotate(58 141.2 102.3)"/><ellipse cx="152.4" cy="108.0" rx="6.5" ry="4.2" transform="rotate(68 152.4 108.0)"/><ellipse cx="161.6" cy="115.3" rx="6.5" ry="4.2" transform="rotate(82 161.6 115.3)"/><ellipse cx="168.2" cy="124.2" rx="6.5" ry="4.2" transform="rotate(99 168.2 124.2)"/><ellipse cx="171.6" cy="134.8" rx="6.5" ry="4.2" transform="rotate(118 171.6 134.8)"/></g>
+      <path d="M86 120 l10 -4 M104 118 l10 -2" stroke="#8A4B22" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M28 140 L 172 140" stroke="#3A2314" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/>
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.2-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- =================== Pantalla de entrada =================== -->
+<div class="splash" data-splash aria-hidden="true">
+  <div class="splash-inner">
+    <svg class="splash-espiga"><use href="#i-espiga"/></svg>
+    <span class="splash-nombre">Obrador La Espiga</span>
+  </div>
+</div>
+
+<!-- =================== Navegación =================== -->
+<header class="nav" data-nav>
+  <div class="nav-inner">
+    <a class="marca" href="#inicio" aria-label="Obrador La Espiga, inicio">
+      <svg class="marca-icono" aria-hidden="true"><use href="#i-espiga"/></svg>
+      <span class="marca-texto">Obrador <em>La Espiga</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#pan">El pan</a>
+      <a href="#carta">Carta</a>
+      <a href="#oficio">El oficio</a>
+      <a href="#encargos">Encargos</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+
+    <a class="btn btn-primario btn-sm nav-cta" href="https://wa.me/34600000000" target="_blank" rel="noopener" data-wa>
+      <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Pedir</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-movil" id="menu-movil" data-menu hidden>
+  <nav aria-label="Menú móvil">
+    <a href="#pan">El pan</a>
+    <a href="#carta">Carta</a>
+    <a href="#oficio">El oficio</a>
+    <a href="#encargos">Encargos</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <a class="btn btn-primario" href="https://wa.me/34600000000" target="_blank" rel="noopener" data-wa>
+    <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escríbenos por WhatsApp</span>
+  </a>
+</div>
+
+<main id="contenido">
+
+  <!-- =================== Portada =================== -->
+  <section class="hero" id="inicio">
+    <div class="hero-luz" aria-hidden="true"></div>
+
+    <div class="contenedor hero-grid">
+      <div class="hero-texto">
+        <p class="estado" data-estado>
+          <span class="estado-punto" aria-hidden="true"></span>
+          <span data-estado-texto>Abierto de martes a domingo</span>
+        </p>
+
+        <!-- ✏️ EDITAR: titular principal -->
+        <h1 class="hero-titulo">
+          <span class="linea"><span>Pan de verdad,</span></span>
+          <span class="linea"><em>hecho cada</em></span>
+          <span class="linea"><em>madrugada.</em></span>
+        </h1>
+
+        <p class="hero-sub">Masa madre propia, harina de molino de piedra y un horno que se enciende a las tres y media. En el barrio desde 1987.</p>
+
+        <div class="hero-acciones">
+          <a class="btn btn-primario" href="https://wa.me/34600000000" target="_blank" rel="noopener" data-wa>
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Encargar por WhatsApp</span>
+          </a>
+          <a class="btn btn-linea" href="#carta"><span>Ver la carta</span><svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div>
+
+        <ul class="hero-datos" aria-label="Lo que nos define">
+          <li><strong>48 h</strong><span>de fermentación</span></li>
+          <li><strong>100%</strong><span>masa madre</span></li>
+          <li><strong>Leña</strong><span>de encina</span></li>
+        </ul>
+      </div>
+
+      <!-- Boca del horno. Para poner una foto en lugar del dibujo,
+           mira el paso 5 de PERSONALIZAR.md -->
+      <div class="hero-arte">
+        <div class="horno" data-tilt>
+          <div class="horno-fuego" aria-hidden="true"></div>
+          <div class="vapor" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg class="hero-pan" role="img" aria-label="Ilustración de una hogaza de masa madre recién horneada"><use href="#i-hogaza"/></svg>
+        </div>
+
+        <div class="sello" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="sello-texto">
+            <defs><path id="circulo-sello" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs>
+            <text><textPath href="#circulo-sello" textLength="472" lengthAdjust="spacing">Recién hecho · Cada día · Desde 1987 ·</textPath></text>
+          </svg>
+          <svg class="sello-espiga"><use href="#i-espiga"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero-bajar" href="#pan" aria-label="Bajar al contenido"><span></span></a>
+  </section>
+
+  <!-- =================== Cinta =================== -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-pista">
+      <span>Masa madre</span><svg><use href="#i-espiga"/></svg>
+      <span>Harina de molino de piedra</span><svg><use href="#i-espiga"/></svg>
+      <span>Horno de leña</span><svg><use href="#i-espiga"/></svg>
+      <span>Bollería de mantequilla</span><svg><use href="#i-espiga"/></svg>
+      <span>Tartas por encargo</span><svg><use href="#i-espiga"/></svg>
+      <span>Masa madre</span><svg><use href="#i-espiga"/></svg>
+      <span>Harina de molino de piedra</span><svg><use href="#i-espiga"/></svg>
+      <span>Horno de leña</span><svg><use href="#i-espiga"/></svg>
+      <span>Bollería de mantequilla</span><svg><use href="#i-espiga"/></svg>
+      <span>Tartas por encargo</span><svg><use href="#i-espiga"/></svg>
+    </div>
+  </div>
+
+  <!-- =================== Los imprescindibles =================== -->
+  <section class="seccion" id="pan">
+    <div class="contenedor">
+      <header class="seccion-cabecera reveal">
+        <p class="antetitulo"><span>01</span> Los imprescindibles</p>
+        <h2 class="seccion-titulo">Lo que se acaba <em>antes de las once.</em></h2>
+        <p class="seccion-intro">Cuatro piezas que definen la casa. Si vienes tarde, mejor resérvalas por WhatsApp la víspera.</p>
+      </header>
+
+      <div class="productos">
+        <!-- ✏️ EDITAR: productos destacados (nombre, texto, precio) -->
+        <article class="producto reveal" data-tilt>
+          <div class="producto-plato"><svg class="producto-ilu" role="img" aria-label="Hogaza"><use href="#i-hogaza"/></svg></div>
+          <span class="etiqueta">Masa madre</span>
+          <h3 class="producto-nombre">Hogaza de la casa</h3>
+          <p class="producto-desc">Trigo y un punto de centeno, 48 horas de fermentación lenta. Corteza que cruje, miga que aguanta la semana.</p>
+          <p class="producto-precio"><span>1 kg</span> 4,80 €</p>
+        </article>
+
+        <article class="producto reveal" data-tilt>
+          <div class="producto-plato"><svg class="producto-ilu" role="img" aria-label="Barra de pan"><use href="#i-barra"/></svg></div>
+          <span class="etiqueta">Horno de leña</span>
+          <h3 class="producto-nombre">Barra de leña</h3>
+          <p class="producto-desc">La de todos los días, pero sin prisas. Greñada a mano y horneada sobre piedra.</p>
+          <p class="producto-precio"><span>250 g</span> 1,40 €</p>
+        </article>
+
+        <article class="producto reveal" data-tilt>
+          <div class="producto-plato"><svg class="producto-ilu" role="img" aria-label="Cruasán"><use href="#i-croissant"/></svg></div>
+          <span class="etiqueta">Mantequilla</span>
+          <h3 class="producto-nombre">Cruasán de mantequilla</h3>
+          <p class="producto-desc">Tres días de trabajo para veintisiete capas. Se deshace en hojaldre al primer bocado.</p>
+          <p class="producto-precio"><span>Unidad</span> 1,90 €</p>
+        </article>
+
+        <article class="producto reveal" data-tilt>
+          <div class="producto-plato"><svg class="producto-ilu" role="img" aria-label="Ensaimada"><use href="#i-ensaimada"/></svg></div>
+          <span class="etiqueta">Fin de semana</span>
+          <h3 class="producto-nombre">Ensaimada</h3>
+          <p class="producto-desc">Solo sábados y domingos. Masa tierna, espiral fina y azúcar glas al salir del horno.</p>
+          <p class="producto-precio"><span>Individual</span> 2,20 €</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== Carta =================== -->
+  <section class="seccion seccion-papel" id="carta">
+    <div class="contenedor">
+      <header class="seccion-cabecera seccion-cabecera--fila reveal">
+        <div>
+          <p class="antetitulo"><span>02</span> La carta</p>
+          <h2 class="seccion-titulo">Del horno <em>al mostrador.</em></h2>
+        </div>
+        <p class="seccion-intro">Horneamos en tandas pequeñas durante toda la mañana. Los precios pueden variar con el precio de la harina.</p>
+      </header>
+
+      <div class="carta" data-carta>
+        <div class="carta-pestanas" role="tablist" aria-label="Categorías de la carta">
+          <button type="button" role="tab" id="tab-panes" aria-controls="panel-panes" aria-selected="true">Panes</button>
+          <button type="button" role="tab" id="tab-bolleria" aria-controls="panel-bolleria" aria-selected="false" tabindex="-1">Bollería</button>
+          <button type="button" role="tab" id="tab-dulces" aria-controls="panel-dulces" aria-selected="false" tabindex="-1">Dulces</button>
+          <button type="button" role="tab" id="tab-salados" aria-controls="panel-salados" aria-selected="false" tabindex="-1">Salados</button>
+          <span class="carta-indicador" aria-hidden="true"></span>
+        </div>
+
+        <!-- ✏️ EDITAR: cada <li> es una línea de la carta -->
+        <div class="carta-panel" id="panel-panes" role="tabpanel" aria-labelledby="tab-panes">
+          <div class="carta-ilu" aria-hidden="true"><svg><use href="#i-centeno"/></svg></div>
+          <h3 class="carta-categoria">Panes</h3>
+          <ul class="carta-lista">
+            <li><span class="carta-nombre">Hogaza de masa madre <small>1 kg · también media</small></span><span class="carta-puntos"></span><span class="carta-precio">4,80 €</span></li>
+            <li><span class="carta-nombre">Barra de leña <small>250 g</small></span><span class="carta-puntos"></span><span class="carta-precio">1,40 €</span></li>
+            <li><span class="carta-nombre">Pan de centeno integral <small>con semillas de alcaravea</small></span><span class="carta-puntos"></span><span class="carta-precio">3,90 €</span></li>
+            <li><span class="carta-nombre">Chapata de aceite <small>alta hidratación</small></span><span class="carta-puntos"></span><span class="carta-precio">2,10 €</span></li>
+            <li><span class="carta-nombre">Pan de espelta <small>100% espelta ecológica</small></span><span class="carta-puntos"></span><span class="carta-precio">4,20 €</span></li>
+            <li><span class="carta-nombre">Pan de molde <small>de mantequilla, para tostar</small></span><span class="carta-puntos"></span><span class="carta-precio">3,60 €</span></li>
+          </ul>
+        </div>
+
+        <div class="carta-panel" id="panel-bolleria" role="tabpanel" aria-labelledby="tab-bolleria">
+          <div class="carta-ilu" aria-hidden="true"><svg><use href="#i-croissant"/></svg></div>
+          <h3 class="carta-categoria">Bollería</h3>
+          <ul class="carta-lista">
+            <li><span class="carta-nombre">Cruasán de mantequilla</span><span class="carta-puntos"></span><span class="carta-precio">1,90 €</span></li>
+            <li><span class="carta-nombre">Napolitana de chocolate <small>chocolate negro 70%</small></span><span class="carta-puntos"></span><span class="carta-precio">2,10 €</span></li>
+            <li><span class="carta-nombre">Caracola de canela</span><span class="carta-puntos"></span><span class="carta-precio">2,30 €</span></li>
+            <li><span class="carta-nombre">Ensaimada <small>sábados y domingos</small></span><span class="carta-puntos"></span><span class="carta-precio">2,20 €</span></li>
+            <li><span class="carta-nombre">Magdalena de aceite de oliva</span><span class="carta-puntos"></span><span class="carta-precio">1,20 €</span></li>
+          </ul>
+        </div>
+
+        <div class="carta-panel" id="panel-dulces" role="tabpanel" aria-labelledby="tab-dulces">
+          <div class="carta-ilu" aria-hidden="true"><svg><use href="#i-tarta"/></svg></div>
+          <h3 class="carta-categoria">Dulces</h3>
+          <ul class="carta-lista">
+            <li><span class="carta-nombre">Tarta de queso <small>porción</small></span><span class="carta-puntos"></span><span class="carta-precio">4,50 €</span></li>
+            <li><span class="carta-nombre">Bizcocho de limón y yogur</span><span class="carta-puntos"></span><span class="carta-precio">9,00 €</span></li>
+            <li><span class="carta-nombre">Torrijas <small>solo en Cuaresma</small></span><span class="carta-puntos"></span><span class="carta-precio">2,50 €</span></li>
+            <li><span class="carta-nombre">Pastas de té <small>250 g</small></span><span class="carta-puntos"></span><span class="carta-precio">6,00 €</span></li>
+            <li><span class="carta-nombre">Roscón de Reyes <small>por encargo, en diciembre y enero</small></span><span class="carta-puntos"></span><span class="carta-precio">desde 18 €</span></li>
+          </ul>
+        </div>
+
+        <div class="carta-panel" id="panel-salados" role="tabpanel" aria-labelledby="tab-salados">
+          <div class="carta-ilu" aria-hidden="true"><svg><use href="#i-empanada"/></svg></div>
+          <h3 class="carta-categoria">Salados</h3>
+          <ul class="carta-lista">
+            <li><span class="carta-nombre">Empanada gallega <small>atún o carne, porción</small></span><span class="carta-puntos"></span><span class="carta-precio">3,20 €</span></li>
+            <li><span class="carta-nombre">Empanadilla de bonito</span><span class="carta-puntos"></span><span class="carta-precio">1,80 €</span></li>
+            <li><span class="carta-nombre">Coca de verduras asadas</span><span class="carta-puntos"></span><span class="carta-precio">3,00 €</span></li>
+            <li><span class="carta-nombre">Bocadillo del día <small>en barra de leña</small></span><span class="carta-puntos"></span><span class="carta-precio">4,50 €</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== El oficio =================== -->
+  <section class="seccion oficio" id="oficio">
+    <div class="contenedor">
+      <div class="oficio-intro">
+        <p class="antetitulo reveal"><span>03</span> El oficio</p>
+        <!-- ✏️ EDITAR: la historia del negocio -->
+        <p class="oficio-manifiesto reveal">
+          Mi abuelo encendía el horno con sarmientos. Nosotros seguimos usando leña, seguimos amasando de noche y seguimos sin aditivos.
+          <em>No es nostalgia: es que el pan sabe mejor así.</em>
+        </p>
+      </div>
+
+      <dl class="cifras">
+        <div class="cifra reveal"><dt>Horas de fermentación</dt><dd><span data-contar="48">48</span></dd></div>
+        <div class="cifra reveal"><dt>Panes cada mañana</dt><dd><span data-contar="400">400</span></dd></div>
+        <div class="cifra reveal"><dt>Generaciones en el obrador</dt><dd><span data-contar="3">3</span></dd></div>
+        <div class="cifra reveal"><dt>Aditivos y mejorantes</dt><dd><span>0</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- =================== La madrugada (proceso) =================== -->
+  <section class="madrugada" aria-labelledby="titulo-madrugada" data-proceso>
+    <div class="contenedor">
+      <header class="seccion-cabecera reveal">
+        <p class="antetitulo antetitulo--claro"><span>04</span> Mientras duermes</p>
+        <h2 class="seccion-titulo" id="titulo-madrugada">Una noche <em>en el obrador.</em></h2>
+      </header>
+
+      <ol class="pasos">
+        <li class="paso">
+          <span class="paso-hora">03:30</span>
+          <span class="paso-punto" aria-hidden="true"></span>
+          <h3>Amasamos</h3>
+          <p>La masa madre lleva despierta desde la tarde anterior. Harina, agua, sal y tiempo.</p>
+        </li>
+        <li class="paso">
+          <span class="paso-hora">04:45</span>
+          <span class="paso-punto" aria-hidden="true"></span>
+          <h3>Formamos</h3>
+          <p>Cada pieza se pesa y se forma a mano. Ninguna sale igual que la anterior.</p>
+        </li>
+        <li class="paso">
+          <span class="paso-hora">06:00</span>
+          <span class="paso-punto" aria-hidden="true"></span>
+          <h3>Horneamos</h3>
+          <p>Leña de encina, piedra a 260 °C y vapor para que la corteza se abra.</p>
+        </li>
+        <li class="paso">
+          <span class="paso-hora">07:30</span>
+          <span class="paso-punto" aria-hidden="true"></span>
+          <h3>Abrimos</h3>
+          <p>El primer pan aún está templado cuando subimos la persiana.</p>
+        </li>
+        <span class="pasos-linea" aria-hidden="true"><span class="pasos-progreso" data-proceso-linea></span></span>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =================== Encargos =================== -->
+  <section class="seccion encargos" id="encargos">
+    <div class="contenedor encargos-grid">
+      <div class="encargos-texto reveal">
+        <p class="antetitulo"><span>05</span> Encargos</p>
+        <h2 class="seccion-titulo">Tartas, roscones <em>y bandejas para compartir.</em></h2>
+        <p class="seccion-intro">Cumpleaños, comuniones, desayunos de oficina. Cuéntanos qué necesitas y te confirmamos por WhatsApp en unas horas.</p>
+        <ul class="encargos-notas">
+          <li>Encargos con <strong>48 horas</strong> de antelación.</li>
+          <li>Roscones de Reyes: pide antes del <strong>3 de enero</strong>.</li>
+          <li>Opciones sin lactosa bajo petición.</li>
+        </ul>
+        <div class="encargos-ilu" aria-hidden="true">
+          <svg class="ilu-tarta"><use href="#i-tarta"/></svg>
+          <svg class="ilu-magdalena"><use href="#i-magdalena"/></svg>
+        </div>
+      </div>
+
+      <form class="formulario reveal" data-encargo novalidate>
+        <div class="formulario-cabecera">
+          <h3>Haz tu encargo</h3>
+          <p>Se abrirá WhatsApp con el mensaje ya escrito.</p>
+        </div>
+
+        <div class="campo">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej. Lucía">
+          <p class="campo-error" data-error-de="nombre">Dinos cómo te llamas.</p>
+        </div>
+
+        <div class="campo">
+          <label for="f-producto">¿Qué quieres encargar?</label>
+          <select id="f-producto" name="producto" required>
+            <option value="">Elige una opción</option>
+            <option>Tarta</option>
+            <option>Roscón de Reyes</option>
+            <option>Bandeja de bollería</option>
+            <option>Pan para un evento</option>
+            <option>Otra cosa</option>
+          </select>
+          <p class="campo-error" data-error-de="producto">Elige qué quieres encargar.</p>
+        </div>
+
+        <div class="campo-fila">
+          <div class="campo">
+            <label for="f-fecha">Para el día</label>
+            <input id="f-fecha" name="fecha" type="date" required>
+            <p class="campo-error" data-error-de="fecha">Elige una fecha a partir de pasado mañana.</p>
+          </div>
+          <div class="campo">
+            <label for="f-cantidad">Raciones / unidades</label>
+            <input id="f-cantidad" name="cantidad" type="number" min="1" max="500" inputmode="numeric" placeholder="Ej. 8">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="f-notas">Detalles <span class="opcional">(opcional)</span></label>
+          <textarea id="f-notas" name="notas" rows="3" placeholder="Sabor, mensaje en la tarta, alergias…"></textarea>
+        </div>
+
+        <button class="btn btn-primario btn-bloque" type="submit">
+          <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Enviar encargo por WhatsApp</span>
+        </button>
+        <p class="formulario-ok" data-encargo-ok role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =================== Galería =================== -->
+  <section class="seccion galeria-seccion" aria-labelledby="titulo-galeria">
+    <div class="contenedor">
+      <header class="seccion-cabecera seccion-cabecera--fila reveal">
+        <div>
+          <p class="antetitulo"><span>06</span> Del obrador</p>
+          <h2 class="seccion-titulo" id="titulo-galeria">Harina <em>en las manos.</em></h2>
+        </div>
+        <a class="enlace-flecha" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span>Síguenos en Instagram</span>
+        </a>
+      </header>
+
+      <!-- ✏️ EDITAR: sustituye estas imágenes por fotos reales (mismo nombre de archivo) -->
+      <div class="galeria">
+        <figure class="galeria-item galeria-item--grande reveal"><img src="assets/img/galeria-1.webp" alt="Hogazas recién salidas del horno" loading="lazy" decoding="async" width="1200" height="1500"><figcaption>La primera hornada</figcaption></figure>
+        <figure class="galeria-item reveal"><img src="assets/img/galeria-2.webp" alt="Cruasanes de mantequilla en la bandeja" loading="lazy" decoding="async" width="900" height="900"><figcaption>Bollería de mantequilla</figcaption></figure>
+        <figure class="galeria-item reveal"><img src="assets/img/galeria-3.webp" alt="Ensaimadas espolvoreadas con azúcar glas" loading="lazy" decoding="async" width="900" height="900"><figcaption>Ensaimadas del domingo</figcaption></figure>
+        <figure class="galeria-item galeria-item--ancho reveal"><img src="assets/img/galeria-4.webp" alt="Barras de pan sobre la mesa de madera" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Barras greñadas a mano</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== Opiniones =================== -->
+  <section class="seccion seccion-papel opiniones" aria-labelledby="titulo-opiniones">
+    <div class="contenedor">
+      <header class="seccion-cabecera reveal">
+        <p class="antetitulo"><span>07</span> Lo que dicen en el barrio</p>
+        <h2 class="seccion-titulo" id="titulo-opiniones">Clientes <em>de toda la vida.</em></h2>
+      </header>
+
+      <!-- ✏️ EDITAR: opiniones reales (por ejemplo, copiadas de Google) -->
+      <div class="citas">
+        <figure class="cita reveal">
+          <blockquote>«Vengo cada sábado por la hogaza y una ensaimada para mi madre. Diez años y nunca me ha fallado.»</blockquote>
+          <figcaption><strong>Carmen R.</strong><span>Vecina de la calle</span></figcaption>
+        </figure>
+        <figure class="cita reveal">
+          <blockquote>«Les encargamos la tarta de la comunión y todavía nos preguntan dónde la compramos.»</blockquote>
+          <figcaption><strong>Javier y Ana</strong><span>Encargo de tarta</span></figcaption>
+        </figure>
+        <figure class="cita reveal">
+          <blockquote>«El pan de centeno aguanta toda la semana. Es de esos sitios que ya casi no quedan.»</blockquote>
+          <figcaption><strong>Miguel Á.</strong><span>Cliente desde 2009</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== Visítanos =================== -->
+  <section class="seccion visitanos" id="visitanos">
+    <div class="contenedor visitanos-grid">
+      <div class="visitanos-info reveal">
+        <p class="antetitulo"><span>08</span> Visítanos</p>
+        <h2 class="seccion-titulo">Te esperamos <em>con el pan caliente.</em></h2>
+
+        <!-- ✏️ EDITAR: dirección y teléfono -->
+        <address class="contacto">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Horno+12+Madrid" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>Calle del Horno, 12<br>28001 Madrid</span>
+          </a>
+          <a href="tel:+34600000000">
+            <svg class="ico" aria-hidden="true"><use href="#i-telefono"/></svg>
+            <span>600 000 000</span>
+          </a>
+          <a href="https://wa.me/34600000000" target="_blank" rel="noopener" data-wa>
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span>WhatsApp para encargos</span>
+          </a>
+        </address>
+
+        <!-- ✏️ EDITAR: horario. data-dias: 1=lunes … 7=domingo.
+             Escribe las horas como "7:30 – 14:30"; "Cerrado" si no abre. -->
+        <table class="horario" data-horario>
+          <caption>Horario</caption>
+          <tbody>
+            <tr data-dias="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+            <tr data-dias="2"><th scope="row">Martes</th><td>7:30 – 14:30 · 17:00 – 20:30</td></tr>
+            <tr data-dias="3"><th scope="row">Miércoles</th><td>7:30 – 14:30 · 17:00 – 20:30</td></tr>
+            <tr data-dias="4"><th scope="row">Jueves</th><td>7:30 – 14:30 · 17:00 – 20:30</td></tr>
+            <tr data-dias="5"><th scope="row">Viernes</th><td>7:30 – 14:30 · 17:00 – 20:30</td></tr>
+            <tr data-dias="6"><th scope="row">Sábado</th><td>8:00 – 14:30</td></tr>
+            <tr data-dias="7"><th scope="row">Domingo</th><td>8:30 – 14:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mapa reveal">
+        <!-- ✏️ EDITAR: cambia "Calle+del+Horno+12+Madrid" por la dirección real -->
+        <iframe title="Mapa: cómo llegar a Obrador La Espiga" src="https://www.google.com/maps?q=Calle+del+Horno+12+Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =================== Pie =================== -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-arriba">
+      <p class="pie-lema">Vuelve mañana: <em>habrá pan nuevo.</em></p>
+      <a class="btn btn-primario" href="https://wa.me/34600000000" target="_blank" rel="noopener" data-wa>
+        <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escríbenos</span>
+      </a>
+    </div>
+
+    <div class="pie-medio">
+      <a class="marca marca--pie" href="#inicio">
+        <svg class="marca-icono" aria-hidden="true"><use href="#i-espiga"/></svg>
+        <span class="marca-texto">Obrador <em>La Espiga</em></span>
+      </a>
+      <nav class="pie-links" aria-label="Pie de página">
+        <a href="#pan">El pan</a>
+        <a href="#carta">Carta</a>
+        <a href="#encargos">Encargos</a>
+        <a href="#visitanos">Horario</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+
+    <div class="pie-abajo">
+      <p>© <span data-anio>2026</span> Obrador La Espiga · Calle del Horno, 12 · Madrid</p>
+      <a href="aviso-legal.html">Aviso legal y privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa data-wa-flotante>
+  <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+
+</body>
+</html>
