@@ -412,7 +412,9 @@ main { position: relative; isolation: isolate; }
 }
 @media (max-width: 539px) {
   .hero-ctas .btn { width: 100%; }
-  .hero-visual { min-height: 360px; }
+  .hero-visual { min-height: 0; display: block; }
+  .hero-visual .flotante { width: 72%; margin: 0 auto; }
+  .tarjeta-cita { position: relative; right: auto; bottom: auto; width: 100%; margin-top: -2.5rem; }
   .nav { inset-inline: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
