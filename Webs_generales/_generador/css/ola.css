@@ -4,7 +4,7 @@
 :root { --radius: 999px; --radius-card: 32px; }
 h1, h2, h3 { letter-spacing: -0.025em; }
 .sec-title { font-weight: 600; }
-.sec-title em, .hero-title em, .cta-final em { font-style: normal; color: var(--accent-ink); position: relative; white-space: nowrap; }
+.sec-title em, .hero-title em, .cta-final em { font-style: normal; color: var(--accent-ink); position: relative; }
 .kicker { color: var(--accent-ink); }
 
 /* Olas animadas */
