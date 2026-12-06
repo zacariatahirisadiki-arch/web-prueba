@@ -63,7 +63,7 @@ SITIO = dict(
             ("Si no está, llega", "Pedidos a proveedores cada día. En 24-48 horas lo tienes."),
             ("Para casa y para profesionales", "Atendemos igual al vecino que al instalador."),
         ],
-        datos=[(15000, "+", "referencias"), (50, "", "años en el barrio"), (24, " h", "para pedidos especiales")],
+        datos=[(15, ".000+", "referencias"), (50, "", "años en el barrio"), (24, " h", "para pedidos especiales")],
     ),
     pasos=dict(
         id="servicios",

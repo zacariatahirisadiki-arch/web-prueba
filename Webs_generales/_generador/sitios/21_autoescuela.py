@@ -85,7 +85,7 @@ SITIO = dict(
             ("Horarios flexibles", "Prácticas desde las 8 de la mañana hasta las 9 de la noche."),
             ("Coches nuevos", "Flota renovada, con doble mando y cambio manual o automático."),
         ],
-        datos=[(92, " %", "aprobados en teórico"), (20, "", "años enseñando"), (5000, "+", "alumnos con carnet")],
+        datos=[(92, " %", "aprobados en teórico"), (20, "", "años enseñando"), (5, ".000+", "alumnos con carnet")],
     ),
     opiniones=[
         ("Me daba pánico conducir y mi profesor tuvo una paciencia infinita. Aprobé a la primera.", "Lucía G.", "Permiso B"),
