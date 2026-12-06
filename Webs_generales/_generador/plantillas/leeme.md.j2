@@ -1,0 +1,29 @@
+# {{ s.nombre }} — web genérica de {{ s.tipo|lower }}
+
+Web estática lista para subir a Hostinger o a cualquier hosting. No hay que instalar nada.
+
+- **Ver en local:** abre `index.html` con doble clic.
+- **Publicar:** sube **todo el contenido de esta carpeta**, incluido `.htaccess` (que está oculto), a `public_html` desde el Administrador de archivos de Hostinger.
+
+## Qué cambiar para cada cliente
+
+Usa **Buscar y reemplazar** en `index.html`:
+
+| Dato de ejemplo | Qué es |
+|---|---|
+| `{{ s.nombre }}` | Nombre del negocio (también en `lib/manifest.js`) |
+| `{{ s.logo_a }}`{% if s.logo_b %} + `{{ s.logo_b }}`{% endif %} | Logotipo de texto (menú y pie) |
+| `{{ c.tel_visible }}` / `{{ c.tel_link }}` | Teléfono |
+| `{{ c.whatsapp }}` | Número de WhatsApp con prefijo 34, sin `+` (también en `lib/manifest.js`) |
+| `{{ c.direccion }}` / `{{ c.cp_ciudad }}` / `{{ c.ciudad }}` | Dirección y ciudad |
+| `{{ c.email }}` | Email |
+| `{{ c.instagram }}` | Instagram |
+| `{{ c.mapa_q }}` | Ubicación del mapa (pon la dirección real) |
+
+- **Precios, servicios, textos y opiniones:** están escritos tal cual en `index.html`.
+- **Horario:** cámbialo en `index.html` (sección «Horario») **y** en `lib/manifest.js`. Este último es el que calcula el aviso «Abierto ahora / Cerrado».
+- **Colores y tipografías:** `styles.css`, bloque `:root` del principio.
+- **Fotos:** guárdalas en `assets/img/` en formato `.webp`.
+- **Caché:** cada vez que cambies `styles.css` o `main.js`, sube el número `?v={{ v }}` en `index.html` (por ejemplo, a la fecha de hoy). Así nadie verá la versión antigua.
+
+Estilo de esta web: **{{ s.estilo }}**.

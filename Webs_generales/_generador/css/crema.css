@@ -1,0 +1,149 @@
+/* =============================================================
+   6. Estilo «Crema editorial» (arquetipo 01)
+   ============================================================= */
+:root { --radius: 999px; --radius-card: 28px; }
+.sec-title em, .hero-title em, .cta-final em, .manifiesto-txt em, .nav-logo em, .pie-marca em { font-style: italic; font-weight: 400; color: var(--accent-ink); }
+
+/* Nav: transparente → crema sólida */
+.nav { color: var(--ink); }
+.nav.is-scrolled, .nav.is-menu { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.nav-cta { padding: .75rem 1.25rem; min-height: 0; font-size: .92rem; }
+
+/* Portada */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 4rem; }
+.hero-grid { display: grid; gap: 3rem; align-items: center; }
+.hero-title { font-size: clamp(2.8rem, 8vw, 5.8rem); line-height: .98; font-weight: 500; max-width: 14ch; }
+.hero-sub { margin-top: 1.5rem; font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink-soft); max-width: 44ch; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+.hero .estado { margin-top: 1.6rem; color: var(--ink-soft); }
+
+.hero-visual { position: relative; width: min(100%, 460px); margin-inline: auto; }
+.arco {
+  position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 32px 32px; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 100%, var(--accent-2) 0%, transparent 60%),
+    radial-gradient(90% 60% at 20% 10%, color-mix(in srgb, var(--accent) 55%, var(--bg)) 0%, transparent 70%),
+    linear-gradient(170deg, var(--bg-2), color-mix(in srgb, var(--accent) 35%, var(--bg-2)));
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--accent) 70%, transparent);
+  display: grid; place-items: center;
+}
+.arco-grano { position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
+.arco-icono { font-size: clamp(7rem, 22vw, 10rem); filter: drop-shadow(0 30px 30px rgba(60,30,10,.35)); animation: flota 6s var(--ease-soft) infinite alternate; }
+.orbita { position: absolute; font-size: 2.4rem; filter: drop-shadow(0 10px 12px rgba(60,30,10,.25)); animation: flota 5s var(--ease-soft) infinite alternate; }
+.orbita.o1 { top: 18%; left: 14%; animation-delay: -1s; }
+.orbita.o2 { top: 30%; right: 12%; animation-delay: -2.5s; font-size: 2rem; }
+.orbita.o3 { bottom: 16%; left: 20%; animation-delay: -3.5s; font-size: 2.1rem; }
+@keyframes flota { from { transform: translateY(-8px) rotate(-3deg); } to { transform: translateY(10px) rotate(3deg); } }
+
+.sello { position: absolute; width: 132px; height: 132px; top: -18px; right: -14px; animation: gira 24s linear infinite; }
+.sello-fondo { fill: var(--ink); }
+.sello text { fill: var(--bg); font-family: var(--body); font-size: 15.5px; font-weight: 600; letter-spacing: 3.2px; text-transform: uppercase; }
+.sello .sello-centro { font-family: var(--display); font-size: 40px; letter-spacing: 0; font-style: italic; fill: var(--accent-2); }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.hero-nota {
+  position: absolute; left: -12px; bottom: 28px; max-width: 220px;
+  background: var(--surface); border-radius: 18px; padding: .9rem 1.1rem;
+  box-shadow: 0 20px 40px -20px rgba(40,25,10,.35); font-size: .88rem; line-height: 1.35;
+  display: grid; gap: .15rem;
+}
+.hero-nota strong { font-family: var(--display); font-size: 1.05rem; font-weight: 600; }
+.hero-nota span { color: var(--ink-soft); }
+
+/* Ticker */
+.ticker { border-block: 1px solid var(--line); padding: 1.1rem 0; background: var(--bg-2); }
+.ticker span { font-family: var(--display); font-style: italic; font-size: clamp(1.4rem, 3.4vw, 2.2rem); padding-inline: 1.4rem; }
+.ticker i { font-style: normal; color: var(--accent); align-self: center; }
+
+/* Manifiesto */
+.manifiesto-grid { display: grid; gap: 1.5rem; }
+.manifiesto-num { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--accent-ink); }
+.manifiesto-txt { font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 2.7rem); line-height: 1.22; font-weight: 400; letter-spacing: -0.015em; max-width: 30ch; }
+
+/* Bento */
+.bento { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.bento-card {
+  position: relative; overflow: hidden; border-radius: var(--radius-card);
+  padding: 1.6rem; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+}
+.bento-card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--hx, 50%) var(--hy, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); pointer-events: none; }
+.bento-card:hover { box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent); }
+.bento-card:hover::before { opacity: 1; }
+.bento-card.t1 { background: var(--bg-2); }
+.bento-card.t2 { background: color-mix(in srgb, var(--accent-2) 26%, var(--surface)); }
+.bento-icono { position: absolute; top: 1.2rem; right: 1.3rem; font-size: 3.6rem; transition: transform .6s var(--ease-bounce); }
+.bento-card:hover .bento-icono { transform: scale(1.12) rotate(-8deg); }
+.bento-tag { position: absolute; top: 1.4rem; left: 1.4rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: .35rem .7rem; border-radius: 999px; }
+.bento-body { position: relative; }
+.bento-card h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: .5rem; }
+.bento-card p { color: var(--ink-soft); font-size: .98rem; max-width: 40ch; }
+.bento-card .bento-precio { margin-top: 1rem; font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--accent-ink); }
+.catalogo-nota { margin-top: 2rem; font-size: .95rem; color: var(--ink-mute); }
+
+/* Nosotros */
+.nosotros { background: var(--ink); color: var(--bg); }
+.nosotros .kicker { color: var(--accent-2); }
+.nosotros .sec-title em { color: var(--accent-2); }
+.pilares { list-style: none; display: grid; gap: 2rem; counter-reset: p; border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent); padding-top: 2rem; }
+.pilar-n { font-family: var(--display); font-style: italic; color: var(--accent-2); font-size: 1.1rem; }
+.pilares h3 { font-size: 1.6rem; font-weight: 500; margin: .6rem 0 .6rem; }
+.pilares p { opacity: .78; max-width: 38ch; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem; }
+.datos dt { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; font-weight: 400; }
+.datos dd { margin-top: .5rem; font-size: .9rem; opacity: .7; }
+
+/* Opiniones */
+.opinion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2rem; display: flex; flex-direction: column; }
+.opinion blockquote { font-family: var(--display); font-size: 1.25rem; line-height: 1.4; flex: 1; }
+
+/* Visita */
+.visita { background: var(--bg-2); }
+.visita-info { display: grid; gap: 2rem; align-content: start; }
+.visita .estado { margin-top: 1.2rem; }
+
+/* CTA final con mesh */
+.cta-final { position: relative; padding-block: clamp(5rem, 12vw, 9rem); color: var(--on-accent); text-align: center; overflow: clip;
+  background:
+    radial-gradient(60% 80% at 15% 20%, color-mix(in srgb, var(--accent-2) 70%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 85% 80%, color-mix(in srgb, var(--ink) 60%, transparent), transparent 70%),
+    var(--accent);
+}
+.cta-in { max-width: 760px; }
+.cta-final h2 { font-size: clamp(2.2rem, 6vw, 4.2rem); font-weight: 500; }
+.cta-final h2 em { color: inherit; }
+.cta-final p { margin: 1.2rem auto 2.2rem; font-size: 1.15rem; opacity: .9; max-width: 48ch; }
+.btn-claro { background: var(--surface); color: var(--ink); }
+.btn-claro:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); }
+
+/* FAQ y pie */
+.faq summary { font-family: var(--display); font-weight: 500; font-size: 1.3rem; }
+.pie { background: var(--ink); color: var(--bg); }
+.pie-lema { margin-top: 1rem; opacity: .7; max-width: 30ch; }
+.pie-marca em { color: var(--accent-2); }
+
+/* Responsive */
+@media (min-width: 720px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento-card:first-child { grid-row: span 2; min-height: 540px; }
+  .bento-card:first-child .bento-icono { font-size: 6rem; }
+  .bento-card:last-child { grid-column: span 2; }
+  .pilares { grid-template-columns: repeat(3, 1fr); }
+  .manifiesto-grid { grid-template-columns: 1fr 4fr; }
+}
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+  .bento { grid-template-columns: repeat(3, 1fr); }
+  .bento-card:nth-child(4) { grid-column: span 2; }
+}
+@media (max-width: 539px) {
+  .hero { padding-top: calc(var(--nav-h) + 1.5rem); }
+  .hero-ctas .btn { width: 100%; }
+  .sello { width: 104px; height: 104px; right: -4px; }
+  .hero-nota { left: 0; bottom: 16px; }
+  .datos { grid-template-columns: 1fr; gap: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sello, .marquee-track { animation-duration: 80s; }
+}

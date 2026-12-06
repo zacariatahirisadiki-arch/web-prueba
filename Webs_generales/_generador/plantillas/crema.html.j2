@@ -1,0 +1,118 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 01 · Editorial Light Cream — sello giratorio + marquee + bento con tilt #}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-txt">
+          <p class="kicker" data-hero-in>{{ s.hero.kicker }}</p>
+          <h1 class="hero-title" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+          <p class="hero-sub" data-hero-in>{{ s.hero.sub }}</p>
+          <div class="hero-ctas" data-hero-in>
+            {{ p.btn_wa(magnetic=True) }}
+            <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+          </div>
+          <p class="estado" data-estado data-hero-in>Consulta nuestro horario</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="arco" data-parallax="30">
+            <div class="arco-grano"></div>
+            <span class="arco-icono">{{ s.hero.icono }}</span>
+            {% for ic in s.hero.orbitas %}<span class="orbita o{{ loop.index }}">{{ ic }}</span>{% endfor %}
+          </div>
+          <svg class="sello" viewBox="0 0 200 200">
+            <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <circle cx="100" cy="100" r="98" class="sello-fondo"/>
+            <text><textPath href="#circulo">{{ s.hero.sello }}</textPath></text>
+            <text x="100" y="114" text-anchor="middle" class="sello-centro">{{ s.hero.sello_centro }}</text>
+          </svg>
+          <div class="hero-nota">
+            <strong>{{ s.hero.nota_t }}</strong>
+            <span>{{ s.hero.nota_d }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TICKER ================= -->
+    <div class="ticker marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {% for _ in range(2) %}{% for m in s.marquee %}<span>{{ m }}</span><i>✦</i>{% endfor %}{% endfor %}
+      </div>
+    </div>
+
+    <!-- ================= MANIFIESTO ================= -->
+    <section class="sec manifiesto" aria-label="Quiénes somos">
+      <div class="wrap manifiesto-grid">
+        <p class="manifiesto-num" data-reveal>{{ s.manifiesto.num }}</p>
+        <p class="manifiesto-txt" data-reveal style="--d:.08s">{{ s.manifiesto.texto|safe }}</p>
+      </div>
+    </section>
+
+    <!-- ================= CATÁLOGO (bento) ================= -->
+    <section class="sec catalogo" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">{{ s.catalogo.kicker }}</p>
+          <h2 class="sec-title" id="cat-t">{{ s.catalogo.titulo|safe }}</h2>
+          <p class="sec-intro">{{ s.catalogo.intro }}</p>
+        </header>
+        <div class="bento">
+          {% for it in s.catalogo.lista %}
+          <article class="bento-card t{{ it.tono|default(loop.index0 % 3) }}" data-tilt="6" data-reveal style="--d:{{ (loop.index0 % 3) * 0.07 }}s">
+            <span class="bento-icono" aria-hidden="true">{{ it.icono }}</span>
+            {% if it.tag %}<span class="bento-tag">{{ it.tag }}</span>{% endif %}
+            <div class="bento-body">
+              <h3>{{ it.nombre }}</h3>
+              <p>{{ it.desc }}</p>
+              <p class="bento-precio">{{ it.precio }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="catalogo-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">{{ s.nosotros.kicker }}</p>
+          <h2 class="sec-title" id="nos-t">{{ s.nosotros.titulo|safe }}</h2>
+        </header>
+        <ol class="pilares">
+          {% for t, d in s.nosotros.pilares %}
+          <li data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><span class="pilar-n">0{{ loop.index }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+          {% endfor %}
+        </ol>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec testimonios" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Opiniones", "Lo que dicen <em>los vecinos</em>") }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+
+    <!-- ================= ENCARGOS ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <p>{{ s.cta_final.texto }}</p>
+        {{ p.btn_wa(clase="btn btn-claro", magnetic=True) }}
+      </div>
+    </section>
+
+    {{ p.seccion_faq() }}
+{% endblock %}

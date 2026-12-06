@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Panadería y pastelería
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Panadería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Panadería · Panadería y pastelería en Tu Ciudad</title>
+  <meta name="description" content="Panadería y pastelería artesana: pan de masa madre, bollería de mantequilla y tartas por encargo. Encarga por WhatsApp y recoge sin esperas.">
+  <meta name="theme-color" content="#f6efe3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Panadería · Panadería y pastelería">
+  <meta property="og:description" content="Panadería y pastelería artesana: pan de masa madre, bollería de mantequilla y tartas por encargo. Encarga por WhatsApp y recoge sin esperas.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Tu Panadería",
+  "description": "Panadería y pastelería artesana: pan de masa madre, bollería de mantequilla y tartas por encargo. Encarga por WhatsApp y recoge sin esperas.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "07:00",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "07:00",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "07:00",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "07:00",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "07:00",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "07:30",
+      "closes": "14:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Su",
+      "opens": "08:00",
+      "closes": "14:00"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-crema">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Panadería, ir al inicio">Tu <em>Panadería</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#productos">Productos</a><a href="#nosotros">El obrador</a><a href="#visita">Horario</a><a href="#faq">Encargos</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener">Encargar</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#productos">Productos</a></li><li><a href="#nosotros">El obrador</a></li><li><a href="#visita">Horario</a></li><li><a href="#faq">Encargos</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-txt">
+          <p class="kicker" data-hero-in>Obrador de barrio · Desde 1998</p>
+          <h1 class="hero-title" data-hero-in>Pan que huele <em>a mañana</em>.</h1>
+          <p class="hero-sub" data-hero-in>Masa madre con 24 horas de fermentación, bollería de mantequilla y tartas hechas a mano. Lo de siempre, pero bien hecho.</p>
+          <div class="hero-ctas" data-hero-in>
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+            <a class="btn btn-ghost" href="#productos">Ver el mostrador</a>
+          </div>
+          <p class="estado" data-estado data-hero-in>Consulta nuestro horario</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="arco" data-parallax="30">
+            <div class="arco-grano"></div>
+            <span class="arco-icono">🥐</span>
+<span class="orbita o1">🌾</span><span class="orbita o2">🥖</span><span class="orbita o3">🍓</span>          </div>
+          <svg class="sello" viewBox="0 0 200 200">
+            <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <circle cx="100" cy="100" r="98" class="sello-fondo"/>
+            <text><textPath href="#circulo">Hecho a mano · Cada mañana · </textPath></text>
+            <text x="100" y="114" text-anchor="middle" class="sello-centro">✦</text>
+          </svg>
+          <div class="hero-nota">
+            <strong>Sale del horno a las 7:00</strong>
+            <span>La segunda hornada, a mediodía.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TICKER ================= -->
+    <div class="ticker marquee" aria-hidden="true">
+      <div class="marquee-track">
+<span>Masa madre</span><i>✦</i><span>Croissant de mantequilla</span><i>✦</i><span>Pan de centeno</span><i>✦</i><span>Tartas por encargo</span><i>✦</i><span>Empanadas</span><i>✦</i><span>Roscón en temporada</span><i>✦</i><span>Masa madre</span><i>✦</i><span>Croissant de mantequilla</span><i>✦</i><span>Pan de centeno</span><i>✦</i><span>Tartas por encargo</span><i>✦</i><span>Empanadas</span><i>✦</i><span>Roscón en temporada</span><i>✦</i>      </div>
+    </div>
+
+    <!-- ================= MANIFIESTO ================= -->
+    <section class="sec manifiesto" aria-label="Quiénes somos">
+      <div class="wrap manifiesto-grid">
+        <p class="manifiesto-num" data-reveal>(01) — El oficio</p>
+        <p class="manifiesto-txt" data-reveal style="--d:.08s">Amasamos de madrugada para que el pan llegue <em>tibio</em> a tu mesa. Harinas de molino, agua, sal y tiempo: no hace falta más.</p>
+      </div>
+    </section>
+
+    <!-- ================= CATÁLOGO (bento) ================= -->
+    <section class="sec catalogo" id="productos" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">El mostrador</p>
+          <h2 class="sec-title" id="cat-t">Lo que sale <em>del horno</em></h2>
+          <p class="sec-intro">Una selección que cambia con la temporada. Si buscas algo concreto, encárgalo y lo apartamos.</p>
+        </header>
+        <div class="bento">
+          <article class="bento-card t2" data-tilt="6" data-reveal style="--d:0.0s">
+            <span class="bento-icono" aria-hidden="true">🥖</span>
+<span class="bento-tag">La favorita</span>            <div class="bento-body">
+              <h3>Hogaza de masa madre</h3>
+              <p>Corteza crujiente, miga húmeda y alveolada. Fermentación lenta de 24 horas con harina de trigo y espelta.</p>
+              <p class="bento-precio">4,20 € · 800 g</p>
+            </div>
+          </article>
+          <article class="bento-card t0" data-tilt="6" data-reveal style="--d:0.07s">
+            <span class="bento-icono" aria-hidden="true">🥐</span>
+            <div class="bento-body">
+              <h3>Croissant de mantequilla</h3>
+              <p>Hojaldre de tres días, 27 capas y mantequilla de verdad.</p>
+              <p class="bento-precio">1,60 €</p>
+            </div>
+          </article>
+          <article class="bento-card t1" data-tilt="6" data-reveal style="--d:0.14s">
+            <span class="bento-icono" aria-hidden="true">🍞</span>
+            <div class="bento-body">
+              <h3>Pan de centeno</h3>
+              <p>Denso, aromático y con semillas. Aguanta tierno toda la semana.</p>
+              <p class="bento-precio">3,80 €</p>
+            </div>
+          </article>
+          <article class="bento-card t1" data-tilt="6" data-reveal style="--d:0.0s">
+            <span class="bento-icono" aria-hidden="true">🎂</span>
+<span class="bento-tag">Por encargo</span>            <div class="bento-body">
+              <h3>Tartas por encargo</h3>
+              <p>Cumpleaños, comuniones o porque sí. Bizcocho casero, rellenos de temporada y decoración a tu gusto, con 48 horas de antelación.</p>
+              <p class="bento-precio">Desde 22 €</p>
+            </div>
+          </article>
+          <article class="bento-card t0" data-tilt="6" data-reveal style="--d:0.07s">
+            <span class="bento-icono" aria-hidden="true">🥧</span>
+            <div class="bento-body">
+              <h3>Empanadas y salados</h3>
+              <p>De atún, de carne o de verduras. Por porciones o enteras.</p>
+              <p class="bento-precio">Desde 2,50 €</p>
+            </div>
+          </article>
+          <article class="bento-card t2" data-tilt="6" data-reveal style="--d:0.14s">
+            <span class="bento-icono" aria-hidden="true">🍪</span>
+            <div class="bento-body">
+              <h3>Galletas y pastas</h3>
+              <p>Pastas de té, galletas de avena y mantecados.</p>
+              <p class="bento-precio">14 € / kg</p>
+            </div>
+          </article>
+        </div>
+<p class="catalogo-nota" data-reveal>Precios orientativos. Disponemos de opciones sin azúcar y pan sin gluten bajo encargo.</p>      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">El obrador</p>
+          <h2 class="sec-title" id="nos-t">Tres cosas que <em>no cambiamos</em></h2>
+        </header>
+        <ol class="pilares">
+          <li data-reveal style="--d:0.0s"><span class="pilar-n">01</span><h3>Tiempo</h3><p>Dejamos que la masa fermente lo que necesita. Sin mejorantes ni prisas.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="pilar-n">02</span><h3>Materia prima</h3><p>Harinas de molino, huevos de granja y mantequilla, nunca margarina.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="pilar-n">03</span><h3>Cercanía</h3><p>Te conocemos por tu nombre y sabemos cómo te gusta el pan: más o menos tostado.</p></li>
+        </ol>
+        <dl class="datos">
+          <div data-reveal style="--d:0.0s"><dt><span data-count="25">25</span></dt><dd>años en el barrio</dd></div>
+          <div data-reveal style="--d:0.08s"><dt><span data-count="14">14</span></dt><dd>panes distintos cada semana</dd></div>
+          <div data-reveal style="--d:0.16s"><dt><span data-count="600">600</span>+</dt><dd>encargos al año</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec testimonios" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Lo que dicen <em>los vecinos</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“La hogaza aguanta perfecta tres días. Desde que la probé no compro pan en otro sitio.”</p></blockquote>
+            <figcaption><strong>Laura M.</strong>Clienta desde 2019</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Encargamos la tarta del cumpleaños de mi hija y fue un éxito. Preciosa y nada empalagosa.”</p></blockquote>
+            <figcaption><strong>Javier R.</strong>Encargo de tarta</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Los croissants de los domingos son un ritual en casa. Trato muy cercano.”</p></blockquote>
+            <figcaption><strong>Carmen y Luis</strong>Vecinos del barrio</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>07:00 – 14:30 · 17:00 – 20:30</span></li>
+            <li data-dia="1"><span>Martes</span><span>07:00 – 14:30 · 17:00 – 20:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>07:00 – 14:30 · 17:00 – 20:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>07:00 – 14:30 · 17:00 – 20:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>07:00 – 14:30 · 17:00 – 20:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>07:30 – 14:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span>08:00 – 14:00</span></li>
+          </ul>
+
+<p class="nota-horario">Festivos: abrimos por la mañana. En Navidad y Reyes ampliamos el horario.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener">Encarga hoy, recoge mañana</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Panadería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= ENCARGOS ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">¿Tarta para el sábado? <em>Encárgala hoy</em>.</h2>
+        <p>Escríbenos por WhatsApp con el día, el número de personas y el sabor. Te confirmamos el precio en el momento.</p>
+        <a class="btn btn-claro" href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Con cuánta antelación hay que encargar una tarta?</summary><p>Con 48 horas suele ser suficiente. Para tartas de varios pisos o fechas señaladas, mejor con una semana.</p></details>
+          <details><summary>¿Tenéis pan sin gluten?</summary><p>Lo elaboramos por encargo en una franja separada del obrador. No podemos garantizar la ausencia total de trazas.</p></details>
+          <details><summary>¿Puedo reservar pan para recoger más tarde?</summary><p>Sí. Escríbenos por WhatsApp y te lo apartamos con tu nombre hasta la hora de cierre.</p></details>
+          <details><summary>¿Hacéis pedidos para empresas o cafeterías?</summary><p>Sí, servimos pan y bollería a negocios de la zona. Pregúntanos por precios para pedidos diarios.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Panadería</em></p>
+          <p class="pie-lema">Pan de masa madre y dulces de obrador, horneados cada mañana en el barrio.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Panadería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo%20para%20recoger." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% import "_parciales.html.j2" as p with context %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: {{ s.tipo }}
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "{{ s.nombre }}"
+         · Teléfono .......... "{{ c.tel_visible }}" y "{{ c.tel_link }}"
+         · WhatsApp .......... "{{ c.whatsapp }}"  (también en lib/manifest.js)
+         · Dirección ......... "{{ c.direccion }}" y "{{ c.cp_ciudad }}"
+         · Email ............. "{{ c.email }}"
+         · Instagram ......... "{{ c.instagram }}"
+         · Mapa .............. "{{ c.mapa_q }}" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>{{ s.nombre }} · {{ s.tipo }} en {{ c.ciudad }}</title>
+  <meta name="description" content="{{ s.meta_desc }}">
+  <meta name="theme-color" content="{{ s.colores.bg }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ s.nombre }} · {{ s.tipo }}">
+  <meta property="og:description" content="{{ s.meta_desc }}">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v={{ v }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ fuentes_url }}">
+  <link rel="stylesheet" href="styles.css?v={{ v }}">
+  <script defer src="lib/gsap.min.js?v={{ v }}"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v={{ v }}"></script>
+  <script defer src="lib/manifest.js?v={{ v }}"></script>
+  <script defer src="main.js?v={{ v }}"></script>
+  <script type="application/ld+json">
+{{ schema|safe }}
+  </script>
+</head>
+<body class="arq-{{ s.arquetipo }}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+{% block nav %}
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="{{ s.nombre }}, ir al inicio">{{ p.logo() }}</a>
+      <nav class="nav-links" aria-label="Principal">
+        {% for href, txt in s.nav %}<a href="{{ href }}">{{ txt }}</a>{% endfor %}
+      </nav>
+      <a class="btn btn-primary nav-cta" href="{{ cta_wa }}" target="_blank" rel="noopener">{{ s.cta.corto }}</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+{% endblock %}
+  {{ p.menu_movil() }}
+
+  <main id="contenido">
+{% block main %}{% endblock %}
+  </main>
+
+{% block pie %}{{ p.pie() }}{% endblock %}
+  {{ p.wa_flotante() }}
+{% block extra %}{% endblock %}
+</body>
+</html>
