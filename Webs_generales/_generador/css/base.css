@@ -19,7 +19,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 a { color: inherit; text-decoration: none; }
 p { text-wrap: pretty; }
 h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; }
-ul { list-style: none; }
+ul, ol { list-style: none; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
