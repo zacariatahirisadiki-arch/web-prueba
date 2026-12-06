@@ -1,0 +1,114 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 06 · Magazine — portada de revista, índice numerado, capitular y cita destacada, barra de lectura #}
+{% block nav %}
+  <div class="progreso" aria-hidden="true"><span data-progress></span></div>
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <nav class="nav-links" aria-label="Principal">
+        {% for href, txt in s.nav %}<a href="{{ href }}">{{ txt }}</a>{% endfor %}
+      </nav>
+      <a class="nav-logo" href="#inicio" aria-label="{{ s.nombre }}, ir al inicio">{{ p.logo() }}</a>
+      <a class="btn btn-primary nav-cta" href="{{ cta_wa }}" target="_blank" rel="noopener">{{ s.cta.corto }}</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+{% endblock %}
+{% block main %}
+    <!-- ================= PORTADA DE REVISTA ================= -->
+    <section class="portada" id="inicio">
+      <div class="wrap">
+        <p class="portada-num" data-hero-in><span>{{ s.revista.numero }}</span><span class="estado" data-estado>Consulta nuestro horario</span><span>{{ s.revista.temporada }}</span></p>
+        <p class="portada-cabecera" data-hero-in aria-hidden="true">{{ s.revista.cabecera }}</p>
+        <div class="portada-grid">
+          <ul class="titulares" data-hero-in>
+            {% for n, t, d in s.revista.titulares %}
+            <li><span class="tit-n">{{ n }}</span><strong>{{ t }}</strong><span>{{ d }}</span></li>
+            {% endfor %}
+          </ul>
+          <div class="portada-foto" aria-hidden="true" data-parallax="30">
+            <span class="foto-icono">{{ s.hero.icono }}</span>
+            <span class="foto-vertical">{{ s.revista.vertical }}</span>
+          </div>
+          <div class="portada-txt">
+            <p class="kicker" data-hero-in>{{ s.hero.kicker }}</p>
+            <h1 class="portada-titulo" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+            <p class="portada-sub" data-hero-in>{{ s.hero.sub }}</p>
+            <div class="portada-ctas" data-hero-in>
+              {{ p.btn_wa() }}
+              <a class="enlace" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÍNDICE DE SERVICIOS ================= -->
+    <section class="sec indice" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="indice-head" data-reveal>
+          <p class="kicker">{{ s.catalogo.kicker }}</p>
+          <h2 class="sec-title" id="cat-t">{{ s.catalogo.titulo|safe }}</h2>
+          <p class="sec-intro">{{ s.catalogo.intro }}</p>
+        </header>
+        {% for grupo in s.catalogo.grupos %}
+        <div class="indice-grupo">
+          <h3 class="indice-grupo-t" data-reveal>{{ grupo.titulo }}</h3>
+          <ol class="indice-lista">
+            {% for it in grupo.lista %}
+            <li data-reveal>
+              <span class="ind-n">{{ '%02d' % loop.index }}</span>
+              <span class="ind-nombre">{{ it.nombre }}{% if it.tag %} <small>{{ it.tag }}</small>{% endif %}</span>
+              <span class="ind-desc">{{ it.desc }}</span>
+              <span class="ind-precio">{{ it.precio }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endfor %}
+        {% if s.catalogo.nota %}<p class="indice-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= REPORTAJE ================= -->
+    <section class="sec reportaje" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap reportaje-grid">
+        <header data-reveal>
+          <p class="kicker">{{ s.nosotros.kicker }}</p>
+          <h2 class="sec-title" id="nos-t">{{ s.nosotros.titulo|safe }}</h2>
+          <p class="firma">{{ s.revista.firma }}</p>
+        </header>
+        <div class="reportaje-cuerpo" data-reveal>
+          {% for par in s.nosotros.texto %}<p>{{ par }}</p>{% endfor %}
+        </div>
+        <blockquote class="cita" data-reveal><p>{{ s.manifiesto.texto|safe }}</p></blockquote>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    {{ p.seccion_planes() }}
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec voces" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Voces", s.opiniones_titulo|default("Ellas y ellos <em>lo cuentan</em>"), centro=True) }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <p class="kicker">{{ s.revista.cta_kicker }}</p>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <p>{{ s.cta_final.texto }}</p>
+        {{ p.btn_wa(clase="btn btn-claro") }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+    {{ p.seccion_faq() }}
+{% endblock %}

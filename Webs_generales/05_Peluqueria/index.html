@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Peluquería
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Peluquería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Peluquería · Peluquería en Tu Ciudad</title>
+  <meta name="description" content="Peluquería de señora y caballero: cortes, color, mechas balayage, tratamientos y recogidos. Pide cita por WhatsApp.">
+  <meta name="theme-color" content="#f6f2ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Peluquería · Peluquería">
+  <meta property="og:description" content="Peluquería de señora y caballero: cortes, color, mechas balayage, tratamientos y recogidos. Pide cita por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&amp;family=Jost:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Tu Peluquería",
+  "description": "Peluquería de señora y caballero: cortes, color, mechas balayage, tratamientos y recogidos. Pide cita por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "09:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "16:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "09:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "16:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "09:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "09:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-revista">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="progreso" aria-hidden="true"><span data-progress></span></div>
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <nav class="nav-links" aria-label="Principal">
+<a href="#servicios">Servicios</a><a href="#nosotros">El salón</a><a href="#visita">Cita</a>      </nav>
+      <a class="nav-logo" href="#inicio" aria-label="Tu Peluquería, ir al inicio">Tu <em>Peluquería</em></a>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener">Pedir cita</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">El salón</a></li><li><a href="#visita">Cita</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir cita</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA DE REVISTA ================= -->
+    <section class="portada" id="inicio">
+      <div class="wrap">
+        <p class="portada-num" data-hero-in><span>Nº 24</span><span class="estado" data-estado>Consulta nuestro horario</span><span>Otoño · Invierno</span></p>
+        <p class="portada-cabecera" data-hero-in aria-hidden="true">Cabello</p>
+        <div class="portada-grid">
+          <ul class="titulares" data-hero-in>
+            <li><span class="tit-n">01</span><strong>El balayage que crece bonito</strong><span>Color a mano alzada que dura meses.</span></li>
+            <li><span class="tit-n">02</span><strong>Cortes que se peinan solos</strong><span>Pensados para tu tipo de pelo y tu rutina.</span></li>
+            <li><span class="tit-n">03</span><strong>Recogidos para el gran día</strong><span>Prueba incluida en bodas y eventos.</span></li>
+          </ul>
+          <div class="portada-foto" aria-hidden="true" data-parallax="30">
+            <span class="foto-icono">✂️</span>
+            <span class="foto-vertical">Corte · Color · Cuidado</span>
+          </div>
+          <div class="portada-txt">
+            <p class="kicker" data-hero-in>Salón de peluquería</p>
+            <h1 class="portada-titulo" data-hero-in>Tu pelo, <em>en su mejor versión</em>.</h1>
+            <p class="portada-sub" data-hero-in>Asesoramiento honesto, técnicas actuales y productos que respetan el cabello. Te decimos el precio antes de empezar.</p>
+            <div class="portada-ctas" data-hero-in>
+              <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir cita</span></a>
+              <a class="enlace" href="#servicios">Ver servicios</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÍNDICE DE SERVICIOS ================= -->
+    <section class="sec indice" id="servicios" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="indice-head" data-reveal>
+          <p class="kicker">Índice</p>
+          <h2 class="sec-title" id="cat-t">Servicios y <em>tarifas</em></h2>
+          <p class="sec-intro">Precios orientativos para pelo medio. En pelo largo o muy abundante, te lo confirmamos antes de empezar.</p>
+        </header>
+        <div class="indice-grupo">
+          <h3 class="indice-grupo-t" data-reveal>Corte y peinado</h3>
+          <ol class="indice-lista">
+            <li data-reveal>
+              <span class="ind-n">01</span>
+              <span class="ind-nombre">Corte y peinado</span>
+              <span class="ind-desc">Lavado, corte personalizado y secado.</span>
+              <span class="ind-precio">28 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">02</span>
+              <span class="ind-nombre">Corte caballero</span>
+              <span class="ind-desc">Con lavado y acabado.</span>
+              <span class="ind-precio">15 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">03</span>
+              <span class="ind-nombre">Corte infantil</span>
+              <span class="ind-desc">Hasta 10 años.</span>
+              <span class="ind-precio">12 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">04</span>
+              <span class="ind-nombre">Peinado y ondas</span>
+              <span class="ind-desc">Secado con forma, ondas o planchado.</span>
+              <span class="ind-precio">18 €</span>
+            </li>
+          </ol>
+        </div>
+        <div class="indice-grupo">
+          <h3 class="indice-grupo-t" data-reveal>Color</h3>
+          <ol class="indice-lista">
+            <li data-reveal>
+              <span class="ind-n">01</span>
+              <span class="ind-nombre">Tinte raíz</span>
+              <span class="ind-desc">Color uniforme y cobertura de canas.</span>
+              <span class="ind-precio">32 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">02</span>
+              <span class="ind-nombre">Balayage <small>Más pedido</small></span>
+              <span class="ind-desc">Iluminación a mano alzada con matiz incluido.</span>
+              <span class="ind-precio">Desde 85 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">03</span>
+              <span class="ind-nombre">Mechas</span>
+              <span class="ind-desc">Con papel o gorro, matiz incluido.</span>
+              <span class="ind-precio">Desde 55 €</span>
+            </li>
+          </ol>
+        </div>
+        <div class="indice-grupo">
+          <h3 class="indice-grupo-t" data-reveal>Tratamientos y eventos</h3>
+          <ol class="indice-lista">
+            <li data-reveal>
+              <span class="ind-n">01</span>
+              <span class="ind-nombre">Hidratación profunda</span>
+              <span class="ind-desc">Mascarilla y masaje capilar.</span>
+              <span class="ind-precio">20 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">02</span>
+              <span class="ind-nombre">Alisado de keratina</span>
+              <span class="ind-desc">Elimina el encrespado hasta 4 meses.</span>
+              <span class="ind-precio">Desde 120 €</span>
+            </li>
+            <li data-reveal>
+              <span class="ind-n">03</span>
+              <span class="ind-nombre">Recogido de novia</span>
+              <span class="ind-desc">Incluye prueba previa.</span>
+              <span class="ind-precio">Desde 90 €</span>
+            </li>
+          </ol>
+        </div>
+<p class="indice-nota" data-reveal>Diagnóstico del cabello gratuito con cualquier servicio de color.</p>      </div>
+    </section>
+
+    <!-- ================= REPORTAJE ================= -->
+    <section class="sec reportaje" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap reportaje-grid">
+        <header data-reveal>
+          <p class="kicker">El salón</p>
+          <h2 class="sec-title" id="nos-t">Pocas sillas, <em>mucha atención</em></h2>
+          <p class="firma">Un salón pequeño · Cita previa</p>
+        </header>
+        <div class="reportaje-cuerpo" data-reveal>
+<p>Somos un salón pequeño a propósito. Trabajamos con cita para dedicarte el tiempo que hace falta, sin solapar clientas ni dejarte esperando con el tinte puesto.</p><p>Antes de cada servicio miramos tu cabello y te contamos qué se puede conseguir, cuánto va a durar y cuánto va a costar. Si algo no te conviene, te lo decimos.</p><p>Usamos coloraciones sin amoniaco y productos profesionales que también puedes llevarte a casa para mantener el resultado.</p>        </div>
+        <blockquote class="cita" data-reveal><p>Un buen corte se nota <em>a las tres semanas</em>, no solo al salir.</p></blockquote>
+        <dl class="datos">
+          <div data-reveal style="--d:0.0s"><dt><span data-count="12">12</span></dt><dd>años de oficio</dd></div>
+          <div data-reveal style="--d:0.08s"><dt><span data-count="3">3</span></dt><dd>estilistas</dd></div>
+          <div data-reveal style="--d:0.16s"><dt><span data-count="4.9">4,9</span></dt><dd>valoración media</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec voces" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head centro" data-reveal>
+<p class="kicker">Voces</p>        <h2 class="sec-title">Ellas y ellos <em>lo cuentan</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Por fin alguien que me entiende el pelo rizado. Salgo encantada cada vez.”</p></blockquote>
+            <figcaption><strong>Nuria P.</strong>Corte y definición de rizos</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“El balayage quedó natural y ha crecido precioso. Me explicaron todo antes de empezar.”</p></blockquote>
+            <figcaption><strong>Irene C.</strong>Balayage</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Me hicieron el recogido de la boda de mi hermana y aguantó perfecto toda la noche.”</p></blockquote>
+            <figcaption><strong>Sara M.</strong>Recogido de evento</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <p class="kicker">Agenda abierta</p>
+        <h2 id="cta-t">¿Cambio de look? <em>Hablemos</em>.</h2>
+        <p>Cuéntanos qué te quieres hacer por WhatsApp. Si nos mandas una foto de tu pelo, te damos un precio aproximado.</p>
+        <a class="btn btn-claro" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir cita</span></a>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span class="cerrado">Cerrado</span></li>
+            <li data-dia="1"><span>Martes</span><span>09:30 – 14:00 · 16:00 – 20:00</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>09:30 – 14:00 · 16:00 – 20:00</span></li>
+            <li data-dia="3"><span>Jueves</span><span>09:30 – 20:00</span></li>
+            <li data-dia="4"><span>Viernes</span><span>09:30 – 20:00</span></li>
+            <li data-dia="5"><span>Sábado</span><span>09:00 – 14:00</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Atendemos solo con cita previa. Si no puedes venir, avísanos con 24 horas.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener">Pide cita por WhatsApp</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Peluquería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Hace falta cita?</summary><p>Sí, trabajamos siempre con cita para no hacerte esperar. Puedes pedirla por WhatsApp o por teléfono.</p></details>
+          <details><summary>¿Cuánto dura un balayage?</summary><p>Entre dos horas y media y tres y media, según el largo y el color de partida.</p></details>
+          <details><summary>¿Hacéis prueba de color?</summary><p>Si tienes dudas o alguna alergia, te hacemos una prueba de sensibilidad 48 horas antes.</p></details>
+          <details><summary>¿Vais a domicilio para bodas?</summary><p>Sí, para novias y acompañantes. Consúltanos la disponibilidad y el desplazamiento.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Peluquería</em></p>
+          <p class="pie-lema">Corte, color y cuidado del cabello con cita previa. Sin prisas y sin sorpresas en el precio.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Peluquería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>
