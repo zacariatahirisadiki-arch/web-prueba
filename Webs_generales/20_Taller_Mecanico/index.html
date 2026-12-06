@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Taller mecánico
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Taller"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Taller · Taller mecánico en Tu Ciudad</title>
+  <meta name="description" content="Taller mecánico multimarca: revisiones, cambio de aceite, frenos, neumáticos, diagnosis, aire acondicionado y pre-ITV. Presupuesto sin compromiso por WhatsApp.">
+  <meta name="theme-color" content="#141619">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Taller · Taller mecánico">
+  <meta property="og:description" content="Taller mecánico multimarca: revisiones, cambio de aceite, frenos, neumáticos, diagnosis, aire acondicionado y pre-ITV. Presupuesto sin compromiso por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Tu Taller",
+  "description": "Taller mecánico multimarca: revisiones, cambio de aceite, frenos, neumáticos, diagnosis, aire acondicionado y pre-ITV. Presupuesto sin compromiso por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "08:30",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "15:30",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "08:30",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "15:30",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "08:30",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "15:30",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "08:30",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "15:30",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "08:30",
+      "closes": "14:30"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-neon">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Taller, ir al inicio">Tu <em>Taller</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#servicios">Servicios</a><a href="#mantenimiento">Planes</a><a href="#nosotros">El taller</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener">Presupuesto</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#servicios">Servicios</a></li><li><a href="#mantenimiento">Planes</a></li><li><a href="#nosotros">El taller</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir presupuesto</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-grad" data-mouse-gradient aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span>Mecánica · Electricidad · Neumáticos</span></p>
+        <h1 class="hero-title" data-hero-in>Tu coche,<br>en buenas<br><em>manos.</em></h1>
+        <div class="hero-pie" data-hero-in>
+          <p class="hero-sub">Taller multimarca con diagnosis de última generación, presupuesto cerrado antes de empezar y garantía en cada reparación. Te avisamos por WhatsApp cuando esté listo.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir presupuesto</span></a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <dl class="wrap datos">
+        <div data-reveal style="--d:0.0s"><dt><span data-count="25">25</span></dt><dd>años de oficio</dd></div>
+        <div data-reveal style="--d:0.08s"><dt><span data-count="4">4</span></dt><dd>mecánicos</dd></div>
+        <div data-reveal style="--d:0.16s"><dt><span data-count="12">12</span></dt><dd>meses de garantía</dd></div>
+        <div data-reveal style="--d:0.24s"><dt><span data-count="24">24</span> h</dt><dd>en reparaciones rápidas</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= MANIFIESTO ================= -->
+    <section class="sec manifiesto" id="nosotros" aria-label="El taller">
+      <div class="wrap">
+        <p class="kicker" data-reveal>El taller</p>
+        <p class="manifiesto-txt" data-reveal>Un buen taller no es el más barato: es el que <em>no te hace volver</em>.</p>
+        <ol class="valores">
+          <li data-reveal style="--d:0.0s"><span class="val-n">01</span><h3>Presupuesto cerrado</h3><p>Antes de tocar nada te decimos qué hay que hacer y cuánto cuesta. Sin sorpresas en la factura.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="val-n">02</span><h3>Te lo enseñamos</h3><p>Te mandamos fotos de la avería y te guardamos las piezas cambiadas.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="val-n">03</span><h3>Garantía por escrito</h3><p>12 meses o 20.000 km en piezas y mano de obra.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS (filas desplegables) ================= -->
+    <section class="sec filas-sec" id="servicios" aria-labelledby="cat-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Servicios</p>        <h2 class="sec-title">Todo lo que tu coche <em>necesita</em></h2>
+<p class="sec-intro">Trabajamos con todas las marcas, gasolina, diésel, híbridos y eléctricos. Precios orientativos con IVA.</p>      </header>
+
+        <div class="filas">
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">01</span>
+              <span class="fila-nombre">Revisión y cambio de aceite</span>
+              <span class="fila-meta">Mantenimiento · 1 h</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Aceite homologado para tu motor, filtros de aceite, aire y habitáculo, y revisión de 30 puntos.</p>
+<p class="fila-precio">Desde 89 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">02</span>
+              <span class="fila-nombre">Frenos</span>
+              <span class="fila-meta">Pastillas y discos</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Cambio de pastillas, discos y líquido de frenos con prueba en carretera.</p>
+<p class="fila-precio">Desde 75 € por eje</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">03</span>
+              <span class="fila-nombre">Neumáticos</span>
+              <span class="fila-meta">Montaje y alineado</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Primeras marcas y gama económica. Montaje, equilibrado y alineado de dirección.</p>
+<p class="fila-precio">Consultar medida</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">04</span>
+              <span class="fila-nombre">Diagnosis electrónica</span>
+              <span class="fila-meta">Testigos y averías</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>¿Se ha encendido un testigo? Leemos la centralita y te decimos qué pasa.</p>
+<p class="fila-precio">35 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">05</span>
+              <span class="fila-nombre">Aire acondicionado</span>
+              <span class="fila-meta">Carga y revisión</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Comprobación de fugas, carga de gas y limpieza del circuito.</p>
+<p class="fila-precio">Desde 59 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">06</span>
+              <span class="fila-nombre">Pre-ITV</span>
+              <span class="fila-meta">Para aprobar a la primera</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Revisamos todo lo que mira la ITV y, si quieres, te llevamos el coche.</p>
+<p class="fila-precio">25 €</p>            </div>
+          </details>
+        </div>
+<p class="catalogo-nota" data-reveal>Mantenemos la garantía oficial del fabricante: usamos recambios de calidad equivalente y sellamos tu libro.</p>      </div>
+    </section>
+
+        <section class="sec planes-sec " id="mantenimiento" aria-labelledby="planes-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Planes</p>
+          <h2 class="sec-title" id="planes-t">Mantenimiento <em>sin pensar</em></h2>
+        </header>
+        <div class="planes">
+          <article class="plan" data-reveal style="--d:0.0s">
+            <h3>Básico</h3>
+            <p class="plan-precio"><strong>89 €</strong> <span>/ revisión</span></p>
+            <p class="plan-desc">Lo imprescindible cada año.</p>
+            <ul><li>Aceite y filtro de aceite</li><li>Revisión de 30 puntos</li><li>Nivelación de líquidos</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20B%C3%A1sico" target="_blank" rel="noopener">Me interesa</a>
+          </article>
+          <article class="plan is-destacado" data-reveal style="--d:0.08s">
+<span class="plan-tag">Recomendado</span>            <h3>Completo</h3>
+            <p class="plan-precio"><strong>149 €</strong> <span>/ revisión</span></p>
+            <p class="plan-desc">La revisión recomendada.</p>
+            <ul><li>Todo lo del Básico</li><li>Filtros de aire y habitáculo</li><li>Revisión de frenos y suspensión</li><li>Lavado exterior</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Completo" target="_blank" rel="noopener">Me interesa</a>
+          </article>
+          <article class="plan" data-reveal style="--d:0.16s">
+            <h3>Pre-ITV + revisión</h3>
+            <p class="plan-precio"><strong>169 €</strong></p>
+            <p class="plan-desc">Llega a la ITV tranquilo.</p>
+            <ul><li>Revisión completa</li><li>Pre-ITV</li><li>Te llevamos a la ITV</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Pre-ITV%20%2B%20revisi%C3%B3n" target="_blank" rel="noopener">Me interesa</a>
+          </article>
+        </div>
+<p class="planes-nota" data-reveal>Precios para turismos de hasta 2.0 litros. Para otros vehículos, pídenos presupuesto.</p>      </div>
+    </section>
+
+        <section class="sec pasos-sec " id="como-funciona" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Cómo trabajamos</p>
+          <h2 class="sec-title" id="pasos-t">Sin sorpresas, <em>de principio a fin</em></h2>
+        </header>
+        <ol class="pasos">
+          <li data-reveal style="--d:0.0s"><span class="paso-n">1</span><h3>Diagnóstico</h3><p>Revisamos el coche y te mandamos fotos y presupuesto por WhatsApp.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="paso-n">2</span><h3>Tú decides</h3><p>No empezamos ninguna reparación sin tu aprobación.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="paso-n">3</span><h3>Listo y garantizado</h3><p>Te avisamos al terminar y te entregamos la factura con garantía.</p></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Clientes que <em>vuelven</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Me dieron el presupuesto por WhatsApp con fotos y costó exactamente lo que dijeron. Así da gusto.”</p></blockquote>
+            <figcaption><strong>Fernando R.</strong>Frenos</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Se me encendió el testigo del motor y en media hora sabían lo que era. Rápidos y honestos.”</p></blockquote>
+            <figcaption><strong>Lorena C.</strong>Diagnosis</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Llevo mis dos coches aquí desde hace años. Nunca me han cambiado nada que no hiciera falta.”</p></blockquote>
+            <figcaption><strong>Miguel Á.</strong>Cliente habitual</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CTA GIGANTE ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <p class="kicker">Cuéntanos marca, modelo y qué notas. Te damos un presupuesto orientativo y te buscamos hueco.</p>
+        <h2 id="cta-t"><a class="cta-enorme" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener">¿Qué le pasa a <em>tu coche</em>? <span aria-hidden="true">↗</span></a></h2>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>08:30 – 13:30 · 15:30 – 19:00</span></li>
+            <li data-dia="1"><span>Martes</span><span>08:30 – 13:30 · 15:30 – 19:00</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>08:30 – 13:30 · 15:30 – 19:00</span></li>
+            <li data-dia="3"><span>Jueves</span><span>08:30 – 13:30 · 15:30 – 19:00</span></li>
+            <li data-dia="4"><span>Viernes</span><span>08:30 – 14:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span class="cerrado">Cerrado</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Te dejamos coche de sustitución en reparaciones largas (según disponibilidad).</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener">Presupuesto sin compromiso</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Taller" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Pierdo la garantía del fabricante si no voy al concesionario?</summary><p>No. Por normativa europea puedes hacer el mantenimiento en cualquier taller, siempre que se use recambio de calidad equivalente.</p></details>
+          <details><summary>¿Cuánto tarda una revisión?</summary><p>Una revisión normal, en el día. Si la dejas a primera hora, la recoges por la tarde.</p></details>
+          <details><summary>¿Trabajáis con híbridos y eléctricos?</summary><p>Sí, tenemos personal formado y equipos para su mantenimiento.</p></details>
+          <details><summary>¿Puedo pagar a plazos?</summary><p>Sí, en reparaciones de más de 300 € puedes financiar sin intereses en 3 meses.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Taller</em></p>
+          <p class="pie-lema">Mecánica, electricidad y mantenimiento de tu coche con presupuesto cerrado y sin sorpresas.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Taller. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20mi%20coche%20%28marca%2C%20modelo%20y%20a%C3%B1o%29%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>
