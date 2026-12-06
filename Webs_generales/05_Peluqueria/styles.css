@@ -403,3 +403,9 @@ body.menu-abierto { overflow: hidden; }
   .datos { grid-template-columns: 1fr; }
   .portada-ctas .btn { width: 100%; }
 }
+
+/* Pasos */
+.pasos-sec { border-top: 1px solid var(--ink); }
+.pasos li { border-top: 1px solid var(--ink); padding-top: 1.2rem; }
+.paso-n { width: auto; height: auto; background: none; color: var(--accent-ink); font-family: var(--display); font-style: italic; font-size: 2.6rem; font-weight: 400; border-radius: 0; }
+.planes-sec { border-top: 1px solid var(--ink); }

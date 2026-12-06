@@ -147,3 +147,12 @@
 @media (prefers-reduced-motion: reduce) {
   .sello, .marquee-track { animation-duration: 80s; }
 }
+
+/* Pasos y tarifas */
+.pasos li { padding: 1.8rem; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--line); }
+.paso-n { font-family: var(--display); font-style: italic; font-size: 1.3rem; }
+.plan { border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--line); }
+.plan.is-destacado { background: var(--ink); color: var(--bg); }
+.plan.is-destacado .plan-desc, .plan.is-destacado .plan-precio span { color: color-mix(in srgb, var(--bg) 72%, transparent); }
+.plan.is-destacado li::before { color: var(--accent-2); }
+.plan-precio strong { font-weight: 500; }

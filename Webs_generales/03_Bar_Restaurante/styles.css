@@ -378,3 +378,7 @@ body.menu-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll span { animation: none; }
 }
+
+/* Pasos */
+.pasos li { padding: 1.8rem; border-radius: var(--radius-card); background: var(--bg-3); border: 1px solid var(--line); }
+.pasos p { color: var(--ink-soft); }

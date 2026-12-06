@@ -108,3 +108,12 @@ body { font-family: var(--body); }
   .cabecera-meta { justify-content: center; }
   .cabecera-meta > span:first-child { width: 100%; text-align: center; }
 }
+
+/* Pasos y tarifas */
+.pasos-sec, .planes-sec { border-top: 1px solid var(--ink); }
+.pasos li { border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.paso-n { border-radius: 0; font-family: var(--display); font-weight: 900; }
+.plan { border: 1px solid var(--ink); background: var(--surface); }
+.plan.is-destacado { box-shadow: 8px 8px 0 var(--ink); }
+.plan-tag { border-radius: 0; font-family: var(--sans); }
+.plan-precio strong { font-weight: 900; }
