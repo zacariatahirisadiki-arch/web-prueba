@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Barbería
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Barbería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Barbería · Barbería en Tu Ciudad</title>
+  <meta name="description" content="Barbería: corte de pelo masculino, degradados, arreglo de barba con toalla caliente y afeitado clásico. Reserva tu cita por WhatsApp.">
+  <meta name="theme-color" content="#0c1310">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Barbería · Barbería">
+  <meta property="og:description" content="Barbería: corte de pelo masculino, degradados, arreglo de barba con toalla caliente y afeitado clásico. Reserva tu cita por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "Tu Barbería",
+  "description": "Barbería: corte de pelo masculino, degradados, arreglo de barba con toalla caliente y afeitado clásico. Reserva tu cita por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "16:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "16:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "16:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "16:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "10:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "09:30",
+      "closes": "14:30"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-oscuro">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Barbería, ir al inicio">Tu <em>Barbería</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#servicios">Servicios</a><a href="#club">Club</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener">Reservar</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#servicios">Servicios</a></li><li><a href="#club">Club</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar cita</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grano" aria-hidden="true"></div>
+      <span class="hero-mono" aria-hidden="true" data-parallax="40">B</span>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span class="sep">·</span><span>Barbería de barrio</span></p>
+        <h1 class="hero-title" data-hero-in>Buen corte. <em>Mejor barba.</em></h1>
+        <p class="hero-sub" data-hero-in>Degradados limpios, cortes con tijera y arreglo de barba con toalla caliente. Sin esperas: reserva tu hora y entra a tu hora.</p>
+        <div class="hero-ctas" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar cita</span></a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#servicios" aria-label="Bajar a la carta"><span></span></a>
+    </section>
+
+    <!-- ================= PILARES (tilt) ================= -->
+    <section class="sec pilares-sec" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">La casa</p>        <h2 class="sec-title">Lo que hacemos <em>de otra manera</em></h2>
+      </header>
+
+        <div class="pilares">
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.0s">
+            <span class="pilar-icono" aria-hidden="true">💈</span>
+            <h3>A tu hora</h3>
+            <p>Trabajamos con cita para que no tengas que esperar. Si llegas sin cita, te hacemos hueco si lo hay.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.08s">
+            <span class="pilar-icono" aria-hidden="true">🪒</span>
+            <h3>Oficio</h3>
+            <p>Tijera, navaja y máquina. Degradados, cortes clásicos y diseños, siempre bien perfilados.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.16s">
+            <span class="pilar-icono" aria-hidden="true">☕</span>
+            <h3>Ritual</h3>
+            <p>Toalla caliente, aceites para barba y un café o una cerveza mientras esperas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="sec carta" id="servicios" aria-labelledby="cat-t">
+      <div class="wrap">
+              <header class="sec-head centro" data-reveal>
+<p class="kicker">Servicios</p>        <h2 class="sec-title">La carta <em>del sillón</em></h2>
+<p class="sec-intro">Duración aproximada entre paréntesis. Todos los servicios incluyen lavado y acabado con producto.</p>      </header>
+
+        <div class="carta-grid">
+          <div class="carta-grupo" data-reveal style="--d:0.0s">
+            <h3><span>Pelo</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Corte clásico</span><span class="puntos" aria-hidden="true"></span><span class="precio">15 €</span></p>
+<p class="carta-desc">Tijera y máquina (30 min).</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Degradado / fade <small>Top</small></span><span class="puntos" aria-hidden="true"></span><span class="precio">17 €</span></p>
+<p class="carta-desc">Skin fade, low o mid fade (40 min).</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Rapado</span><span class="puntos" aria-hidden="true"></span><span class="precio">10 €</span></p>
+<p class="carta-desc">Máquina a un solo número (15 min).</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Diseño o raya</span><span class="puntos" aria-hidden="true"></span><span class="precio">+3 €</span></p>
+<p class="carta-desc">Líneas con navaja.</p>              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.06s">
+            <h3><span>Barba</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Arreglo de barba</span><span class="puntos" aria-hidden="true"></span><span class="precio">10 €</span></p>
+<p class="carta-desc">Perfilado con navaja y toalla caliente (20 min).</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Afeitado clásico</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></p>
+<p class="carta-desc">Navaja, espuma caliente y bálsamo (30 min).</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Corte + barba <small>Ahorra 2 €</small></span><span class="puntos" aria-hidden="true"></span><span class="precio">23 €</span></p>
+<p class="carta-desc">El combo completo (50 min).</p>              </li>
+            </ul>
+          </div>
+        </div>
+<p class="carta-nota" data-reveal>Menores de 12 años: corte a 12 €. Jubilados: 10 % de descuento de lunes a miércoles.</p>      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <div class="wrap">
+        <p class="cifras-frase" data-reveal>Salir de la barbería <em>con otra cara</em>, pero la tuya.</p>
+        <dl class="datos">
+          <div data-reveal style="--d:0.0s"><dt><span data-count="10">10</span></dt><dd>años con la navaja</dd></div>
+          <div data-reveal style="--d:0.08s"><dt><span data-count="40">40</span>+</dt><dd>cortes por semana</dd></div>
+          <div data-reveal style="--d:0.16s"><dt><span data-count="4.9">4,9</span></dt><dd>valoración media</dd></div>
+        </dl>
+      </div>
+    </section>
+
+        <section class="sec planes-sec " id="club" aria-labelledby="planes-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Club</p>
+          <h2 class="sec-title" id="planes-t">Siempre <em>bien arreglado</em></h2>
+<p class="sec-intro">Bonos mensuales para quien no quiere pensar cuándo toca pasar por la barbería.</p>        </header>
+        <div class="planes">
+          <article class="plan" data-reveal style="--d:0.0s">
+            <h3>Barba</h3>
+            <p class="plan-precio"><strong>18 €</strong> <span>/ mes</span></p>
+            <p class="plan-desc">Para tener la barba siempre perfilada.</p>
+            <ul><li>2 arreglos de barba al mes</li><li>Toalla caliente</li><li>10 % en productos</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Barba" target="_blank" rel="noopener">Apuntarme</a>
+          </article>
+          <article class="plan is-destacado" data-reveal style="--d:0.08s">
+<span class="plan-tag">El más elegido</span>            <h3>Corte</h3>
+            <p class="plan-precio"><strong>28 €</strong> <span>/ mes</span></p>
+            <p class="plan-desc">Dos cortes al mes, a la hora que elijas.</p>
+            <ul><li>2 cortes al mes</li><li>Reserva prioritaria</li><li>Bebida de cortesía</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Corte" target="_blank" rel="noopener">Apuntarme</a>
+          </article>
+          <article class="plan" data-reveal style="--d:0.16s">
+            <h3>Completo</h3>
+            <p class="plan-precio"><strong>42 €</strong> <span>/ mes</span></p>
+            <p class="plan-desc">Corte y barba sin preocuparte de nada.</p>
+            <ul><li>2 cortes + 2 barbas</li><li>Reserva prioritaria</li><li>15 % en productos</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Completo" target="_blank" rel="noopener">Apuntarme</a>
+          </article>
+        </div>
+<p class="planes-nota" data-reveal>Sin permanencia. Los bonos se renuevan cada mes y puedes darte de baja cuando quieras.</p>      </div>
+    </section>
+
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Lo que dicen <em>en el sillón</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“El mejor degradado que me han hecho. Puntuales con la cita y con muy buen rollo.”</p></blockquote>
+            <figcaption><strong>Adrián T.</strong>Cliente del club</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“El afeitado con toalla caliente es otro nivel. Salgo como nuevo.”</p></blockquote>
+            <figcaption><strong>Rubén C.</strong>Afeitado clásico</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Llevo a mi hijo y a mí nos atienden a la vez. Trato de diez y precios justos.”</p></blockquote>
+            <figcaption><strong>Javier y Hugo</strong>Padre e hijo</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= RESERVA ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">Tu sillón <em>está libre</em>.</h2>
+        <p>Escríbenos con el día y la hora que te viene bien y te confirmamos en minutos.</p>
+        <div class="hero-ctas centro">
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar cita</span></a>
+          <a class="btn btn-ghost" href="tel:+34600000000">Llamar al 600 000 000</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>16:00 – 20:30</span></li>
+            <li data-dia="1"><span>Martes</span><span>10:00 – 14:00 · 16:00 – 20:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>10:00 – 14:00 · 16:00 – 20:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>10:00 – 14:00 · 16:00 – 20:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>10:00 – 20:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>09:30 – 14:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Viernes sin cierre a mediodía. Atendemos sin cita si hay hueco libre.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener">Reserva tu hueco por WhatsApp</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Barbería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Puedo ir sin cita?</summary><p>Sí, pero con cita no esperas. Si vienes sin reservar, te atendemos en cuanto quede un hueco libre.</p></details>
+          <details><summary>¿Cuánto dura un degradado?</summary><p>Unos 40 minutos, contando el lavado y el acabado.</p></details>
+          <details><summary>¿Cómo funciona el club?</summary><p>Pagas una cuota al mes y tienes tus servicios incluidos. Puedes darte de baja cuando quieras.</p></details>
+          <details><summary>¿Se puede pagar con tarjeta?</summary><p>Sí, con tarjeta, Bizum o en efectivo.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Barbería</em></p>
+          <p class="pie-lema">Cortes clásicos y modernos, arreglo de barba con toalla caliente y buena conversación.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Barbería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20cita%20para%20un%20corte%20el%20d%C3%ADa%20___%20a%20las%20___." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>
