@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Ferretería
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Ferretería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Ferretería · Ferretería en Tu Ciudad</title>
+  <meta name="description" content="Ferretería de barrio: herramientas, tornillería, pintura, fontanería, electricidad, copia de llaves y mandos, y alquiler de herramientas. Consulta por WhatsApp.">
+  <meta name="theme-color" content="#ffd400">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Ferretería · Ferretería">
+  <meta property="og:description" content="Ferretería de barrio: herramientas, tornillería, pintura, fontanería, electricidad, copia de llaves y mandos, y alquiler de herramientas. Consulta por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HardwareStore",
+  "name": "Tu Ferretería",
+  "description": "Ferretería de barrio: herramientas, tornillería, pintura, fontanería, electricidad, copia de llaves y mandos, y alquiler de herramientas. Consulta por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "09:00",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "16:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "09:00",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "16:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "09:00",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "16:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "09:00",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "16:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "09:00",
+      "closes": "13:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "16:30",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "09:30",
+      "closes": "13:30"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-brutal">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Ferretería, ir al inicio">Tu <em>Ferretería</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#secciones">Secciones</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener">Consultar</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#secciones">Secciones</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Consultar por WhatsApp</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="rejilla hero-rejilla">
+        <div class="celda celda-palabra">
+          <p class="mono-k" data-hero-in>[ Ferretería · Bricolaje · Llaves ]</p>
+          <h1 class="hero-palabra" data-hero-in>Si se rompe<em>,</em><br>aquí está.</h1>
+        </div>
+        <div class="celda celda-sub" data-hero-in>
+          <p>Más de 15.000 referencias, desde el tornillo más pequeño hasta la herramienta profesional. Y lo mejor: te explicamos cómo arreglarlo.</p>
+        </div>
+        <div class="celda celda-cta" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Consultar por WhatsApp</span></a>
+          <a class="btn btn-ghost" href="#secciones">Ver secciones →</a>
+        </div>
+        <div class="celda celda-estado" data-hero-in>
+          <p class="mono-k">Estado</p>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+          <p class="mono-k mt">Teléfono</p>
+          <p><a class="tel-grande" href="tel:+34600000000">600 000 000</a></p>
+        </div>
+        <div class="celda celda-icono" aria-hidden="true"><span>🔧</span></div>
+      </div>
+    </section>
+
+    <div class="cinta marquee" aria-hidden="true" style="--marquee-t:22s">
+      <div class="marquee-track">
+<span>Copia de llaves</span><i>■</i><span>Mandos de garaje</span><i>■</i><span>Pintura a medida</span><i>■</i><span>Alquiler de herramientas</span><i>■</i><span>Corte de cristal y madera</span><i>■</i><span>Afilado</span><i>■</i><span>Copia de llaves</span><i>■</i><span>Mandos de garaje</span><i>■</i><span>Pintura a medida</span><i>■</i><span>Alquiler de herramientas</span><i>■</i><span>Corte de cristal y madera</span><i>■</i><span>Afilado</span><i>■</i>      </div>
+    </div>
+
+    <!-- ================= CARTA (filas que se invierten) ================= -->
+    <section class="sec carta" id="secciones" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">01. Secciones</p>
+          <h2 class="sec-title" id="cat-t">De todo, <em>y bien elegido</em></h2>
+          <p class="sec-intro">Si no lo tenemos, te lo pedimos y en 24-48 horas lo tienes aquí.</p>
+        </header>
+        <h3 class="grupo-t" data-reveal>Tienda</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Herramienta manual y eléctrica</span>
+            <span class="fila-desc">Marcas profesionales y gama hogar.</span>
+            <span class="fila-precio">+3.000 ref.</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Tornillería y fijación</span>
+            <span class="fila-desc">A granel o en caja, tacos y anclajes.</span>
+            <span class="fila-precio">A peso</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Fontanería y electricidad</span>
+            <span class="fila-desc">Grifos, sifones, enchufes, bombillas y cable.</span>
+            <span class="fila-precio">Repuestos</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Pintura y droguería <small>Tintado</small></span>
+            <span class="fila-desc">Pintura al color que quieras, barnices y limpieza.</span>
+            <span class="fila-precio">A medida</span>
+          </li>
+        </ul>
+        <h3 class="grupo-t" data-reveal>Servicios</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Copia de llaves</span>
+            <span class="fila-desc">Normales, de seguridad y de coche.</span>
+            <span class="fila-precio">Desde 2,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Mandos de garaje</span>
+            <span class="fila-desc">Copia y programación en el momento.</span>
+            <span class="fila-precio">Desde 25 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Corte a medida</span>
+            <span class="fila-desc">Madera, tablero, metacrilato y cristal.</span>
+            <span class="fila-precio">Consultar</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Alquiler de herramientas</span>
+            <span class="fila-desc">Taladro percutor, lijadora, decapador…</span>
+            <span class="fila-precio">Desde 10 €/día</span>
+          </li>
+        </ul>
+<p class="nota-mono" data-reveal>* Precios orientativos. Descuento para profesionales con cuenta.</p>      </div>
+    </section>
+
+    <!-- ================= NOSOTROS (bloques numerados) ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">02. Nosotros</p>
+          <h2 class="sec-title" id="nos-t">Ferreteros <em>de oficio</em></h2>
+        </header>
+        <div class="rejilla tres">
+          <div class="celda" data-reveal><p class="mono-k">01.</p><h3>Consejo de verdad</h3><p>Te explicamos cómo hacerlo y qué necesitas. Sin venderte de más.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">02.</p><h3>Si no está, llega</h3><p>Pedidos a proveedores cada día. En 24-48 horas lo tienes.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">03.</p><h3>Para casa y para profesionales</h3><p>Atendemos igual al vecino que al instalador.</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="15000">15000</span>+</p><p class="mono-k">referencias</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="50">50</span></p><p class="mono-k">años en el barrio</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="24">24</span> h</p><p class="mono-k">para pedidos especiales</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec pasos-sec" id="servicios" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">03. ¿No sabes qué pieza es?</p>
+          <h2 class="sec-title" id="pasos-t">Mándanos <em>una foto</em></h2>
+        </header>
+        <ol class="rejilla tres pasos-r">
+          <li class="celda" data-reveal><span class="paso-n">1</span><h3>Foto</h3><p>Haz una foto de la pieza rota o de lo que quieres arreglar.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">2</span><h3>Te respondemos</h3><p>Te decimos si lo tenemos, el precio y cómo cambiarlo.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">3</span><h3>Recoge</h3><p>Te lo apartamos para que pases a por él sin esperar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">04. Opiniones</p>
+          <h2 class="sec-title" id="op-t">Arreglado <em>a la primera</em></h2>
+        </header>
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Les llevé un grifo que goteaba y me explicaron cómo cambiar el cartucho. Ahorré un fontanero.”</p></blockquote>
+            <figcaption><strong>Luis A.</strong>Fontanería</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Copia del mando del garaje en cinco minutos y a mitad de precio que en otros sitios.”</p></blockquote>
+            <figcaption><strong>Marta G.</strong>Mandos de garaje</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Soy pintor y siempre tienen lo que necesito o me lo consiguen al día siguiente.”</p></blockquote>
+            <figcaption><strong>Andrés P.</strong>Profesional</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <h2 id="cta-t">¿Qué hay que <em>arreglar</em>?</h2>
+        <p>Mándanos una foto por WhatsApp y te decimos si lo tenemos y cómo hacerlo.</p>
+        <a class="btn btn-negro" href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Consultar por WhatsApp</span></a>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">05. Dónde</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>dirección</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>09:00 – 13:30 · 16:30 – 20:00</span></li>
+            <li data-dia="1"><span>Martes</span><span>09:00 – 13:30 · 16:30 – 20:00</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>09:00 – 13:30 · 16:30 – 20:00</span></li>
+            <li data-dia="3"><span>Jueves</span><span>09:00 – 13:30 · 16:30 – 20:00</span></li>
+            <li data-dia="4"><span>Viernes</span><span>09:00 – 13:30 · 16:30 – 20:00</span></li>
+            <li data-dia="5"><span>Sábado</span><span>09:30 – 13:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Profesionales: abrimos a las 08:00 de lunes a viernes para recogida de pedidos.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener">Mándanos una foto y te decimos si lo tenemos</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Ferretería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">06. Dudas</p>
+          <h2 class="sec-title" id="faq-t">Preguntas <em>frecuentes</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Copiáis llaves de seguridad?</summary><p>Sí, la mayoría de llaves de seguridad, de puntos y de coche. Algunas requieren tarjeta de propiedad.</p></details>
+          <details><summary>¿Me podéis mezclar pintura de un color concreto?</summary><p>Sí, con máquina de tintado. Trae una muestra o el código del color.</p></details>
+          <details><summary>¿Alquiláis herramientas?</summary><p>Sí, por días: taladros percutores, lijadoras, decapadores y más. Se deja una fianza.</p></details>
+          <details><summary>¿Tenéis precio para profesionales?</summary><p>Sí, con cuenta de cliente y facturación mensual. Pregúntanos.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Ferretería</em></p>
+          <p class="pie-lema">Herramientas, bricolaje y el consejo que necesitas para arreglarlo tú mismo.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Ferretería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%20%28te%20mando%20foto%29%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <div class="coords" data-coords aria-hidden="true"></div>
+</body>
+</html>
