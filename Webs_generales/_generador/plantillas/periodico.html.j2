@@ -1,0 +1,124 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 09 · Newspaper Editorial — cabecera de periódico, columnas, capitular #}
+{% block nav %}
+  <div class="cabecera" id="inicio">
+    <div class="wrap">
+      <div class="cabecera-meta">
+        <span data-fecha>{{ s.periodico.fecha_defecto }}</span>
+        <span class="estado" data-estado>Consulta nuestro horario</span>
+        <span class="solo-desk">{{ s.periodico.edicion }}</span>
+      </div>
+      <p class="cabecera-marca">{{ s.nombre }}</p>
+      <p class="cabecera-lema">{{ s.periodico.lema_cabecera }}</p>
+    </div>
+  </div>
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="{{ s.nombre }}, ir al inicio">{{ p.logo() }}</a>
+      <nav class="nav-links" aria-label="Principal">
+        {% for href, txt in s.nav %}<a href="{{ href }}">{{ txt }}</a>{% endfor %}
+      </nav>
+      <a class="btn btn-primary nav-cta" href="{{ cta_wa }}" target="_blank" rel="noopener">{{ s.cta.corto }}</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+{% endblock %}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <article class="sec portada">
+      <div class="wrap">
+        <p class="kicker" data-hero-in>{{ s.hero.kicker }}</p>
+        <h1 class="portada-titulo" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+        <p class="portada-deck" data-hero-in>{{ s.hero.sub }}</p>
+        <p class="firma" data-hero-in>{{ s.hero.firma }}</p>
+        <div class="portada-grid">
+          <div class="columnas" data-reveal>
+            {% for par in s.hero.cuerpo %}<p>{{ par }}</p>{% endfor %}
+          </div>
+          <aside class="recuadro" data-reveal style="--d:.1s">
+            <p class="recuadro-k">{{ s.hero.recuadro_k }}</p>
+            <p class="recuadro-icono" aria-hidden="true">{{ s.hero.icono }}</p>
+            <h2>{{ s.hero.recuadro_t }}</h2>
+            <p>{{ s.hero.recuadro_d }}</p>
+            <div class="recuadro-ctas">
+              {{ p.btn_wa() }}
+              <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= LA CARTA ================= -->
+    <section class="sec carta" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">{{ s.catalogo.kicker }}</p>
+          <h2 class="sec-title" id="cat-t">{{ s.catalogo.titulo|safe }}</h2>
+          <p class="sec-intro">{{ s.catalogo.intro }}</p>
+        </header>
+        <div class="carta-grid">
+          {% for grupo in s.catalogo.grupos %}
+          <div class="carta-grupo" data-reveal style="--d:{{ loop.index0 * 0.06 }}s">
+            <h3>{{ grupo.titulo }}</h3>
+            <ul>
+              {% for it in grupo.lista %}
+              <li>
+                <p class="linea"><span class="plato">{{ it.nombre }}</span><span class="puntos" aria-hidden="true"></span><span class="precio">{{ it.precio }}</span></p>
+                {% if it.desc %}<p class="carta-desc">{{ it.desc }}</p>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="carta-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= CITA ================= -->
+    <section class="cita" aria-label="Nuestra filosofía">
+      <div class="wrap wrap-narrow" data-reveal>
+        <blockquote><p>{{ s.manifiesto.texto|safe }}</p></blockquote>
+        <p class="firma">— {{ s.manifiesto.num }}</p>
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        {{ p.sec_head(s.nosotros.kicker, s.nosotros.titulo) }}
+        <div class="tres-col">
+          {% for t, d in s.nosotros.pilares %}
+          <div data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+          {% endfor %}
+        </div>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div data-reveal><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= CARTAS DE LOS LECTORES ================= -->
+    <section class="sec lectores" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Cartas de los clientes", "Lo que se comenta <em>en la barra</em>") }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita("Dónde y cuándo", "Horario y <em>dirección</em>") }}
+    {{ p.seccion_faq() }}
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap wrap-narrow" data-reveal>
+        <p class="kicker">Última hora</p>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <p>{{ s.cta_final.texto }}</p>
+        {{ p.btn_wa() }}
+      </div>
+    </section>
+{% endblock %}

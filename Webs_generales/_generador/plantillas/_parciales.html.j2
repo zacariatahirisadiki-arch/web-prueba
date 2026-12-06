@@ -133,3 +133,48 @@
     </div>
   </footer>
 {% endmacro %}
+
+{% macro seccion_planes(clase="") %}
+{% if s.planes %}
+    <section class="sec planes-sec {{ clase }}" id="{{ s.planes.id|default('tarifas') }}" aria-labelledby="planes-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">{{ s.planes.kicker }}</p>
+          <h2 class="sec-title" id="planes-t">{{ s.planes.titulo|safe }}</h2>
+          {% if s.planes.intro %}<p class="sec-intro">{{ s.planes.intro }}</p>{% endif %}
+        </header>
+        <div class="planes">
+          {% for pl in s.planes.lista %}
+          <article class="plan{% if pl.destacado %} is-destacado{% endif %}" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+            {% if pl.destacado %}<span class="plan-tag">{{ pl.destacado }}</span>{% endif %}
+            <h3>{{ pl.nombre }}</h3>
+            <p class="plan-precio"><strong>{{ pl.precio }}</strong>{% if pl.periodo %} <span>{{ pl.periodo }}</span>{% endif %}</p>
+            <p class="plan-desc">{{ pl.desc }}</p>
+            <ul>{% for x in pl.incluye %}<li>{{ x }}</li>{% endfor %}</ul>
+            <a class="btn {% if pl.destacado %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ wa('Hola, me interesa: ' ~ pl.nombre) }}" target="_blank" rel="noopener">{{ s.planes.boton|default('Lo quiero') }}</a>
+          </article>
+          {% endfor %}
+        </div>
+        {% if s.planes.nota %}<p class="planes-nota" data-reveal>{{ s.planes.nota }}</p>{% endif %}
+      </div>
+    </section>
+{% endif %}
+{% endmacro %}
+
+{% macro seccion_pasos(clase="") %}
+{% if s.pasos %}
+    <section class="sec pasos-sec {{ clase }}" id="{{ s.pasos.id|default('como-funciona') }}" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">{{ s.pasos.kicker }}</p>
+          <h2 class="sec-title" id="pasos-t">{{ s.pasos.titulo|safe }}</h2>
+        </header>
+        <ol class="pasos">
+          {% for t, d in s.pasos.lista %}
+          <li data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><span class="paso-n">{{ loop.index }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+{% endif %}
+{% endmacro %}
