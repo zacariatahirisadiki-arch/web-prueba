@@ -16,6 +16,22 @@ Cada web trae su propio `LEEME.md`, que explica qué datos de ejemplo cambiar (n
 | 08 | Gimnasio | Neón (negro y verde lima) |
 | 09 | Fisioterapia | Ola líquida (aguamarina y menta) |
 | 10 | Clínica dental | Cristal clínico (azul cielo y menta) |
+| 11 | Óptica | Suizo-brutalista (blanco, negro y cobalto) |
+| 12 | Farmacia / parafarmacia | Ola líquida (verde farmacia) |
+| 13 | Floristería | Crema editorial (salvia y rosa) |
+| 14 | Frutería | Hoja del mercado (naranja y verde hoja) |
+| 15 | Carnicería | Oscuro (rojo buey y hueso) |
+| 16 | Pescadería | Ola marina (azul marino y coral) |
+| 17 | Tienda de ropa | Revista de moda (negro y camel) |
+| 18 | Zapatería | Cristal cálido (melocotón y coral) |
+| 19 | Ferretería | Brutalista industrial (amarillo y negro) |
+| 20 | Taller mecánico | Neón (grafito y naranja) |
+| 21 | Autoescuela | Cristal luminoso (azul cielo y amarillo) |
+| 22 | Academia / clases | Cuaderno (azul tinta y rojo, cuadrícula) |
+| 23 | Inmobiliaria | Crema editorial (piedra y oliva) |
+| 24 | Móviles / reparación | Neón tecnológico (azul noche y cian) |
+| 25 | Tintorería / lavandería | Ola de espuma (lavanda y aguamarina) |
+| 26 | Mascotas / peluquería canina | Revista alegre (girasol y chocolate) |
 
 ## Fotos
 Las webs no llevan fotos. Su diseño se apoya en la tipografía, los colores y los iconos, para que cada cliente ponga las suyas. Las fotos van en `assets/img/` en formato `.webp`.
