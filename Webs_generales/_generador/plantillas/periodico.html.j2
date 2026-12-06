@@ -108,7 +108,7 @@
     <!-- ================= CARTAS DE LOS LECTORES ================= -->
     <section class="sec lectores" id="opiniones" aria-labelledby="op-t">
       <div class="wrap">
-        {{ p.sec_head("Cartas de los clientes", "Lo que se comenta <em>en la barra</em>") }}
+        {{ p.sec_head("Cartas de los clientes", s.opiniones_titulo or "Lo que se comenta <em>en la barra</em>") }}
         {{ p.opiniones_lista() }}
       </div>
     </section>
