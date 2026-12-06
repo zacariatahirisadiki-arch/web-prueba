@@ -16,9 +16,10 @@
   --accent-ink: #97431f;
   --on-accent: #fff8ef;
   --line: rgba(42,29,20,.14);
+  --mono: ui-monospace, Menlo, monospace;
+  --sans: 'Inter', system-ui, sans-serif;
   --display: 'Fraunces', Georgia, serif;
   --body: 'Inter', system-ui, sans-serif;
-  --mono: ui-monospace, Menlo, monospace;
 }
 
 /* =============================================================
@@ -243,6 +244,29 @@ body.menu-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .estado.is-abierto::before { animation: none; }
+}
+
+/* --- Planes / tarifas (estructura común) --- */
+.planes { display: grid; gap: 1.25rem; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: 2rem; }
+.plan h3 { font-size: 1.5rem; }
+.plan-precio strong { font-family: var(--display); font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; }
+.plan-precio span { color: var(--ink-mute); font-size: .95rem; }
+.plan-desc { color: var(--ink-soft); }
+.plan ul { display: grid; gap: .5rem; flex: 1; margin-bottom: .5rem; }
+.plan li { padding-left: 1.6rem; position: relative; }
+.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink, var(--accent)); font-weight: 700; }
+.plan .btn { align-self: stretch; }
+.plan-tag { position: absolute; top: -12px; left: 2rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .8rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.planes-nota { margin-top: 1.5rem; text-align: center; font-size: .92rem; color: var(--ink-mute); }
+/* --- Pasos --- */
+.pasos { display: grid; gap: 2rem; counter-reset: paso; }
+.paso-n { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; font-weight: 700; background: var(--accent); color: var(--on-accent); margin-bottom: 1rem; }
+.pasos h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.pasos p { color: var(--ink-soft); }
+@media (min-width: 720px) {
+  .planes { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .pasos { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 }
 
 /* =============================================================

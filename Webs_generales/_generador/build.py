@@ -158,7 +158,7 @@ def construir(nombre):
     fam = dict(mono="ui-monospace, Menlo, monospace", sans=s["familias"]["body"])
     fam.update(s["familias"])
     for k, val in fam.items():
-        tokens.append(f"  --{k}: {val};")
+        tokens.append(f"  --{k.replace('_', '-')}: {val};")
     tokens.append("}")
     cabecera = (
         f"/* {s['nombre']} — {s['tipo']}\n"
