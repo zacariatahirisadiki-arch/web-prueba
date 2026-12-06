@@ -1,0 +1,119 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 07 · Brutalist Grid — rejilla con filetes, tipografía enorme, inversión al pasar, coordenadas del cursor #}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="rejilla hero-rejilla">
+        <div class="celda celda-palabra">
+          <p class="mono-k" data-hero-in>{{ s.hero.kicker }}</p>
+          <h1 class="hero-palabra" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+        </div>
+        <div class="celda celda-sub" data-hero-in>
+          <p>{{ s.hero.sub }}</p>
+        </div>
+        <div class="celda celda-cta" data-hero-in>
+          {{ p.btn_wa() }}
+          <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }} →</a>
+        </div>
+        <div class="celda celda-estado" data-hero-in>
+          <p class="mono-k">Estado</p>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+          <p class="mono-k mt">Teléfono</p>
+          <p><a class="tel-grande" href="tel:{{ c.tel_link }}">{{ c.tel_visible }}</a></p>
+        </div>
+        <div class="celda celda-icono" aria-hidden="true"><span>{{ s.hero.icono }}</span></div>
+      </div>
+    </section>
+
+    <div class="cinta marquee" aria-hidden="true" style="--marquee-t:22s">
+      <div class="marquee-track">
+        {% for _ in range(2) %}{% for m in s.marquee %}<span>{{ m }}</span><i>■</i>{% endfor %}{% endfor %}
+      </div>
+    </div>
+
+    <!-- ================= CARTA (filas que se invierten) ================= -->
+    <section class="sec carta" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">01. {{ s.catalogo.kicker }}</p>
+          <h2 class="sec-title" id="cat-t">{{ s.catalogo.titulo|safe }}</h2>
+          <p class="sec-intro">{{ s.catalogo.intro }}</p>
+        </header>
+        {% for grupo in s.catalogo.grupos %}
+        <h3 class="grupo-t" data-reveal>{{ grupo.titulo }}</h3>
+        <ul class="filas">
+          {% for it in grupo.lista %}
+          <li class="fila" data-reveal>
+            <span class="fila-n">{{ '%02d' % loop.index }}</span>
+            <span class="fila-nombre">{{ it.nombre }}{% if it.tag %} <small>{{ it.tag }}</small>{% endif %}</span>
+            <span class="fila-desc">{{ it.desc }}</span>
+            <span class="fila-precio">{{ it.precio }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+        {% if s.catalogo.nota %}<p class="nota-mono" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS (bloques numerados) ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">02. {{ s.nosotros.kicker }}</p>
+          <h2 class="sec-title" id="nos-t">{{ s.nosotros.titulo|safe }}</h2>
+        </header>
+        <div class="rejilla tres">
+          {% for t, d in s.nosotros.pilares %}
+          <div class="celda" data-reveal><p class="mono-k">0{{ loop.index }}.</p><h3>{{ t }}</h3><p>{{ d }}</p></div>
+          {% endfor %}
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</p><p class="mono-k">{{ lab }}</p></div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% if s.pasos %}
+    <section class="sec pasos-sec" id="{{ s.pasos.id|default('como-pedir') }}" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">03. {{ s.pasos.kicker }}</p>
+          <h2 class="sec-title" id="pasos-t">{{ s.pasos.titulo|safe }}</h2>
+        </header>
+        <ol class="rejilla tres pasos-r">
+          {% for t, d in s.pasos.lista %}
+          <li class="celda" data-reveal><span class="paso-n">{{ loop.index }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+    {% endif %}
+
+    {{ p.seccion_planes() }}
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">04. Opiniones</p>
+          <h2 class="sec-title" id="op-t">{{ s.opiniones_titulo|default("Dicen por ahí")|safe }}</h2>
+        </header>
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <p>{{ s.cta_final.texto }}</p>
+        {{ p.btn_wa(clase="btn btn-negro") }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita("05. Dónde", "Horario y <em>dirección</em>") }}
+    {{ p.seccion_faq("06. Dudas", "Preguntas <em>frecuentes</em>") }}
+{% endblock %}
+{% block extra %}
+  <div class="coords" data-coords aria-hidden="true"></div>
+{% endblock %}
