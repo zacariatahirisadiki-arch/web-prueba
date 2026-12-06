@@ -1,0 +1,108 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 08 · Liquid Wave — olas SVG animadas como separadores, burbujas líquidas, formas orgánicas #}
+{% macro ola(clase="", relleno="var(--bg)") %}
+    <div class="ola {{ clase }}" aria-hidden="true">
+      <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="{{ relleno }}" d="M0 60 C 240 0 480 0 720 60 S 1200 120 1440 60 S 1920 0 2160 60 S 2640 120 2880 60 V120 H0 Z"/></svg>
+      <svg viewBox="0 0 2880 120" preserveAspectRatio="none" class="ola-2"><path fill="{{ relleno }}" d="M0 80 C 360 20 720 20 1080 80 S 1440 110 1440 80 S 1800 20 2160 80 S 2520 110 2880 80 V120 H0 Z"/></svg>
+    </div>
+{% endmacro %}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-txt">
+          <p class="hero-mano" data-hero-in>{{ s.hero.mano }}</p>
+          <h1 class="hero-title" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+          <p class="hero-sub" data-hero-in>{{ s.hero.sub }}</p>
+          <div class="hero-ctas" data-hero-in>
+            {{ p.btn_wa(magnetic=True) }}
+            <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+          </div>
+          <p class="estado" data-estado data-hero-in>Consulta nuestro horario</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="blob"><span>{{ s.hero.icono }}</span></div>
+          {% for b in s.hero.burbujas %}<span class="burbuja b{{ loop.index }}">{{ b }}</span>{% endfor %}
+        </div>
+      </div>
+      {{ ola("ola-hero", "var(--bg-2)") }}
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="sec servicios" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        {{ p.sec_head(s.catalogo.kicker, s.catalogo.titulo, s.catalogo.intro, centro=True) }}
+        <div class="servicios-grid">
+          {% for it in s.catalogo.lista %}
+          <article class="servicio" data-reveal style="--d:{{ (loop.index0 % 2) * 0.08 }}s">
+            <span class="servicio-blob" aria-hidden="true">{{ it.icono }}</span>
+            <div>
+              <h3>{{ it.nombre }}</h3>
+              <p>{{ it.desc }}</p>
+              <p class="servicio-pie"><strong>{{ it.precio }}</strong>{% if it.duracion %} · {{ it.duracion }}{% endif %}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="catalogo-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= PROCESO (zona profunda) ================= -->
+    <section class="profundo" id="{{ s.pasos.id|default('como-trabajamos') }}" aria-labelledby="pasos-t">
+      {{ ola("ola-arriba", "var(--bg-deep)") }}
+      <div class="profundo-in sec"><div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">{{ s.pasos.kicker }}</p>
+          <h2 class="sec-title" id="pasos-t">{{ s.pasos.titulo|safe }}</h2>
+        </header>
+        <ol class="pasos">
+          {% for t, d in s.pasos.lista %}
+          <li data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><span class="paso-n">{{ loop.index }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+          {% endfor %}
+        </ol>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div data-reveal><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div></div>
+      {{ ola("ola-abajo", "var(--bg)") }}
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap nosotros-grid">
+        <div class="nosotros-forma" aria-hidden="true"><span>{{ s.nosotros.icono }}</span></div>
+        <div>
+          {{ p.sec_head(s.nosotros.kicker, s.nosotros.titulo) }}
+          <ul class="pilares">
+            {% for t, d in s.nosotros.pilares %}<li data-reveal><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {{ p.seccion_planes() }}
+
+    <section class="sec opiniones-sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Opiniones", s.opiniones_titulo|default("Lo que <em>nos cuentan</em>"), centro=True) }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+    {{ p.seccion_faq() }}
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <svg class="subrayado" viewBox="0 0 300 20" aria-hidden="true"><path d="M2 12 C 40 2, 70 20, 110 10 S 180 2, 220 12 S 280 18, 298 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        <p>{{ s.cta_final.texto }}</p>
+        {{ p.btn_wa(magnetic=True) }}
+      </div>
+      {{ ola("ola-pie", "var(--bg-deep)") }}
+    </section>
+{% endblock %}
