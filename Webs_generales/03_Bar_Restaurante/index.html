@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Bar y restaurante
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Restaurante"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Restaurante · Bar y restaurante en Tu Ciudad</title>
+  <meta name="description" content="Bar y restaurante con cocina de mercado: tapas, raciones, menú del día y carta de vinos. Reserva tu mesa por WhatsApp o por teléfono.">
+  <meta name="theme-color" content="#120d0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Restaurante · Bar y restaurante">
+  <meta property="og:description" content="Bar y restaurante con cocina de mercado: tapas, raciones, menú del día y carta de vinos. Reserva tu mesa por WhatsApp o por teléfono.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Tu Restaurante",
+  "description": "Bar y restaurante con cocina de mercado: tapas, raciones, menú del día y carta de vinos. Reserva tu mesa por WhatsApp o por teléfono.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "12:30",
+      "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "20:00",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "12:30",
+      "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "20:00",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "12:30",
+      "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "20:00",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "12:30",
+      "closes": "16:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "20:00",
+      "closes": "00:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "12:30",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "20:00",
+      "closes": "00:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Su",
+      "opens": "12:30",
+      "closes": "17:00"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-oscuro">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Restaurante, ir al inicio">Tu <em>Restaurante</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#carta">La carta</a><a href="#nosotros">La casa</a><a href="#opiniones">Opiniones</a><a href="#visita">Reservas</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener">Reservar</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#carta">La carta</a></li><li><a href="#nosotros">La casa</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#visita">Reservas</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar mesa</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grano" aria-hidden="true"></div>
+      <span class="hero-mono" aria-hidden="true" data-parallax="40">&amp;</span>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span class="sep">·</span><span>Cocina de mercado</span></p>
+        <h1 class="hero-title" data-hero-in>Se come bien. <em>Se está mejor.</em></h1>
+        <p class="hero-sub" data-hero-in>Tapas de siempre, platos de temporada y vinos de bodegas pequeñas. Para el aperitivo, el menú del mediodía o una cena larga.</p>
+        <div class="hero-ctas" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar mesa</span></a>
+          <a class="btn btn-ghost" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#carta" aria-label="Bajar a la carta"><span></span></a>
+    </section>
+
+    <!-- ================= PILARES (tilt) ================= -->
+    <section class="sec pilares-sec" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">La casa</p>        <h2 class="sec-title">Tres razones para <em>volver</em></h2>
+      </header>
+
+        <div class="pilares">
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.0s">
+            <span class="pilar-icono" aria-hidden="true">🍷</span>
+            <h3>Producto del día</h3>
+            <p>Compramos cada mañana en el mercado. Lo que hay en la pizarra depende de lo que llegó fresco.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.08s">
+            <span class="pilar-icono" aria-hidden="true">🔥</span>
+            <h3>Brasa y fuego lento</h3>
+            <p>Carnes a la brasa de encina, guisos de cuchara y arroces hechos al momento.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.16s">
+            <span class="pilar-icono" aria-hidden="true">🫒</span>
+            <h3>Barra y terraza</h3>
+            <p>Vermut a mediodía, cañas bien tiradas y una terraza tranquila en cuanto sale el sol.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="sec carta" id="carta" aria-labelledby="cat-t">
+      <div class="wrap">
+              <header class="sec-head centro" data-reveal>
+<p class="kicker">La carta</p>        <h2 class="sec-title">Para picar, compartir <em>o no</em></h2>
+<p class="sec-intro">Una muestra de lo que sale de la cocina. Pregunta por los platos fuera de carta.</p>      </header>
+
+        <div class="carta-grid">
+          <div class="carta-grupo" data-reveal style="--d:0.0s">
+            <h3><span>Para empezar</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Croquetas caseras <small>La favorita</small></span><span class="puntos" aria-hidden="true"></span><span class="precio">9,50 €</span></p>
+<p class="carta-desc">De jamón ibérico o de boletus. 8 unidades.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Ensaladilla de la casa</span><span class="puntos" aria-hidden="true"></span><span class="precio">8,00 €</span></p>
+<p class="carta-desc">Con ventresca y picos.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Patatas bravas</span><span class="puntos" aria-hidden="true"></span><span class="precio">6,50 €</span></p>
+<p class="carta-desc">Salsa brava propia y alioli suave.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Tabla de quesos</span><span class="puntos" aria-hidden="true"></span><span class="precio">14,00 €</span></p>
+<p class="carta-desc">Cuatro quesos de la zona con mermelada.</p>              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.06s">
+            <h3><span>Principales</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Arroz meloso del día</span><span class="puntos" aria-hidden="true"></span><span class="precio">16,00 €</span></p>
+<p class="carta-desc">Mínimo dos personas. Precio por persona.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Entrecot a la brasa</span><span class="puntos" aria-hidden="true"></span><span class="precio">22,00 €</span></p>
+<p class="carta-desc">300 g de vaca madurada, patatas y pimientos.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Pescado de lonja</span><span class="puntos" aria-hidden="true"></span><span class="precio">S/M</span></p>
+<p class="carta-desc">A la brasa o al horno, según mercado.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Carrillera al vino tinto</span><span class="puntos" aria-hidden="true"></span><span class="precio">15,50 €</span></p>
+<p class="carta-desc">Guisada a fuego lento con puré de patata.</p>              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.12s">
+            <h3><span>Postres</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Tarta de queso</span><span class="puntos" aria-hidden="true"></span><span class="precio">6,00 €</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Torrija caramelizada</span><span class="puntos" aria-hidden="true"></span><span class="precio">6,50 €</span></p>
+<p class="carta-desc">Con helado de vainilla.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Coulant de chocolate</span><span class="puntos" aria-hidden="true"></span><span class="precio">6,50 €</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.18s">
+            <h3><span>Bodega</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Vino de la casa (copa)</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,80 €</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Vermut de grifo</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,50 €</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Caña</span><span class="puntos" aria-hidden="true"></span><span class="precio">1,80 €</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Botella de tinto D.O.</span><span class="puntos" aria-hidden="true"></span><span class="precio">Desde 16 €</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+<p class="carta-nota" data-reveal>Menú del día de lunes a viernes: primero, segundo, postre, pan y bebida por 14,50 €. IVA incluido.</p>      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <div class="wrap">
+        <p class="cifras-frase" data-reveal>La cocina no tiene secretos: <em>buen producto</em>, fuego y tiempo.</p>
+        <dl class="datos">
+          <div data-reveal style="--d:0.0s"><dt><span data-count="18">18</span></dt><dd>años de cocina</dd></div>
+          <div data-reveal style="--d:0.08s"><dt><span data-count="60">60</span>+</dt><dd>referencias de vino</dd></div>
+          <div data-reveal style="--d:0.16s"><dt><span data-count="4.8">4,8</span></dt><dd>valoración media</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Lo que se cuenta <em>en la mesa</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Las croquetas son de las mejores que he probado y el servicio, de diez. Volveremos seguro.”</p></blockquote>
+            <figcaption><strong>Sergio P.</strong>Cena con amigos</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Menú del día casero y abundante. Se nota la mano en la cocina. Muy buena relación calidad-precio.”</p></blockquote>
+            <figcaption><strong>Ana L.</strong>Comida de trabajo</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Celebramos un cumpleaños de 12 personas y nos lo pusieron todo muy fácil. El entrecot, espectacular.”</p></blockquote>
+            <figcaption><strong>Familia Ortega</strong>Celebración</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= RESERVA ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">Tu mesa <em>te espera</em>.</h2>
+        <p>Reserva por WhatsApp o llámanos. Para grupos y celebraciones tenemos menús cerrados y un reservado para 20 personas.</p>
+        <div class="hero-ctas centro">
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Reservar mesa</span></a>
+          <a class="btn btn-ghost" href="tel:+34600000000">Llamar al 600 000 000</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span class="cerrado">Cerrado</span></li>
+            <li data-dia="1"><span>Martes</span><span>12:30 – 16:30 · 20:00 – 23:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>12:30 – 16:30 · 20:00 – 23:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>12:30 – 16:30 · 20:00 – 23:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>12:30 – 16:30 · 20:00 – 00:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>12:30 – 17:00 · 20:00 – 00:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span>12:30 – 17:00</span></li>
+          </ul>
+
+<p class="nota-horario">Cocina abierta hasta una hora antes del cierre. Lunes, descanso del equipo.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener">Reserva por WhatsApp</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Restaurante" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Es necesario reservar?</summary><p>Los fines de semana sí lo recomendamos. Entre semana suele haber sitio, pero así te aseguras la mesa.</p></details>
+          <details><summary>¿Tenéis menú para grupos?</summary><p>Sí, con varias opciones cerradas a partir de 8 personas. Pídenos la propuesta por WhatsApp.</p></details>
+          <details><summary>¿Hay opciones sin gluten o vegetarianas?</summary><p>Sí. Marcamos los alérgenos en la carta y adaptamos varios platos. Avísanos al reservar.</p></details>
+          <details><summary>¿Se puede pedir para llevar?</summary><p>Sí, casi toda la carta. Haz el pedido por teléfono y recógelo a la hora que te venga bien.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Restaurante</em></p>
+          <p class="pie-lema">Cocina de mercado, vinos de aquí y una barra para alargar la sobremesa.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Restaurante. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20reservar%20una%20mesa%20para%20el%20d%C3%ADa%20___%20a%20las%20___%20para%20___%20personas." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>

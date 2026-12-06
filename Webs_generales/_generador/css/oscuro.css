@@ -1,0 +1,109 @@
+/* =============================================================
+   6. Estilo «Oscuro cálido» (arquetipo 02)
+   ============================================================= */
+@property --mesh-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+:root { --radius: 999px; --radius-card: 22px; }
+.sec-title em, .hero-title em, .cta-final em, .cifras-frase em, .nav-logo em, .pie-marca em { font-style: italic; font-weight: 400; color: var(--accent-2); }
+.kicker { color: var(--accent-2); }
+.btn-ghost { color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+/* Nav */
+.nav { color: var(--ink); }
+.nav.is-scrolled, .nav.is-menu { background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.nav-cta { padding: .7rem 1.2rem; min-height: 0; font-size: .9rem; }
+
+/* Portada con mesh */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: calc(var(--nav-h) + 3rem) 0 5rem; overflow: clip; isolation: isolate; }
+.hero-mesh {
+  position: absolute; inset: -20%; z-index: -2;
+  background:
+    conic-gradient(from var(--mesh-angle) at 30% 40%, var(--accent), transparent 30%, var(--accent-2) 55%, transparent 75%, var(--accent)),
+    radial-gradient(50% 50% at 70% 60%, var(--accent), transparent 70%);
+  filter: blur(90px) saturate(1.15); opacity: .55;
+  animation: mesh 26s linear infinite;
+}
+@keyframes mesh { to { --mesh-angle: 360deg; } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, transparent 20%, var(--bg) 85%); }
+.hero-grano { position: absolute; inset: 0; z-index: -1; opacity: .09; pointer-events: none; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero-mono { position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -55%; font-family: var(--display); font-style: italic; font-size: clamp(16rem, 48vw, 38rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 16%, transparent); pointer-events: none; user-select: none; }
+.hero-in { max-width: 980px; }
+.hero-meta { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.hero-meta .estado { text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.hero-title { font-size: clamp(3rem, 9vw, 7rem); line-height: .95; font-weight: 500; margin: 1.6rem auto 0; max-width: 13ch; }
+.hero-sub { margin: 1.6rem auto 0; font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink-soft); max-width: 50ch; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.4rem; }
+.hero-scroll { position: absolute; bottom: 1.8rem; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid var(--ink-mute); border-radius: 20px; }
+.hero-scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 3px; background: var(--ink); animation: rueda 1.8s var(--ease-out) infinite; }
+@keyframes rueda { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* Pilares con tilt + halo */
+.pilares { display: grid; gap: 1.2rem; }
+.pilar { position: relative; overflow: hidden; padding: 2.2rem 2rem; border-radius: var(--radius-card); background: var(--bg-3); border: 1px solid var(--line); }
+.pilar::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; background: radial-gradient(380px circle at var(--hx, 50%) var(--hy, 50%), color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%); }
+.pilar:hover::before { opacity: 1; }
+.pilar-icono { font-size: 2.4rem; display: block; margin-bottom: 1.6rem; }
+.pilar h3 { font-size: 1.7rem; font-weight: 500; margin-bottom: .6rem; position: relative; }
+.pilar p { color: var(--ink-soft); position: relative; }
+
+/* Carta */
+.carta { background: var(--bg-2); }
+.carta-grid { display: grid; gap: 3rem; }
+.carta-grupo h3 { display: flex; align-items: center; gap: 1rem; font-size: 1.1rem; font-family: var(--body); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 1.2rem; }
+.carta-grupo h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.carta-grupo li { padding-block: .7rem; }
+.linea { display: flex; align-items: baseline; gap: .6rem; }
+.plato { font-family: var(--display); font-size: 1.3rem; }
+.plato small { font-family: var(--body); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); padding: .2rem .5rem; border-radius: 999px; vertical-align: middle; }
+.puntos { flex: 1; border-bottom: 1px dotted var(--ink-mute); transform: translateY(-5px); min-width: 1.5rem; }
+.precio { font-variant-numeric: tabular-nums; color: var(--accent-2); font-weight: 600; white-space: nowrap; }
+.carta-desc { color: var(--ink-mute); font-size: .95rem; margin-top: .2rem; padding-right: 4rem; }
+.carta-nota { margin-top: 2.5rem; text-align: center; color: var(--ink-mute); font-size: .92rem; }
+
+/* Cifras */
+.cifras { padding-block: clamp(4rem, 10vw, 7rem); border-block: 1px solid var(--line); }
+.cifras-frase { font-family: var(--display); font-size: clamp(1.8rem, 4.5vw, 3.4rem); line-height: 1.15; max-width: 24ch; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+.datos dt { font-family: var(--display); font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; color: var(--accent-2); }
+.datos dd { margin-top: .5rem; font-size: .9rem; color: var(--ink-mute); }
+
+/* Planes (si los hay) */
+.plan { border-radius: var(--radius-card); background: var(--bg-3); border: 1px solid var(--line); }
+.plan.is-destacado { border-color: var(--accent-2); }
+.plan-precio strong { color: var(--accent-2); }
+
+/* Opiniones */
+.opinion { padding: 2rem; border-radius: var(--radius-card); background: var(--bg-3); border: 1px solid var(--line); }
+.opinion blockquote { font-family: var(--display); font-size: 1.3rem; font-style: italic; line-height: 1.4; }
+.estrellas { color: var(--accent-2); }
+
+/* CTA */
+.cta-final { position: relative; overflow: clip; isolation: isolate; text-align: center; padding-block: clamp(5rem, 12vw, 9rem); }
+.cta-final .hero-mesh { opacity: .35; }
+.cta-in { max-width: 820px; }
+.cta-final h2 { font-size: clamp(2.4rem, 6.5vw, 4.8rem); font-weight: 500; }
+.cta-final p { margin: 1.2rem auto 0; color: var(--ink-soft); font-size: 1.12rem; max-width: 50ch; }
+
+/* Visita / FAQ / pie */
+.visita { background: var(--bg-2); }
+.visita-info { display: grid; gap: 2rem; align-content: start; }
+.visita .estado { margin-top: 1rem; }
+.mapa iframe { filter: grayscale(1) invert(.9) contrast(.9); }
+.faq summary { font-family: var(--display); font-weight: 500; font-size: 1.3rem; }
+.pie { border-top: 1px solid var(--line); background: var(--bg); }
+.pie-lema { margin-top: 1rem; color: var(--ink-mute); }
+
+@media (min-width: 720px) {
+  .pilares { grid-template-columns: repeat(3, 1fr); }
+  .carta-grid { grid-template-columns: repeat(2, 1fr); column-gap: 4.5rem; }
+}
+@media (max-width: 539px) {
+  .hero-ctas .btn { width: 100%; }
+  .datos { grid-template-columns: 1fr; gap: 1.6rem; }
+  .carta-desc { padding-right: 0; }
+  .hero-meta .sep { display: none; }
+  .hero-meta { flex-direction: column; gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll span { animation: none; }
+}

@@ -1,0 +1,98 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 02 · Editorial Dark Warm — mesh gradient vivo en portada + tarjetas con tilt y halo #}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grano" aria-hidden="true"></div>
+      <span class="hero-mono" aria-hidden="true" data-parallax="40">{{ s.hero.monograma }}</span>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span class="sep">·</span><span>{{ s.hero.kicker }}</span></p>
+        <h1 class="hero-title" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+        <p class="hero-sub" data-hero-in>{{ s.hero.sub }}</p>
+        <div class="hero-ctas" data-hero-in>
+          {{ p.btn_wa(magnetic=True) }}
+          <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#{{ s.catalogo.id }}" aria-label="Bajar a la carta"><span></span></a>
+    </section>
+
+    <!-- ================= PILARES (tilt) ================= -->
+    <section class="sec pilares-sec" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        {{ p.sec_head(s.nosotros.kicker, s.nosotros.titulo) }}
+        <div class="pilares">
+          {% for t, d in s.nosotros.pilares %}
+          <article class="pilar" data-tilt="7" data-reveal style="--d:{{ loop.index0 * 0.08 }}s">
+            <span class="pilar-icono" aria-hidden="true">{{ s.nosotros.iconos[loop.index0] }}</span>
+            <h3>{{ t }}</h3>
+            <p>{{ d }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="sec carta" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        {{ p.sec_head(s.catalogo.kicker, s.catalogo.titulo, s.catalogo.intro, centro=True) }}
+        <div class="carta-grid">
+          {% for grupo in s.catalogo.grupos %}
+          <div class="carta-grupo" data-reveal style="--d:{{ loop.index0 * 0.06 }}s">
+            <h3><span>{{ grupo.titulo }}</span></h3>
+            <ul>
+              {% for it in grupo.lista %}
+              <li>
+                <p class="linea"><span class="plato">{{ it.nombre }}{% if it.tag %} <small>{{ it.tag }}</small>{% endif %}</span><span class="puntos" aria-hidden="true"></span><span class="precio">{{ it.precio }}</span></p>
+                {% if it.desc %}<p class="carta-desc">{{ it.desc }}</p>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="carta-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <div class="wrap">
+        <p class="cifras-frase" data-reveal>{{ s.manifiesto.texto|safe }}</p>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    {{ p.seccion_planes() }}
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Opiniones", s.opiniones_titulo|default("Lo que se cuenta <em>en la mesa</em>")) }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    <!-- ================= RESERVA ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+        <p>{{ s.cta_final.texto }}</p>
+        <div class="hero-ctas centro">
+          {{ p.btn_wa(magnetic=True) }}
+          <a class="btn btn-ghost" href="tel:{{ c.tel_link }}">Llamar al {{ c.tel_visible }}</a>
+        </div>
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+    {{ p.seccion_faq() }}
+{% endblock %}
