@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Pizzería y comida para llevar
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Pizzería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Pizzería · Pizzería y comida para llevar en Tu Ciudad</title>
+  <meta name="description" content="Pizzería y comida para llevar: pizzas de masa madre de 48 horas, calzones, entrantes y postres. Pide por WhatsApp y recoge o recíbelo en casa.">
+  <meta name="theme-color" content="#fbf7ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Pizzería · Pizzería y comida para llevar">
+  <meta property="og:description" content="Pizzería y comida para llevar: pizzas de masa madre de 48 horas, calzones, entrantes y postres. Pide por WhatsApp y recoge o recíbelo en casa.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Tu Pizzería",
+  "description": "Pizzería y comida para llevar: pizzas de masa madre de 48 horas, calzones, entrantes y postres. Pide por WhatsApp y recoge o recíbelo en casa.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "19:30",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "19:30",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "19:30",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "19:30",
+      "closes": "23:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "13:00",
+      "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "19:30",
+      "closes": "00:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "13:00",
+      "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "19:30",
+      "closes": "00:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Su",
+      "opens": "13:00",
+      "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Su",
+      "opens": "19:30",
+      "closes": "23:30"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-brutal">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Pizzería, ir al inicio">Tu <em>Pizzería</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#carta">Carta</a><a href="#como-pedir">Cómo pedir</a><a href="#nosotros">Nosotros</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener">Pedir ya</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#carta">Carta</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir por WhatsApp</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="rejilla hero-rejilla">
+        <div class="celda celda-palabra">
+          <p class="mono-k" data-hero-in>[ Pizzería · Para llevar · A domicilio ]</p>
+          <h1 class="hero-palabra" data-hero-in>Pizza<em>.</em><br>Sin más.</h1>
+        </div>
+        <div class="celda celda-sub" data-hero-in>
+          <p>Masa fermentada 48 horas, tomate italiano y horno a 400 °C. Recoge en el local o te la llevamos a casa en 30 minutos.</p>
+        </div>
+        <div class="celda celda-cta" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir por WhatsApp</span></a>
+          <a class="btn btn-ghost" href="#carta">Ver la carta →</a>
+        </div>
+        <div class="celda celda-estado" data-hero-in>
+          <p class="mono-k">Estado</p>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+          <p class="mono-k mt">Teléfono</p>
+          <p><a class="tel-grande" href="tel:+34600000000">600 000 000</a></p>
+        </div>
+        <div class="celda celda-icono" aria-hidden="true"><span>🍕</span></div>
+      </div>
+    </section>
+
+    <div class="cinta marquee" aria-hidden="true" style="--marquee-t:22s">
+      <div class="marquee-track">
+<span>Masa de 48 h</span><i>■</i><span>Horno a 400 °C</span><i>■</i><span>Reparto en 30 min</span><i>■</i><span>Martes 2×1</span><i>■</i><span>Sin gluten bajo pedido</span><i>■</i><span>Masa de 48 h</span><i>■</i><span>Horno a 400 °C</span><i>■</i><span>Reparto en 30 min</span><i>■</i><span>Martes 2×1</span><i>■</i><span>Sin gluten bajo pedido</span><i>■</i>      </div>
+    </div>
+
+    <!-- ================= CARTA (filas que se invierten) ================= -->
+    <section class="sec carta" id="carta" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">01. Carta</p>
+          <h2 class="sec-title" id="cat-t">Lo que <em>sale</em> del horno</h2>
+          <p class="sec-intro">Pizzas de 33 cm. Todas se pueden pedir en versión mediana (26 cm) por 2 € menos.</p>
+        </header>
+        <h3 class="grupo-t" data-reveal>Pizzas clásicas</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Margarita</span>
+            <span class="fila-desc">Tomate, mozzarella fior di latte, albahaca y aceite de oliva.</span>
+            <span class="fila-precio">9,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Prosciutto</span>
+            <span class="fila-desc">Tomate, mozzarella, jamón cocido y champiñón.</span>
+            <span class="fila-precio">11,00 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Diávola <small>Pica</small></span>
+            <span class="fila-desc">Tomate, mozzarella, salami picante y guindilla.</span>
+            <span class="fila-precio">11,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Cuatro quesos</span>
+            <span class="fila-desc">Mozzarella, gorgonzola, parmesano y cabra.</span>
+            <span class="fila-precio">12,00 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">05</span>
+            <span class="fila-nombre">Barbacoa <small>Top ventas</small></span>
+            <span class="fila-desc">Salsa barbacoa, carne picada, bacon, cebolla y mozzarella.</span>
+            <span class="fila-precio">12,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">06</span>
+            <span class="fila-nombre">Vegetal</span>
+            <span class="fila-desc">Tomate, mozzarella, calabacín, berenjena, pimiento y aceitunas.</span>
+            <span class="fila-precio">11,00 €</span>
+          </li>
+        </ul>
+        <h3 class="grupo-t" data-reveal>Para acompañar</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Pan de ajo</span>
+            <span class="fila-desc">Con mozzarella gratinada y perejil.</span>
+            <span class="fila-precio">4,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Alitas de pollo</span>
+            <span class="fila-desc">8 unidades, con salsa a elegir.</span>
+            <span class="fila-precio">6,90 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Ensalada caprese</span>
+            <span class="fila-desc">Tomate, mozzarella, albahaca y pesto.</span>
+            <span class="fila-precio">7,50 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Tiramisú casero</span>
+            <span class="fila-desc">Hecho cada mañana.</span>
+            <span class="fila-precio">4,50 €</span>
+          </li>
+        </ul>
+<p class="nota-mono" data-reveal>* Masa sin gluten +2 €. Pregúntanos por los alérgenos de cada pizza.</p>      </div>
+    </section>
+
+    <!-- ================= NOSOTROS (bloques numerados) ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">02. Nosotros</p>
+          <h2 class="sec-title" id="nos-t">Pocas cosas, <em>bien hechas</em></h2>
+        </header>
+        <div class="rejilla tres">
+          <div class="celda" data-reveal><p class="mono-k">01.</p><h3>Masa lenta</h3><p>Harina italiana tipo 00 y 48 horas de fermentación en frío. Por eso es ligera y no pesa.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">02.</p><h3>Ingredientes</h3><p>Tomate San Marzano, mozzarella fior di latte y verduras del mercado.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">03.</p><h3>Rapidez</h3><p>Pedido listo en 15 minutos para recoger y en unos 30 minutos en tu casa.</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="48">48</span> h</p><p class="mono-k">de fermentación</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="400">400</span>°</p><p class="mono-k">en el horno</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="30">30</span>&#39;</p><p class="mono-k">reparto medio</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec pasos-sec" id="como-pedir" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">03. Cómo pedir</p>
+          <h2 class="sec-title" id="pasos-t">Pedir es <em>muy fácil</em></h2>
+        </header>
+        <ol class="rejilla tres pasos-r">
+          <li class="celda" data-reveal><span class="paso-n">1</span><h3>Escríbenos</h3><p>Mándanos por WhatsApp lo que quieres y si es para recoger o a domicilio.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">2</span><h3>Confirmamos</h3><p>Te respondemos con el precio total y la hora de entrega.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">3</span><h3>A comer</h3><p>Recoge en el local o espera en casa. Pagas con tarjeta o en efectivo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">04. Opiniones</p>
+          <h2 class="sec-title" id="op-t">Dicen <em>por ahí</em></h2>
+        </header>
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“La masa es brutal, finita y con el borde inflado. La diávola es mi perdición.”</p></blockquote>
+            <figcaption><strong>Andrea V.</strong>Pedido a domicilio</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Llegó caliente en 25 minutos. La mejor pizza a domicilio que hemos pedido en el barrio.”</p></blockquote>
+            <figcaption><strong>Marcos D.</strong>Viernes de peli</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Pedimos siempre para los cumpleaños de los críos. Rápidos, simpáticos y muy buen precio.”</p></blockquote>
+            <figcaption><strong>Lucía F.</strong>Cliente habitual</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <h2 id="cta-t">¿Hambre? <em>Pide ya.</em></h2>
+        <p>Escríbenos por WhatsApp. Los martes, 2×1 en pizzas medianas para recoger.</p>
+        <a class="btn btn-negro" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir por WhatsApp</span></a>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">05. Dónde</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>dirección</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>19:30 – 23:30</span></li>
+            <li data-dia="1"><span>Martes</span><span>19:30 – 23:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>19:30 – 23:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>19:30 – 23:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>13:00 – 16:00 · 19:30 – 00:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>13:00 – 16:00 · 19:30 – 00:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span>13:00 – 16:00 · 19:30 – 23:30</span></li>
+          </ul>
+
+<p class="nota-horario">Reparto a domicilio gratis a partir de 15 €. Zona de reparto: 3 km alrededor del local.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener">Pedidos para recoger y a domicilio</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Pizzería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">06. Dudas</p>
+          <h2 class="sec-title" id="faq-t">Preguntas <em>frecuentes</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Cuánto tarda el reparto?</summary><p>Entre 25 y 40 minutos según la hora y la distancia. Te damos la hora exacta al confirmar el pedido.</p></details>
+          <details><summary>¿Tenéis pizza sin gluten?</summary><p>Sí, con masa sin gluten certificada por 2 € más. Se hornea en bandeja aparte.</p></details>
+          <details><summary>¿Puedo pagar con tarjeta al repartidor?</summary><p>Sí, el repartidor lleva datáfono. También aceptamos efectivo y Bizum.</p></details>
+          <details><summary>¿Hacéis pedidos grandes para fiestas?</summary><p>Sí. Para más de 10 pizzas avísanos con unas horas de antelación y te hacemos precio.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Pizzería</em></p>
+          <p class="pie-lema">Masa de 48 horas, horno muy caliente y reparto a domicilio por todo el barrio.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Pizzería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <div class="coords" data-coords aria-hidden="true"></div>
+</body>
+</html>

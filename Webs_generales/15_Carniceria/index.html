@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Carnicería
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Carnicería"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Carnicería · Carnicería en Tu Ciudad</title>
+  <meta name="description" content="Carnicería y charcutería de barrio: ternera, cerdo, cordero y pollo de origen controlado, elaborados caseros y carne a la brasa. Encarga por WhatsApp.">
+  <meta name="theme-color" content="#141110">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Carnicería · Carnicería">
+  <meta property="og:description" content="Carnicería y charcutería de barrio: ternera, cerdo, cordero y pollo de origen controlado, elaborados caseros y carne a la brasa. Encarga por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,800;1,500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ButcherShop",
+  "name": "Tu Carnicería",
+  "description": "Carnicería y charcutería de barrio: ternera, cerdo, cordero y pollo de origen controlado, elaborados caseros y carne a la brasa. Encarga por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "08:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "17:30",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "08:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "17:30",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "08:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "17:30",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "08:30",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "17:30",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "08:30",
+      "closes": "14:30"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-oscuro">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Carnicería, ir al inicio">Tu <em>Carnicería</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#cortes">Cortes</a><a href="#nosotros">El obrador</a><a href="#lotes">Lotes</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener">Encargar</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#cortes">Cortes</a></li><li><a href="#nosotros">El obrador</a></li><li><a href="#lotes">Lotes</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-grano" aria-hidden="true"></div>
+      <span class="hero-mono" aria-hidden="true" data-parallax="40">C</span>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span class="sep">·</span><span>Carnicería · Charcutería · Elaborados</span></p>
+        <h1 class="hero-title" data-hero-in>Carne de verdad, <em>cortada a tu gusto</em>.</h1>
+        <p class="hero-sub" data-hero-in>Ternera de pasto, cerdo de granjas cercanas y elaborados que hacemos aquí cada mañana. Te aconsejamos el corte para cada receta.</p>
+        <div class="hero-ctas" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+          <a class="btn btn-ghost" href="#cortes">Ver los cortes</a>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#cortes" aria-label="Bajar a la carta"><span></span></a>
+    </section>
+
+    <!-- ================= PILARES (tilt) ================= -->
+    <section class="sec pilares-sec" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">El obrador</p>        <h2 class="sec-title">Oficio de <em>carnicero</em></h2>
+      </header>
+
+        <div class="pilares">
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.0s">
+            <span class="pilar-icono" aria-hidden="true">🔪</span>
+            <h3>Origen conocido</h3>
+            <p>Sabemos de qué granja viene cada pieza. Te lo contamos si nos preguntas.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.08s">
+            <span class="pilar-icono" aria-hidden="true">🥩</span>
+            <h3>Maduración propia</h3>
+            <p>Maduramos la ternera en cámara entre 20 y 40 días para ganar sabor y terneza.</p>
+          </article>
+          <article class="pilar" data-tilt="7" data-reveal style="--d:0.16s">
+            <span class="pilar-icono" aria-hidden="true">🌾</span>
+            <h3>Elaborado en casa</h3>
+            <p>Hamburguesas, chorizos y albóndigas que hacemos cada día con nuestra carne.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="sec carta" id="cortes" aria-labelledby="cat-t">
+      <div class="wrap">
+              <header class="sec-head centro" data-reveal>
+<p class="kicker">El mostrador</p>        <h2 class="sec-title">Cortes y <em>elaborados</em></h2>
+<p class="sec-intro">Precios orientativos por kilo. Te lo limpiamos, fileteamos o picamos al momento.</p>      </header>
+
+        <div class="carta-grid">
+          <div class="carta-grupo" data-reveal style="--d:0.0s">
+            <h3><span>Ternera</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Chuletón madurado <small>Estrella</small></span><span class="puntos" aria-hidden="true"></span><span class="precio">32 €/kg</span></p>
+<p class="carta-desc">30 días de maduración. Ideal a la brasa.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Solomillo</span><span class="puntos" aria-hidden="true"></span><span class="precio">38 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Entrecot</span><span class="puntos" aria-hidden="true"></span><span class="precio">26 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Carne picada</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €/kg</span></p>
+<p class="carta-desc">Picada en el momento, sin aditivos.</p>              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.06s">
+            <h3><span>Cerdo y cordero</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Secreto ibérico</span><span class="puntos" aria-hidden="true"></span><span class="precio">19 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Costillas de cerdo</span><span class="puntos" aria-hidden="true"></span><span class="precio">8,50 €/kg</span></p>
+<p class="carta-desc">Enteras o troceadas para guiso.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Paletilla de cordero</span><span class="puntos" aria-hidden="true"></span><span class="precio">18 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Chuletillas de lechal</span><span class="puntos" aria-hidden="true"></span><span class="precio">22 €/kg</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.12s">
+            <h3><span>Aves</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Pollo de corral</span><span class="puntos" aria-hidden="true"></span><span class="precio">6,90 €/kg</span></p>
+<p class="carta-desc">Entero o troceado al gusto.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Pechuga fileteada</span><span class="puntos" aria-hidden="true"></span><span class="precio">9,50 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Muslos de pavo</span><span class="puntos" aria-hidden="true"></span><span class="precio">7,20 €/kg</span></p>
+              </li>
+            </ul>
+          </div>
+          <div class="carta-grupo" data-reveal style="--d:0.18s">
+            <h3><span>De la casa</span></h3>
+            <ul>
+              <li>
+                <p class="linea"><span class="plato">Hamburguesa de vaca <small>Casera</small></span><span class="puntos" aria-hidden="true"></span><span class="precio">1,80 €/ud</span></p>
+<p class="carta-desc">180 g, solo carne y sal.</p>              </li>
+              <li>
+                <p class="linea"><span class="plato">Chorizo fresco</span><span class="puntos" aria-hidden="true"></span><span class="precio">11 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Albóndigas</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €/kg</span></p>
+              </li>
+              <li>
+                <p class="linea"><span class="plato">Pinchos morunos</span><span class="puntos" aria-hidden="true"></span><span class="precio">13 €/kg</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+<p class="carta-nota" data-reveal>Envasamos al vacío sin coste para que te dure más en la nevera.</p>      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <div class="wrap">
+        <p class="cifras-frase" data-reveal>Una buena comida empieza <em>en el mostrador</em>.</p>
+        <dl class="datos">
+          <div data-reveal style="--d:0.0s"><dt><span data-count="40">40</span></dt><dd>años detrás del mostrador</dd></div>
+          <div data-reveal style="--d:0.08s"><dt><span data-count="30">30</span> días</dt><dd>de maduración media</dd></div>
+          <div data-reveal style="--d:0.16s"><dt><span data-count="100">100</span> %</dt><dd>elaborados propios</dd></div>
+        </dl>
+      </div>
+    </section>
+
+        <section class="sec pasos-sec " id="encargos" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Encargos</p>
+          <h2 class="sec-title" id="pasos-t">Pide hoy, <em>recoge sin esperar</em></h2>
+        </header>
+        <ol class="pasos">
+          <li data-reveal style="--d:0.0s"><span class="paso-n">1</span><h3>Escríbenos</h3><p>Dinos qué quieres, cuánto y cómo lo vas a cocinar.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="paso-n">2</span><h3>Lo preparamos</h3><p>Lo cortamos, limpiamos y envasamos a tu gusto.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="paso-n">3</span><h3>Recoge o recibe</h3><p>Pasa a por ello sin colas o te lo llevamos a casa.</p></li>
+        </ol>
+      </div>
+    </section>
+
+        <section class="sec planes-sec " id="lotes" aria-labelledby="planes-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Lotes</p>
+          <h2 class="sec-title" id="planes-t">Lotes para <em>llenar la nevera</em></h2>
+<p class="sec-intro">Lotes preparados y envasados al vacío por raciones. Perfectos para congelar.</p>        </header>
+        <div class="planes">
+          <article class="plan" data-reveal style="--d:0.0s">
+            <h3>Lote semanal</h3>
+            <p class="plan-precio"><strong>35 €</strong></p>
+            <p class="plan-desc">Para 2 personas.</p>
+            <ul><li>Pollo troceado</li><li>Filetes de ternera</li><li>Carne picada</li><li>Hamburguesas caseras</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Lote%20semanal" target="_blank" rel="noopener">Encargar este lote</a>
+          </article>
+          <article class="plan is-destacado" data-reveal style="--d:0.08s">
+<span class="plan-tag">El más vendido</span>            <h3>Lote familiar</h3>
+            <p class="plan-precio"><strong>65 €</strong></p>
+            <p class="plan-desc">Para 4 personas, una semana.</p>
+            <ul><li>Todo lo del semanal, en más cantidad</li><li>Lomo y costillas de cerdo</li><li>Albóndigas caseras</li><li>Envasado por raciones</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Lote%20familiar" target="_blank" rel="noopener">Encargar este lote</a>
+          </article>
+          <article class="plan" data-reveal style="--d:0.16s">
+            <h3>Lote barbacoa</h3>
+            <p class="plan-precio"><strong>55 €</strong></p>
+            <p class="plan-desc">Para 6-8 personas.</p>
+            <ul><li>Chorizo y morcilla</li><li>Costillas y secreto</li><li>Pinchos morunos</li><li>Panceta</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Lote%20barbacoa" target="_blank" rel="noopener">Encargar este lote</a>
+          </article>
+        </div>
+<p class="planes-nota" data-reveal>Composición orientativa. Podemos adaptarlo a lo que necesites.</p>      </div>
+    </section>
+
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Lo que dicen <em>en la cola</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“El chuletón madurado es espectacular. Y siempre te explican cómo hacerlo en casa.”</p></blockquote>
+            <figcaption><strong>Javier M.</strong>Cliente de siempre</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Las hamburguesas caseras son las únicas que comen mis hijos. Se nota que es carne de verdad.”</p></blockquote>
+            <figcaption><strong>Lucía F.</strong>Elaborados</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Encargo el lote familiar cada dos semanas y viene todo perfecto, envasado por raciones.”</p></blockquote>
+            <figcaption><strong>Familia Ortega</strong>Lote familiar</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= RESERVA ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap cta-in" data-reveal>
+        <h2 id="cta-t">¿Qué vas a <em>cocinar</em> esta semana?</h2>
+        <p>Cuéntanos la receta y te preparamos el corte perfecto. Encarga por WhatsApp y recoge sin esperar.</p>
+        <div class="hero-ctas centro">
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Encargar por WhatsApp</span></a>
+          <a class="btn btn-ghost" href="tel:+34600000000">Llamar al 600 000 000</a>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span class="cerrado">Cerrado</span></li>
+            <li data-dia="1"><span>Martes</span><span>08:30 – 14:00 · 17:30 – 20:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>08:30 – 14:00 · 17:30 – 20:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>08:30 – 14:00 · 17:30 – 20:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>08:30 – 14:00 · 17:30 – 20:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>08:30 – 14:30</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Para Navidad y fiestas, haz tu encargo con al menos una semana de antelación.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener">Encarga y te lo dejamos cortado</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Carnicería" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Me podéis aconsejar el corte para una receta?</summary><p>Claro, es lo que más nos gusta. Dinos qué vas a cocinar y para cuántos.</p></details>
+          <details><summary>¿Envasáis al vacío?</summary><p>Sí, sin coste. Así la carne dura más en la nevera y se congela mejor.</p></details>
+          <details><summary>¿Hacéis reparto a domicilio?</summary><p>Sí, en el barrio, para pedidos a partir de 30 €.</p></details>
+          <details><summary>¿Tenéis carne para dietas especiales?</summary><p>Tenemos elaborados sin gluten y carne picada sin aditivos. Pregúntanos por cualquier alergia.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Carnicería</em></p>
+          <p class="pie-lema">Carne de confianza, cortada a tu gusto y con el consejo de toda la vida.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Carnicería. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20encargar%20para%20el%20d%C3%ADa%20___%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>

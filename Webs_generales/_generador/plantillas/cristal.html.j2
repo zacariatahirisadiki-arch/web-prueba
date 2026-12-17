@@ -1,0 +1,93 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 04 · Glassmorphism — mesh pastel animado, tarjetas de cristal, objeto flotante, botones magnéticos #}
+{% block main %}
+    <div class="fondo-mesh" aria-hidden="true"><span class="m1"></span><span class="m2"></span><span class="m3"></span></div>
+
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-txt">
+          <p class="pastilla" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span></p>
+          <h1 class="hero-title" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+          <p class="hero-sub" data-hero-in>{{ s.hero.sub }}</p>
+          <div class="hero-ctas" data-hero-in>
+            {{ p.btn_wa(magnetic=True) }}
+            <a class="btn btn-cristal" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+          </div>
+          <ul class="hero-sellos" data-hero-in>
+            {% for x in s.hero.sellos %}<li>{{ x }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="flotante"><span>{{ s.hero.icono }}</span></div>
+          <div class="cristal tarjeta-cita">
+            <p class="tc-k">{{ s.hero.tarjeta_k }}</p>
+            <p class="tc-t">{{ s.hero.tarjeta_t }}</p>
+            <ul class="huecos">{% for h in s.hero.huecos %}<li{% if loop.index == 2 %} class="on"{% endif %}>{{ h }}</li>{% endfor %}</ul>
+            <p class="tc-pie">{{ s.hero.tarjeta_pie }}</p>
+          </div>
+          <div class="cristal insignia">{{ s.hero.insignia }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="sec servicios" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        {{ p.sec_head(s.catalogo.kicker, s.catalogo.titulo, s.catalogo.intro, centro=True) }}
+        <div class="servicios-grid">
+          {% for it in s.catalogo.lista %}
+          <article class="cristal servicio" data-reveal style="--d:{{ (loop.index0 % 3) * 0.07 }}s">
+            <span class="burbuja" aria-hidden="true">{{ it.icono }}</span>
+            {% if it.tag %}<span class="serv-tag">{{ it.tag }}</span>{% endif %}
+            <h3>{{ it.nombre }}</h3>
+            <p>{{ it.desc }}</p>
+            <p class="serv-pie"><strong>{{ it.precio }}</strong>{% if it.duracion %}<span>{{ it.duracion }}</span>{% endif %}</p>
+          </article>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="catalogo-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap nosotros-grid">
+        <div>
+          {{ p.sec_head(s.nosotros.kicker, s.nosotros.titulo) }}
+          <ul class="checks" data-reveal>
+            {% for t, d in s.nosotros.pilares %}<li><strong>{{ t }}</strong><span>{{ d }}</span></li>{% endfor %}
+          </ul>
+        </div>
+        <dl class="datos">
+          {% for n, suf, lab in s.nosotros.datos %}
+          <div class="cristal" data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+
+    {{ p.seccion_pasos() }}
+    {{ p.seccion_planes() }}
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Opiniones", s.opiniones_titulo|default("Nos lo cuentan <em>así</em>"), centro=True) }}
+        {{ p.opiniones_lista(clase="opinion cristal") }}
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+    {{ p.seccion_faq() }}
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap">
+        <div class="cristal cta-caja" data-reveal>
+          <h2 id="cta-t">{{ s.cta_final.titulo|safe }}</h2>
+          <p>{{ s.cta_final.texto }}</p>
+          {{ p.btn_wa(magnetic=True) }}
+        </div>
+      </div>
+    </section>
+{% endblock %}

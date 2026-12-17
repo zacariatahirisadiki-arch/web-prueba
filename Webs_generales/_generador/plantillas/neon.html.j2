@@ -1,0 +1,87 @@
+{% extends "base.html.j2" %}
+{% import "_parciales.html.j2" as p with context %}
+{# Arquetipo 05 · Mouse-Reactive Gradient — degradado que sigue al cursor, tipografía enorme, filas desplegables, contadores #}
+{% block main %}
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-grad" data-mouse-gradient aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span>{{ s.hero.kicker }}</span></p>
+        <h1 class="hero-title" data-hero-in>{{ s.hero.titulo|safe }}</h1>
+        <div class="hero-pie" data-hero-in>
+          <p class="hero-sub">{{ s.hero.sub }}</p>
+          <div class="hero-ctas">
+            {{ p.btn_wa(magnetic=True) }}
+            <a class="btn btn-ghost" href="{{ s.hero.cta2_href }}">{{ s.hero.cta2 }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <dl class="wrap datos">
+        {% for n, suf, lab in s.nosotros.datos %}
+        <div data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><dt><span data-count="{{ n }}">{{ n|string|replace('.', ',') }}</span>{{ suf }}</dt><dd>{{ lab }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <!-- ================= MANIFIESTO ================= -->
+    <section class="sec manifiesto" id="nosotros" aria-label="{{ s.nosotros.kicker }}">
+      <div class="wrap">
+        <p class="kicker" data-reveal>{{ s.nosotros.kicker }}</p>
+        <p class="manifiesto-txt" data-reveal>{{ s.manifiesto.texto|safe }}</p>
+        <ol class="valores">
+          {% for t, d in s.nosotros.pilares %}
+          <li data-reveal style="--d:{{ loop.index0 * 0.08 }}s"><span class="val-n">0{{ loop.index }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS (filas desplegables) ================= -->
+    <section class="sec filas-sec" id="{{ s.catalogo.id }}" aria-labelledby="cat-t">
+      <div class="wrap">
+        {{ p.sec_head(s.catalogo.kicker, s.catalogo.titulo, s.catalogo.intro) }}
+        <div class="filas">
+          {% for it in s.catalogo.lista %}
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">{{ '%02d' % loop.index }}</span>
+              <span class="fila-nombre">{{ it.nombre }}</span>
+              <span class="fila-meta">{{ it.meta }}</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>{{ it.desc }}</p>
+              {% if it.precio %}<p class="fila-precio">{{ it.precio }}</p>{% endif %}
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+        {% if s.catalogo.nota %}<p class="catalogo-nota" data-reveal>{{ s.catalogo.nota }}</p>{% endif %}
+      </div>
+    </section>
+
+    {{ p.seccion_planes() }}
+    {{ p.seccion_pasos() }}
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        {{ p.sec_head("Opiniones", s.opiniones_titulo|default("Lo dicen <em>ellos</em>")) }}
+        {{ p.opiniones_lista() }}
+      </div>
+    </section>
+
+    <!-- ================= CTA GIGANTE ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <p class="kicker">{{ s.cta_final.texto }}</p>
+        <h2 id="cta-t"><a class="cta-enorme" href="{{ wa(s.cta.mensaje) }}" target="_blank" rel="noopener">{{ s.cta_final.titulo|safe }} <span aria-hidden="true">↗</span></a></h2>
+      </div>
+    </section>
+
+    {{ p.seccion_visita() }}
+    {{ p.seccion_faq() }}
+{% endblock %}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Tienda de móviles y reparación
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Tienda de Móviles"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Tienda de Móviles · Tienda de móviles y reparación en Tu Ciudad</title>
+  <meta name="description" content="Tienda de móviles y servicio técnico: cambio de pantalla y batería en el día, reparación de tablets y portátiles, móviles libres y reacondicionados, accesorios y fundas.">
+  <meta name="theme-color" content="#070b17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Tienda de Móviles · Tienda de móviles y reparación">
+  <meta property="og:description" content="Tienda de móviles y servicio técnico: cambio de pantalla y batería en el día, reparación de tablets y portátiles, móviles libres y reacondicionados, accesorios y fundas.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobilePhoneStore",
+  "name": "Tu Tienda de Móviles",
+  "description": "Tienda de móviles y servicio técnico: cambio de pantalla y batería en el día, reparación de tablets y portátiles, móviles libres y reacondicionados, accesorios y fundas.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "10:30",
+      "closes": "14:00"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-neon">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Tienda de Móviles, ir al inicio">Tu <em>Móvil</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#reparaciones">Reparaciones</a><a href="#como-funciona">Cómo funciona</a><a href="#nosotros">La tienda</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener">Presupuesto</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#reparaciones">Reparaciones</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#nosotros">La tienda</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir presupuesto</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-grad" data-mouse-gradient aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <p class="hero-meta" data-hero-in><span class="estado" data-estado>Consulta nuestro horario</span><span>Servicio técnico · Móviles · Accesorios</span></p>
+        <h1 class="hero-title" data-hero-in>¿Pantalla rota?<br><em>En 1 hora,</em><br>como nueva.</h1>
+        <div class="hero-pie" data-hero-in>
+          <p class="hero-sub">Reparamos móviles, tablets y portátiles de todas las marcas en el día, con piezas de calidad y 6 meses de garantía. Y si toca cambiar, tenemos móviles libres y reacondicionados.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir presupuesto</span></a>
+            <a class="btn btn-ghost" href="#reparaciones">Ver reparaciones</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CIFRAS ================= -->
+    <section class="cifras" aria-label="En cifras">
+      <dl class="wrap datos">
+        <div data-reveal style="--d:0.0s"><dt><span data-count="1">1</span> h</dt><dd>cambio de pantalla</dd></div>
+        <div data-reveal style="--d:0.08s"><dt><span data-count="6">6</span></dt><dd>meses de garantía</dd></div>
+        <div data-reveal style="--d:0.16s"><dt><span data-count="15">15</span>.000+</dt><dd>reparaciones</dd></div>
+        <div data-reveal style="--d:0.24s"><dt><span data-count="4.9">4,9</span></dt><dd>valoración media</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= MANIFIESTO ================= -->
+    <section class="sec manifiesto" id="nosotros" aria-label="La tienda">
+      <div class="wrap">
+        <p class="kicker" data-reveal>La tienda</p>
+        <p class="manifiesto-txt" data-reveal>Reparar es más barato, más rápido y <em>mejor para el planeta</em> que comprar uno nuevo.</p>
+        <ol class="valores">
+          <li data-reveal style="--d:0.0s"><span class="val-n">01</span><h3>Reparación en el día</h3><p>La mayoría de pantallas y baterías, en menos de una hora mientras esperas.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="val-n">02</span><h3>Diagnóstico gratis</h3><p>Si no lo podemos arreglar, no pagas nada.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="val-n">03</span><h3>Tus datos, seguros</h3><p>No necesitamos acceder a tus fotos ni a tus apps para repararlo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS (filas desplegables) ================= -->
+    <section class="sec filas-sec" id="reparaciones" aria-labelledby="cat-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Reparaciones y tienda</p>        <h2 class="sec-title">Lo arreglamos <em>todo</em></h2>
+<p class="sec-intro">Precios orientativos para los modelos más comunes. Pídenos presupuesto exacto para el tuyo.</p>      </header>
+
+        <div class="filas">
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">01</span>
+              <span class="fila-nombre">Cambio de pantalla</span>
+              <span class="fila-meta">Desde 45 min · Todas las marcas</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Pantallas de calidad original o compatible premium, con cristal templado de regalo.</p>
+<p class="fila-precio">Desde 49 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">02</span>
+              <span class="fila-nombre">Cambio de batería</span>
+              <span class="fila-meta">30 min</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>¿Tu móvil no llega a la noche? Batería nueva y autonomía como el primer día.</p>
+<p class="fila-precio">Desde 39 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">03</span>
+              <span class="fila-nombre">Conector de carga y altavoces</span>
+              <span class="fila-meta">1 h</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Limpieza o sustitución del conector, micrófono, altavoz y auricular.</p>
+<p class="fila-precio">Desde 35 €</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">04</span>
+              <span class="fila-nombre">Daños por agua</span>
+              <span class="fila-meta">24-48 h</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Limpieza por ultrasonidos y diagnóstico de placa. Trae el móvil apagado cuanto antes.</p>
+<p class="fila-precio">Diagnóstico gratis</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">05</span>
+              <span class="fila-nombre">Tablets y portátiles</span>
+              <span class="fila-meta">24-72 h</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Pantallas, teclados, baterías, limpieza y mejora de memoria o disco SSD.</p>
+<p class="fila-precio">Consultar</p>            </div>
+          </details>
+          <details class="fila" data-reveal>
+            <summary>
+              <span class="fila-n">06</span>
+              <span class="fila-nombre">Móviles libres y reacondicionados</span>
+              <span class="fila-meta">Con garantía</span>
+              <span class="fila-mas" aria-hidden="true"></span>
+            </summary>
+            <div class="fila-cuerpo">
+              <p>Móviles nuevos y reacondicionados revisados con 12 meses de garantía. Compramos tu móvil usado.</p>
+<p class="fila-precio">Desde 99 €</p>            </div>
+          </details>
+        </div>
+<p class="catalogo-nota" data-reveal>Todas las reparaciones tienen 6 meses de garantía en piezas y mano de obra.</p>      </div>
+    </section>
+
+        <section class="sec planes-sec " id="planes" aria-labelledby="planes-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Tranquilidad</p>
+          <h2 class="sec-title" id="planes-t">Protege tu <em>móvil</em></h2>
+        </header>
+        <div class="planes">
+          <article class="plan" data-reveal style="--d:0.0s">
+            <h3>Básico</h3>
+            <p class="plan-precio"><strong>15 €</strong></p>
+            <p class="plan-desc">Para empezar con buen pie.</p>
+            <ul><li>Cristal templado instalado</li><li>Funda transparente</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20B%C3%A1sico" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan is-destacado" data-reveal style="--d:0.08s">
+<span class="plan-tag">Recomendado</span>            <h3>Protección total</h3>
+            <p class="plan-precio"><strong>29 €</strong></p>
+            <p class="plan-desc">Lo que recomendamos.</p>
+            <ul><li>Cristal templado 9H</li><li>Funda antigolpes</li><li>Limpieza del conector</li><li>Revisión de batería</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Protecci%C3%B3n%20total" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="plan" data-reveal style="--d:0.16s">
+            <h3>Puesta a punto</h3>
+            <p class="plan-precio"><strong>25 €</strong></p>
+            <p class="plan-desc">Tu móvil viejo, más rápido.</p>
+            <ul><li>Copia de seguridad</li><li>Limpieza de software</li><li>Configuración de móvil nuevo</li></ul>
+            <a class="btn btn-ghost" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%3A%20Puesta%20a%20punto" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+        </div>
+<p class="planes-nota" data-reveal>Los packs se aplican en tienda. Cristal templado instalado sin burbujas.</p>      </div>
+    </section>
+
+        <section class="sec pasos-sec " id="como-funciona" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Cómo funciona</p>
+          <h2 class="sec-title" id="pasos-t">Rápido, claro <em>y con garantía</em></h2>
+        </header>
+        <ol class="pasos">
+          <li data-reveal style="--d:0.0s"><span class="paso-n">1</span><h3>Escríbenos</h3><p>Dinos marca, modelo y qué le pasa. Te damos precio en minutos.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="paso-n">2</span><h3>Tráelo</h3><p>Diagnóstico gratis y reparación mientras esperas o en el día.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="paso-n">3</span><h3>Recógelo</h3><p>Lo pruebas delante de nosotros y te llevas 6 meses de garantía.</p></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+              <header class="sec-head" data-reveal>
+<p class="kicker">Opiniones</p>        <h2 class="sec-title">Pantallas <em>salvadas</em></h2>
+      </header>
+
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Se me cayó el móvil por la mañana y a mediodía lo tenía como nuevo. Rapidísimos y buen precio.”</p></blockquote>
+            <figcaption><strong>Alejandro V.</strong>Cambio de pantalla</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Pensaba que tenía que comprar otro, pero era solo la batería. Me ahorraron un dineral.”</p></blockquote>
+            <figcaption><strong>Teresa O.</strong>Cambio de batería</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Me cayó el móvil al agua y lo recuperaron con todas las fotos. Eternamente agradecida.”</p></blockquote>
+            <figcaption><strong>Noelia S.</strong>Daños por agua</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CTA GIGANTE ================= -->
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <p class="kicker">Mándanos marca, modelo y una foto. Te decimos el precio y el tiempo de reparación en minutos.</p>
+        <h2 id="cta-t"><a class="cta-enorme" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener">¿Qué le pasa a <em>tu móvil</em>? <span aria-hidden="true">↗</span></a></h2>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">Visítanos</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>ubicación</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="1"><span>Martes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>10:30 – 14:00</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Trae tu móvil antes de las 18:00 para tenerlo reparado ese mismo día.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener">Presupuesto en minutos por WhatsApp</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Tienda de Móviles" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="sec-title" id="faq-t">Lo que nos <em>suelen preguntar</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿Perderé mis datos?</summary><p>En la mayoría de reparaciones, no. Aun así, te recomendamos hacer copia de seguridad, y si no sabes, te ayudamos.</p></details>
+          <details><summary>¿Usáis piezas originales?</summary><p>Ofrecemos piezas originales y compatibles de alta calidad. Te explicamos la diferencia de precio y prestaciones.</p></details>
+          <details><summary>¿Qué cubre la garantía?</summary><p>6 meses en la pieza y la mano de obra. No cubre nuevos golpes ni daños por agua.</p></details>
+          <details><summary>¿Compráis móviles usados?</summary><p>Sí, te hacemos una oferta en el momento o lo descontamos de tu móvil nuevo.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Móvil</em></p>
+          <p class="pie-lema">Reparación de móviles, tablets y ordenadores en el día, con garantía y presupuesto sin compromiso.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Tienda de Móviles. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20reparar%20mi%20%28marca%20y%20modelo%29%3A%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+</body>
+</html>

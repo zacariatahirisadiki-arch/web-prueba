@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ==========================================================
+       WEB GENÉRICA: Óptica
+       Datos de ejemplo que debes cambiar (usa "Buscar y reemplazar"):
+         · Nombre ............ "Tu Óptica"
+         · Teléfono .......... "600 000 000" y "+34600000000"
+         · WhatsApp .......... "34600000000"  (también en lib/manifest.js)
+         · Dirección ......... "Calle Ejemplo, 12" y "00000 Tu Ciudad"
+         · Email ............. "hola@tunegocio.es"
+         · Instagram ......... "@tunegocio"
+         · Mapa .............. "Puerta del Sol, Madrid" (en el iframe del mapa)
+       Horario: cámbialo aquí y en lib/manifest.js. Colores: styles.css, bloque :root.
+       ========================================================== -->
+  <title>Tu Óptica · Óptica en Tu Ciudad</title>
+  <meta name="description" content="Óptica y optometría: revisión de la vista gratuita, gafas graduadas, gafas de sol, lentes de contacto y progresivos. Pide cita por WhatsApp.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu Óptica · Óptica">
+  <meta property="og:description" content="Óptica y optometría: revisión de la vista gratuita, gafas graduadas, gafas de sol, lentes de contacto y progresivos. Pide cita por WhatsApp.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261206" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206">
+  <script defer src="lib/gsap.min.js?v=20261206"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261206"></script>
+  <script defer src="lib/manifest.js?v=20261206"></script>
+  <script defer src="main.js?v=20261206"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "Tu Óptica",
+  "description": "Óptica y optometría: revisión de la vista gratuita, gafas graduadas, gafas de sol, lentes de contacto y progresivos. Pide cita por WhatsApp.",
+  "telephone": "+34600000000",
+  "email": "hola@tunegocio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Ejemplo, 12",
+    "postalCode": "00000",
+    "addressLocality": "Tu Ciudad",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Mo",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Tu",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "We",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Th",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "10:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Fr",
+      "opens": "17:00",
+      "closes": "20:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sa",
+      "opens": "10:00",
+      "closes": "14:00"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="arq-brutal">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-in">
+      <a class="nav-logo" href="#inicio" aria-label="Tu Óptica, ir al inicio">Tu <em>Óptica</em></a>
+      <nav class="nav-links" aria-label="Principal">
+<a href="#servicios">Servicios</a><a href="#nosotros">La óptica</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a>      </nav>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener">Pedir cita</a>
+      <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+<li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">La óptica</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#visita">Horario</a></li>    </ul>
+    <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir revisión</span></a>
+    <p class="menu-movil-pie"><a href="tel:+34600000000">600 000 000</a> · Calle Ejemplo, 12</p>
+  </div>
+
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="rejilla hero-rejilla">
+        <div class="celda celda-palabra">
+          <p class="mono-k" data-hero-in>[ Óptica · Optometría · Contactología ]</p>
+          <h1 class="hero-palabra" data-hero-in>Ver<em>.</em><br>Bien<em>.</em></h1>
+        </div>
+        <div class="celda celda-sub" data-hero-in>
+          <p>Revisión de la vista gratuita con optometrista colegiado, más de 800 monturas y gafas listas en 48 horas. Graduamos con precisión y te asesoramos sin prisa.</p>
+        </div>
+        <div class="celda celda-cta" data-hero-in>
+          <a class="btn btn-primary" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir revisión</span></a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios →</a>
+        </div>
+        <div class="celda celda-estado" data-hero-in>
+          <p class="mono-k">Estado</p>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+          <p class="mono-k mt">Teléfono</p>
+          <p><a class="tel-grande" href="tel:+34600000000">600 000 000</a></p>
+        </div>
+        <div class="celda celda-icono" aria-hidden="true"><span>👓</span></div>
+      </div>
+    </section>
+
+    <div class="cinta marquee" aria-hidden="true" style="--marquee-t:22s">
+      <div class="marquee-track">
+<span>Revisión gratis</span><i>■</i><span>Gafas en 48 h</span><i>■</i><span>Progresivos</span><i>■</i><span>Lentes de contacto</span><i>■</i><span>Gafas de sol graduadas</span><i>■</i><span>Garantía 2 años</span><i>■</i><span>Revisión gratis</span><i>■</i><span>Gafas en 48 h</span><i>■</i><span>Progresivos</span><i>■</i><span>Lentes de contacto</span><i>■</i><span>Gafas de sol graduadas</span><i>■</i><span>Garantía 2 años</span><i>■</i>      </div>
+    </div>
+
+    <!-- ================= CARTA (filas que se invierten) ================= -->
+    <section class="sec carta" id="servicios" aria-labelledby="cat-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">01. Servicios</p>
+          <h2 class="sec-title" id="cat-t">Todo para <em>tus ojos</em></h2>
+          <p class="sec-intro">Precios orientativos. El precio final depende de la graduación y del tipo de lente.</p>
+        </header>
+        <h3 class="grupo-t" data-reveal>Gafas</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Revisión visual <small>Siempre</small></span>
+            <span class="fila-desc">Graduación completa, presión ocular y salud visual.</span>
+            <span class="fila-precio">Gratis</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Gafa monofocal</span>
+            <span class="fila-desc">Montura + lentes con antirreflejante y endurecido.</span>
+            <span class="fila-precio">Desde 89 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Gafa progresiva</span>
+            <span class="fila-desc">Visión de lejos, intermedia y cerca en una sola lente.</span>
+            <span class="fila-precio">Desde 249 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Gafas de sol graduadas</span>
+            <span class="fila-desc">Lentes polarizadas o fotocromáticas a tu medida.</span>
+            <span class="fila-precio">Desde 129 €</span>
+          </li>
+        </ul>
+        <h3 class="grupo-t" data-reveal>Contactología y más</h3>
+        <ul class="filas">
+          <li class="fila" data-reveal>
+            <span class="fila-n">01</span>
+            <span class="fila-nombre">Adaptación de lentillas</span>
+            <span class="fila-desc">Prueba, enseñanza de uso y revisión incluidas.</span>
+            <span class="fila-precio">Gratis</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">02</span>
+            <span class="fila-nombre">Lentillas mensuales</span>
+            <span class="fila-desc">Caja de 6 unidades.</span>
+            <span class="fila-precio">Desde 25 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">03</span>
+            <span class="fila-nombre">Visión infantil</span>
+            <span class="fila-desc">Revisión adaptada y monturas flexibles irrompibles.</span>
+            <span class="fila-precio">Desde 69 €</span>
+          </li>
+          <li class="fila" data-reveal>
+            <span class="fila-n">04</span>
+            <span class="fila-nombre">Ajuste y reparación</span>
+            <span class="fila-desc">Plaquetas, tornillos y ajuste de monturas.</span>
+            <span class="fila-precio">Gratis</span>
+          </li>
+        </ul>
+<p class="nota-mono" data-reveal>* Segunda gafa graduada al 50 % en monturas de la misma gama.</p>      </div>
+    </section>
+
+    <!-- ================= NOSOTROS (bloques numerados) ================= -->
+    <section class="sec nosotros" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">02. La óptica</p>
+          <h2 class="sec-title" id="nos-t">Precisión <em>sin letra pequeña</em></h2>
+        </header>
+        <div class="rejilla tres">
+          <div class="celda" data-reveal><p class="mono-k">01.</p><h3>Optometristas colegiados</h3><p>Cada revisión la hace un profesional titulado, con equipos de diagnóstico actuales.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">02.</p><h3>Taller propio</h3><p>Montamos y ajustamos las gafas aquí. Por eso tardamos solo 48 horas.</p></div>
+          <div class="celda" data-reveal><p class="mono-k">03.</p><h3>Garantía real</h3><p>Dos años de garantía y cambio de lentes gratis si no te adaptas a la graduación.</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="800">800</span>+</p><p class="mono-k">monturas en tienda</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="48">48</span> h</p><p class="mono-k">para tener tus gafas</p></div>
+          <div class="celda celda-dato" data-reveal><p class="dato"><span data-count="2">2</span> años</p><p class="mono-k">de garantía</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec pasos-sec" id="como-funciona" aria-labelledby="pasos-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">03. Cómo funciona</p>
+          <h2 class="sec-title" id="pasos-t">De la revisión <em>a tus gafas</em></h2>
+        </header>
+        <ol class="rejilla tres pasos-r">
+          <li class="celda" data-reveal><span class="paso-n">1</span><h3>Revisión</h3><p>20 minutos con el optometrista. Gratis y sin compromiso.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">2</span><h3>Elección</h3><p>Te ayudamos a elegir la montura que mejor va con tu cara y tu graduación.</p></li>
+          <li class="celda" data-reveal><span class="paso-n">3</span><h3>Entrega</h3><p>En 48 horas recoges tus gafas ajustadas a tu medida.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    
+
+    <section class="sec" id="opiniones" aria-labelledby="op-t">
+      <div class="wrap">
+        <header class="bloque-head" data-reveal>
+          <p class="mono-k">04. Opiniones</p>
+          <h2 class="sec-title" id="op-t">Clientes que <em>ven claro</em></h2>
+        </header>
+                <div class="opiniones">
+          <figure class="opinion" data-reveal style="--d:0.0s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Me hicieron una revisión muy completa y me explicaron todo. Las progresivas, perfectas desde el primer día.”</p></blockquote>
+            <figcaption><strong>Pilar G.</strong>Gafas progresivas</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.08s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Gafas en dos días y a buen precio. Además me ajustaron las viejas gratis.”</p></blockquote>
+            <figcaption><strong>Tomás R.</strong>Gafa monofocal</figcaption>
+          </figure>
+          <figure class="opinion" data-reveal style="--d:0.16s">
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote><p>“Mi hija no quería llevar gafas y le encontraron unas que le encantan. Paciencia infinita.”</p></blockquote>
+            <figcaption><strong>Carolina E.</strong>Visión infantil</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-t">
+      <div class="wrap" data-reveal>
+        <h2 id="cta-t">¿Hace cuánto <em>no te revisas?</em></h2>
+        <p>Se recomienda una revisión al año. Pide cita por WhatsApp: es gratis y en 20 minutos sales sabiendo cómo ves.</p>
+        <a class="btn btn-negro" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir revisión</span></a>
+      </div>
+    </section>
+
+        <section class="sec visita" id="visita" aria-labelledby="visita-t">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">05. Dónde</p>
+          <h2 class="sec-title" id="visita-t">Horario y <em>dirección</em></h2>
+          <p class="estado" data-estado>Consulta nuestro horario</p>
+        </header>
+        <div class="visita-grid">
+          <div class="visita-info" data-reveal>
+                      <ul class="horario">
+            <li data-dia="0"><span>Lunes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="1"><span>Martes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="2"><span>Miércoles</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="3"><span>Jueves</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="4"><span>Viernes</span><span>10:00 – 14:00 · 17:00 – 20:30</span></li>
+            <li data-dia="5"><span>Sábado</span><span>10:00 – 14:00</span></li>
+            <li data-dia="6"><span>Domingo</span><span class="cerrado">Cerrado</span></li>
+          </ul>
+
+<p class="nota-horario">Revisiones con cita previa para no hacerte esperar.</p>                      <dl class="contacto-lista">
+            <div><dt>Dirección</dt><dd>Calle Ejemplo, 12<br>00000 Tu Ciudad</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34600000000">600 000 000</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener">Pide tu revisión gratuita</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></dd></div>
+          </dl>
+
+          </div>
+          <div data-reveal style="--d:.1s">        <div class="mapa">
+          <iframe title="Mapa: cómo llegar a Tu Óptica" src="https://www.google.com/maps?q=Puerta%20del%20Sol%2C%20Madrid&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+        <section class="sec faq-sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <header class="sec-head centro" data-reveal>
+          <p class="kicker">06. Dudas</p>
+          <h2 class="sec-title" id="faq-t">Preguntas <em>frecuentes</em></h2>
+        </header>
+        <div class="faq" data-reveal>
+          <details open><summary>¿La revisión es gratis de verdad?</summary><p>Sí, sin compromiso de compra. Si no necesitas gafas, te lo diremos.</p></details>
+          <details><summary>¿Cuánto tardan las gafas?</summary><p>Las monofocales, unas 48 horas. Las progresivas o con lentes especiales, entre 5 y 7 días.</p></details>
+          <details><summary>¿Y si no me adapto a las progresivas?</summary><p>Te cambiamos las lentes sin coste durante los primeros 3 meses.</p></details>
+          <details><summary>¿Trabajáis con seguros?</summary><p>Sí, con varias aseguradoras de salud. Consúltanos la tuya.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <p class="pie-marca">Tu <em>Óptica</em></p>
+          <p class="pie-lema">Revisión visual, gafas graduadas, lentes de contacto y audiología en el centro del barrio.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <ul><li>Calle Ejemplo, 12</li><li>00000 Tu Ciudad</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:hola@tunegocio.es">hola@tunegocio.es</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram @tunegocio</a></li><li><a href="#visita">Horario</a></li></ul>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span data-anio>2026</span> Tu Óptica. Todos los derechos reservados.</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
+    <a class="wa-flotante" href="https://wa.me/34600000000?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n%20de%20la%20vista." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 16 22 26.7 16 26.7zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <div class="coords" data-coords aria-hidden="true"></div>
+</body>
+</html>
