@@ -1,0 +1,23 @@
+[
+ {"carpeta":"pasteleria-velazquez","nombre":"Pastelería Velázquez","frase":"Horno de barrio en Móstoles","direccion":"C. Pintor Velázquez, 16, posterior","cp":"28933","tel":"916 17 73 68",
+  "horario":{"lv":["8:00-14:30","17:00-20:00"],"s":["8:00-14:30"],"d":["8:00-14:30"]},"nota":"4,5","resenas":380,
+  "productos":[["Palmeritas glaseadas","dulce","palmeritas-glaseadas"],["Palmeritas de chocolate","dulce","palmeritas-chocolate"],["Pan de hogaza","pan"],["Empanadas","salado"],["Pasteles","dulce"],["Tartas por encargo","dulce"]],
+  "portada":["portada","Bandejas de palmeritas glaseadas y de chocolate"],"fachada":["fachada","Fachada en esquina con toldos naranjas y rótulo amarillo"],"visita":"Busca el rótulo amarillo",
+  "colores":{"claro":"#fbe04a","fuerte":"#1f6fc4","accion":"#b93418","oscuro":"#5a2e1a","tinta":"#2e1a10"}},
+ {"carpeta":"baezpan","nombre":"Baezpan","frase":"Panadería y pastelería en Móstoles","direccion":"C. Cartaya, 17","cp":"28938","tel":"916 13 11 14",
+  "horario":{"lv":["8:00-20:00"],"s":["8:00-15:00","17:00-20:00"],"d":["8:00-15:00","17:00-20:00"]},"nota":"4,4","resenas":263,
+  "productos":[["Pan","pan"],["Roscón","dulce"],["Panettone de chocolate","dulce"],["Buñuelos de crema","dulce"]],
+  "colores":{"claro":"#ffc9b8","fuerte":"#1d6b57","accion":"#b3261e","oscuro":"#47211b","tinta":"#2c1512"}},
+ {"carpeta":"entrehermanos","nombre":"Entrehermanos","frase":"Panadería y pastelería en Móstoles","direccion":"Av. Carlos V","cp":"28936","tel":"622 13 41 59",
+  "horario":{"lv":["7:30-19:00"],"s":["8:30-15:00"],"d":["8:30-14:30"]},"nota":"4,4","resenas":168,
+  "productos":[["Pan","pan"],["Tarta de queso","dulce"],["Tarta de manzana","dulce"],["Paninis","salado"]],
+  "colores":{"claro":"#b9e2cd","fuerte":"#8a4413","accion":"#b03a1a","oscuro":"#163f35","tinta":"#0f2a24"}},
+ {"carpeta":"pasteleria-moumer","nombre":"Pastelería Moumer","frase":"Tartas y dulces árabes en Móstoles","direccion":"C. Andrómeda, 23","cp":"28938","tel":"614 82 74 52",
+  "horario":{"lv":["8:00-15:00","16:30-20:30"],"s":["8:00-15:00","16:30-20:30"],"d":["9:00-15:00"]},"nota":"4,8","resenas":128,
+  "productos":[["Tartas personalizadas","dulce"],["Tarta de queso con pistacho","dulce"],["Tarta de queso con Lotus","dulce"],["Palmeras","dulce"],["Dulces árabes","dulce"]],
+  "colores":{"claro":"#cfe08a","fuerte":"#6b2a5b","accion":"#9a2350","oscuro":"#2f3d1a","tinta":"#1f2911"}},
+ {"carpeta":"manolospan","nombre":"ManolosPan","frase":"Panadería y pastelería en Móstoles","direccion":"Av. de la ONU, 13, local 18","cp":"28936","tel":"643 86 57 92",
+  "horario":{"lv":["8:00-21:00"],"s":["8:00-21:00"],"d":["8:00-16:00"]},"nota":"4,8","resenas":76,
+  "productos":[["Pan","pan"],["Bollería","dulce"],["Tartas","dulce"],["Productos colombianos","otros"]],
+  "colores":{"claro":"#b9dcf6","fuerte":"#a8321f","accion":"#1c4fa0","oscuro":"#1b2c4e","tinta":"#121d35"}}
+]

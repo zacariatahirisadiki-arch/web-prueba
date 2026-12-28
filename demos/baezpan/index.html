@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" style="--claro:#ffc9b8;--fuerte:#1d6b57;--accion:#b3261e;--oscuro:#47211b;--tinta:#2c1512;--letras:7">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Baezpan, panadería y pastelería en Móstoles</title>
+<meta name="description" content="Baezpan: C. Cartaya, 17, Móstoles. Llama al 916 13 11 14 o prepara tu encargo.">
+<meta name="theme-color" content="#ffc9b8">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="aviso">Propuesta de diseño, no es la web oficial</p>
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#inicio">Baezpan</a>
+  <a href="#productos">Productos</a><a href="#encargo">Encargos</a><a href="#visita">Horario y mapa</a>
+  <a class="menu-tel" href="tel:+34916131114">916 13 11 14</a>
+</nav>
+<main>
+  <header class="portada" id="inicio">
+    <div class="cartel">
+      <h1><span>Baezpan</span></h1>
+      <p>Panadería y pastelería en Móstoles</p>
+      <div class="acciones"><a class="boton boton-accion" href="tel:+34916131114">Llamar</a><a class="boton boton-linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Baezpan%2C%20C.%20Cartaya%2C%2017%2C%2028938%20M%C3%B3stoles" target="_blank" rel="noopener">Cómo llegar</a></div>
+    </div>
+  </header>
+  <section class="estado" id="estado" aria-label="Estado de la tienda" aria-live="polite"><p><strong id="estado-titulo">Horario</strong> <span id="estado-detalle">Abrimos todos los días</span></p></section>
+  <section class="productos" id="productos" aria-labelledby="t-productos">
+    <div class="productos-cabeza"><h2 id="t-productos">Del horno al mostrador</h2><div class="filtros" role="group" aria-label="Filtrar productos"><button type="button" data-filtro="todo" aria-pressed="true">Todo</button><button type="button" data-filtro="dulce" aria-pressed="false">Dulce</button><button type="button" data-filtro="pan" aria-pressed="false">Pan</button></div></div>
+    <div class="vitrina sin-fotos"><ul class="lista"><li data-tipo="pan"><span>Pan</span><a href="#encargo" data-pedir="Pan" aria-label="Encargar pan">Encargar</a></li><li data-tipo="dulce"><span>Roscón</span><a href="#encargo" data-pedir="Roscón" aria-label="Encargar roscón">Encargar</a></li><li data-tipo="dulce"><span>Panettone de chocolate</span><a href="#encargo" data-pedir="Panettone de chocolate" aria-label="Encargar panettone de chocolate">Encargar</a></li><li data-tipo="dulce"><span>Buñuelos de crema</span><a href="#encargo" data-pedir="Buñuelos de crema" aria-label="Encargar buñuelos de crema">Encargar</a></li></ul></div>
+    <p class="oculto" id="filtro-aviso" aria-live="polite"></p>
+  </section>
+  <section class="encargo" id="encargo" aria-labelledby="t-encargo">
+    <div class="encargo-intro"><h2 id="t-encargo">Prepara tu encargo</h2><p>Rellénalo aquí y tenlo a mano cuando llames. No se envía solo: se confirma por teléfono.</p></div>
+    <form class="ficha" id="ficha" novalidate>
+      <svg class="marco" id="marco" aria-hidden="true"></svg>
+      <div class="pasos">
+        <fieldset data-paso="que"><legend>¿Qué quieres?</legend><div class="opciones"><label><input type="checkbox" name="que" value="Pan"><span>Pan</span></label><label><input type="checkbox" name="que" value="Roscón"><span>Roscón</span></label><label><input type="checkbox" name="que" value="Panettone de chocolate"><span>Panettone de chocolate</span></label><label><input type="checkbox" name="que" value="Buñuelos de crema"><span>Buñuelos de crema</span></label></div></fieldset>
+        <fieldset data-paso="personas"><legend>¿Para cuántas personas?</legend><div class="contador"><button type="button" data-suma="-1" aria-label="Una persona menos">−</button><input type="number" id="personas" inputmode="numeric" min="1" max="200" placeholder="0" aria-label="Número de personas"><button type="button" data-suma="1" aria-label="Una persona más">+</button></div></fieldset>
+        <fieldset data-paso="dia"><legend>¿Qué día lo recoges?</legend><input type="date" id="dia" aria-label="Día de recogida" aria-describedby="dia-nota"><p class="nota" id="dia-nota">Abrimos todos los días.</p></fieldset>
+      </div>
+      <div class="resumen" data-paso="resumen"><h3>Tu encargo</h3><dl id="resumen"></dl>
+        <button type="button" class="boton boton-fuerte" id="copiar">Copiar encargo</button><a class="boton boton-accion" href="tel:+34916131114">Llamar para confirmarlo</a><p class="nota" id="copiado" role="status"></p></div>
+    </form>
+  </section>
+  <section class="google" aria-labelledby="t-google">
+    <h2 id="t-google"><span class="nota-grande">4,4</span> sobre 5 en Google</h2>
+    <div class="google-dato"><div class="nota-azulejos" aria-hidden="true"><i><b style="width:100%"></b></i><i><b style="width:100%"></b></i><i><b style="width:100%"></b></i><i><b style="width:100%"></b></i><i><b style="width:40%"></b></i></div><p>Con 263 reseñas</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Baezpan%2C%20C.%20Cartaya%2C%2017%2C%2028938%20M%C3%B3stoles" target="_blank" rel="noopener">Leerlas en Google</a></div>
+  </section>
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <div class="visita-texto">
+      <h2 id="t-visita">Ven a la tienda</h2>
+      <address>C. Cartaya, 17<br>28938 Móstoles</address>
+      <p><a class="telefono" href="tel:+34916131114">916 13 11 14</a></p>
+      <table><caption class="oculto">Horario de la semana</caption><tbody id="horario"><tr data-dia="1"><th scope="row">Lunes</th><td><span>8:00-20:00</span></td></tr><tr data-dia="2"><th scope="row">Martes</th><td><span>8:00-20:00</span></td></tr><tr data-dia="3"><th scope="row">Miércoles</th><td><span>8:00-20:00</span></td></tr><tr data-dia="4"><th scope="row">Jueves</th><td><span>8:00-20:00</span></td></tr><tr data-dia="5"><th scope="row">Viernes</th><td><span>8:00-20:00</span></td></tr><tr data-dia="6"><th scope="row">Sábado</th><td><span>8:00-15:00</span><span>17:00-20:00</span></td></tr><tr data-dia="0"><th scope="row">Domingo</th><td><span>8:00-15:00</span><span>17:00-20:00</span></td></tr></tbody></table>
+    </div>
+    <div class="mapa"><iframe title="Mapa de Baezpan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Baezpan%2C%20C.%20Cartaya%2C%2017%2C%2028938%20M%C3%B3stoles&amp;z=17&amp;hl=es&amp;output=embed"></iframe><a class="boton boton-claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Baezpan%2C%20C.%20Cartaya%2C%2017%2C%2028938%20M%C3%B3stoles" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </section>
+</main>
+<nav class="barra" aria-label="Acciones rápidas"><a href="tel:+34916131114">Llamar</a><a href="#encargo">Encargar</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Baezpan%2C%20C.%20Cartaya%2C%2017%2C%2028938%20M%C3%B3stoles" target="_blank" rel="noopener">Cómo llegar</a></nav>
+<dialog id="visor" aria-labelledby="visor-nombre"><img id="visor-foto" alt=""><div class="visor-pie"><p id="visor-nombre"></p><a class="boton boton-claro" id="visor-pedir" href="#encargo">Encargar</a><button type="button" class="boton boton-blanco" id="visor-cerrar">Cerrar</button></div></dialog>
+<script type="application/json" id="datos">{"nombre": "Baezpan", "horario": [[["8:00", "15:00"], ["17:00", "20:00"]], [["8:00", "20:00"]], [["8:00", "20:00"]], [["8:00", "20:00"]], [["8:00", "20:00"]], [["8:00", "20:00"]], [["8:00", "15:00"], ["17:00", "20:00"]]]}</script>
+<script src="main.js" defer></script>
+</body>
+</html>

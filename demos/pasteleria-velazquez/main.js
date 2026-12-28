@@ -5,14 +5,7 @@
 
   /* ---------- Datos ---------- */
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  const LABORABLE = [["8:00", "14:30"], ["17:00", "20:00"]];
-  const FINDE = [["8:00", "14:30"]];
-  const HORARIO = [FINDE, LABORABLE, LABORABLE, LABORABLE, LABORABLE, LABORABLE, FINDE];
-  const LUGAR = encodeURIComponent("Pastelería Velázquez, C. Pintor Velázquez, 16, 28933 Móstoles");
-
-  $$("[data-ruta]").forEach(a => { a.href = "https://www.google.com/maps/dir/?api=1&destination=" + LUGAR; });
-  $("[data-ficha]").href = "https://www.google.com/maps/search/?api=1&query=" + LUGAR;
-  $$("[data-ruta],[data-ficha]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  const { nombre: TIENDA, horario: HORARIO } = JSON.parse($("#datos").textContent);
 
   /* ---------- Abierto o cerrado, con la hora de Madrid ---------- */
   const minutos = h => { const [a, b] = h.split(":"); return a * 60 + +b; };
@@ -53,7 +46,11 @@
     const f = b.dataset.filtro;
     $$("[data-filtro]").forEach(x => x.setAttribute("aria-pressed", x === b));
     $$(".vitrina [data-tipo]").forEach(x => { x.hidden = f !== "todo" && x.dataset.tipo !== f; });
-    $(".vitrina").classList.toggle("sin-fotos", $(".fotos").hidden);
+    if ($(".fotos")) {
+      const vacia = !$(".foto:not([hidden])");
+      $(".fotos").hidden = vacia;
+      $(".vitrina").classList.toggle("sin-fotos", vacia);
+    }
     const n = $$(".foto, .lista li").filter(x => !x.closest("[hidden]")).length;
     $("#filtro-aviso").textContent = n === 1 ? "1 producto" : n + " productos";
   }));
@@ -61,7 +58,7 @@
   /* ---------- Foto en grande ---------- */
   const visor = $("#visor");
   $$(".foto").forEach(b => b.addEventListener("click", () => {
-    $("#visor-foto").src = b.dataset.foto;
+    $("#visor-foto").src = $("img", b).src;
     $("#visor-foto").alt = $("img", b).alt;
     $("#visor-nombre").textContent = b.dataset.nombre;
     $("#visor-pedir").dataset.pedir = b.dataset.nombre;
@@ -74,7 +71,6 @@
 
   /* ---------- Encargo ---------- */
   const ficha = $("#ficha"), personas = $("#personas"), dia = $("#dia"), texto = $("#texto");
-  const TARTA = "Tartas por encargo";
   const mayus = s => s[0].toUpperCase() + s.slice(1);
   const tramos = d => HORARIO[d].map(t => t.join("-")).join(" y ");
 
@@ -95,19 +91,20 @@
         if (dia.value === ahora.fecha) nota += " Es para hoy: llama cuanto antes.";
       }
     }
-    const conTarta = que.includes(TARTA);
+    const conTarta = !!$("[data-tarta]:checked");
     return { que, personas: p, fecha, nota, conTarta, texto: conTarta ? texto.value.trim() : "" };
   }
-  const nombre = v => v === TARTA ? "Tarta" : v;
   const gente = n => n === 1 ? "1 persona" : n + " personas";
   const faltan = e => [!e.que.length && "que", !e.personas && "personas", !e.fecha && "dia"].filter(Boolean);
 
   function pintarEncargo() {
     const e = leer(), falta = faltan(e);
-    texto.disabled = !e.conTarta;
-    $("#texto-nota").textContent = e.conTarta ? "Si no quieres texto, déjalo vacío." : "Elige «Tarta» arriba para escribirlo.";
+    if (texto) {
+      texto.disabled = !e.conTarta;
+      $("#texto-nota").textContent = e.conTarta ? "Si no quieres texto, déjalo vacío." : "Elige una tarta para escribirlo.";
+    }
     $("#dia-nota").textContent = e.nota;
-    const filas = [["Qué", e.que.map(nombre).join(", ")], ["Para", e.personas && gente(e.personas)], ["Día", e.fecha && mayus(e.fecha)]];
+    const filas = [["Qué", e.que.join(", ")], ["Para", e.personas && gente(e.personas)], ["Día", e.fecha && mayus(e.fecha)]];
     if (e.conTarta) filas.push(["Texto", e.texto || "Sin texto"]);
     $("#resumen").replaceChildren(...filas.map(([k, v]) => {
       const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -148,7 +145,7 @@
       $("#copiado").textContent = "Falta elegir " + falta.map(f => frases[f]).join(", ").replace(/, ([^,]*)$/, " y $1") + ".";
       return;
     }
-    const lineas = ["Encargo para Pastelería Velázquez", "Qué: " + e.que.map(nombre).join(", "), "Para: " + gente(e.personas), "Día: " + e.fecha];
+    const lineas = ["Encargo para " + TIENDA, "Qué: " + e.que.join(", "), "Para: " + gente(e.personas), "Día: " + e.fecha];
     if (e.conTarta) lineas.push("Texto de la tarta: " + (e.texto || "sin texto"));
     $("#copiado").textContent = await copiar(lineas.join("\n"))
       ? "Encargo copiado. Ahora llama para confirmarlo."
@@ -156,18 +153,22 @@
   });
 
   /* ---------- Marco de azulejos: cada paso relleno colorea su tramo ---------- */
-  const marco = $("#marco"), COLORES = ["#fbe04a", "#1f6fc4", "#ffffff"];
+  const marco = $("#marco"), css = getComputedStyle(document.documentElement), COLORES = [css.getPropertyValue("--claro"), css.getPropertyValue("--fuerte"), "#fff"];
   let hechos = {}, piezas = [];
   function montarMarco() {
     const W = ficha.clientWidth, H = ficha.clientHeight, lado = W > 560 ? 26 : 18;
     const nx = Math.round(W / lado), ny = Math.round(H / lado), w = W / nx, h = H / ny;
-    const zonas = $$("[data-paso]", ficha).map(x => ({ paso: x.dataset.paso, fin: x.offsetTop + x.offsetHeight }));
-    const pasoEn = y => (zonas.find(z => y < z.fin) || zonas[zonas.length - 1]).paso;
+    const zonas = $$("[data-paso]", ficha).map(x => ({ paso: x.dataset.paso, fin: x.getBoundingClientRect().bottom - ficha.getBoundingClientRect().top }));
+    const ancho = matchMedia("(min-width:900px)").matches, total = 2 * (nx + ny) - 4;
+    // En móvil cada tramo queda junto a su paso; en ordenador se completa dando la vuelta.
+    const vuelta = (x, y) => y === 0 ? x : x === nx - 1 ? nx - 1 + y : y === ny - 1 ? 2 * nx + ny - 3 - x : total - y;
+    const pasoEn = (x, y) => ancho ? zonas[Math.floor(vuelta(x, y) / total * zonas.length)].paso
+      : (zonas.find(z => (y + .5) * h < z.fin) || zonas[zonas.length - 1]).paso;
     piezas = [];
     const pon = (x, y, i) => {
       const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
       r.setAttribute("x", x * w); r.setAttribute("y", y * h); r.setAttribute("width", w); r.setAttribute("height", h);
-      piezas.push({ r, paso: pasoEn((y + .5) * h), color: COLORES[i % 3] });
+      piezas.push({ r, paso: pasoEn(x, y), color: COLORES[i % 3] });
     };
     for (let x = 0; x < nx; x++) { pon(x, 0, x); pon(x, ny - 1, x); }
     for (let y = 1; y < ny - 1; y++) { pon(0, y, y); pon(nx - 1, y, y); }
