@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pastelería Velázquez, horno de barrio en Móstoles</title>
+<meta name="description" content="Pastelería y panadería en C. Pintor Velázquez, 16, Móstoles. Llama al 916 17 73 68 o prepara tu encargo.">
+<meta name="theme-color" content="#fbe04a">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="img/portada.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="aviso">Propuesta de diseño, no es la web oficial</p>
+
+<main>
+  <header class="portada">
+    <img class="portada-foto" src="img/portada.webp" width="1015" height="1272" alt="Bandejas de palmeritas glaseadas y de chocolate" fetchpriority="high">
+    <div class="cartel">
+      <h1><span>Pastelería</span> <span>Velázquez</span></h1>
+      <p>Horno de barrio en Móstoles</p>
+      <div class="acciones">
+        <a class="boton boton-rojo" href="tel:+34916177368">Llamar</a>
+        <a class="boton boton-linea" data-ruta href="#visita">Cómo llegar</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="estado" id="estado" aria-label="Estado de la tienda" aria-live="polite">
+    <p><strong id="estado-titulo">Horario</strong> <span id="estado-detalle">Todos los días desde las 8:00</span></p>
+  </section>
+
+  <section class="productos" id="productos" aria-labelledby="t-productos">
+    <div class="productos-cabeza">
+      <h2 id="t-productos">Del horno al mostrador</h2>
+      <div class="filtros" role="group" aria-label="Filtrar productos">
+        <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+        <button type="button" data-filtro="dulce" aria-pressed="false">Dulce</button>
+        <button type="button" data-filtro="salado" aria-pressed="false">Salado</button>
+        <button type="button" data-filtro="pan" aria-pressed="false">Pan</button>
+      </div>
+    </div>
+    <div class="vitrina">
+      <div class="fotos" data-tipo="dulce">
+        <button type="button" class="foto" data-foto="img/palmeritas-glaseadas.webp" data-nombre="Palmeritas glaseadas">
+          <img src="img/palmeritas-glaseadas.webp" width="455" height="760" loading="lazy" alt="Palmeritas glaseadas recién colocadas en la bandeja">
+          <span>Palmeritas glaseadas</span>
+        </button>
+        <button type="button" class="foto" data-foto="img/palmeritas-chocolate.webp" data-nombre="Palmeritas de chocolate">
+          <img src="img/palmeritas-chocolate.webp" width="495" height="827" loading="lazy" alt="Palmeritas cubiertas de chocolate negro brillante">
+          <span>Palmeritas de chocolate</span>
+        </button>
+      </div>
+      <ul class="lista">
+        <li data-tipo="pan"><span>Pan de hogaza</span><a href="#encargo" data-pedir="Pan de hogaza" aria-label="Encargar pan de hogaza">Encargar</a></li>
+        <li data-tipo="salado"><span>Empanadas</span><a href="#encargo" data-pedir="Empanadas" aria-label="Encargar empanadas">Encargar</a></li>
+        <li data-tipo="dulce"><span>Pasteles</span><a href="#encargo" data-pedir="Pasteles" aria-label="Encargar pasteles">Encargar</a></li>
+        <li data-tipo="dulce"><span>Tartas por encargo</span><a href="#encargo" data-pedir="Tartas por encargo" aria-label="Encargar una tarta">Encargar</a></li>
+      </ul>
+    </div>
+    <p class="oculto" id="filtro-aviso" aria-live="polite"></p>
+  </section>
+
+  <section class="encargo" id="encargo" aria-labelledby="t-encargo">
+    <div class="encargo-intro">
+      <h2 id="t-encargo">Prepara tu encargo</h2>
+      <p>Rellénalo aquí y tenlo a mano cuando llames. No se envía solo: se confirma por teléfono.</p>
+    </div>
+    <form class="ficha" id="ficha" novalidate>
+      <svg class="marco" id="marco" aria-hidden="true"></svg>
+
+      <fieldset data-paso="que">
+        <legend>¿Qué quieres?</legend>
+        <div class="opciones">
+          <label><input type="checkbox" name="que" value="Palmeritas glaseadas"><span>Palmeritas glaseadas</span></label>
+          <label><input type="checkbox" name="que" value="Palmeritas de chocolate"><span>Palmeritas de chocolate</span></label>
+          <label><input type="checkbox" name="que" value="Pan de hogaza"><span>Pan de hogaza</span></label>
+          <label><input type="checkbox" name="que" value="Empanadas"><span>Empanadas</span></label>
+          <label><input type="checkbox" name="que" value="Pasteles"><span>Pasteles</span></label>
+          <label><input type="checkbox" name="que" value="Tartas por encargo"><span>Tarta</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-paso="personas">
+        <legend>¿Para cuántas personas?</legend>
+        <div class="contador">
+          <button type="button" data-suma="-1" aria-label="Una persona menos">−</button>
+          <input type="number" id="personas" inputmode="numeric" min="1" max="200" step="1" placeholder="0" aria-label="Número de personas">
+          <button type="button" data-suma="1" aria-label="Una persona más">+</button>
+        </div>
+      </fieldset>
+
+      <fieldset data-paso="dia">
+        <legend>¿Qué día lo recoges?</legend>
+        <input type="date" id="dia" aria-label="Día de recogida" aria-describedby="dia-nota">
+        <p class="nota" id="dia-nota">Abrimos todos los días.</p>
+      </fieldset>
+
+      <fieldset data-paso="texto">
+        <legend>Texto de la tarta</legend>
+        <input type="text" id="texto" maxlength="60" autocomplete="off" aria-label="Texto de la tarta" aria-describedby="texto-nota" disabled>
+        <p class="nota" id="texto-nota">Elige «Tarta» arriba para escribirlo.</p>
+      </fieldset>
+
+      <div class="resumen" data-paso="resumen">
+        <h3>Tu encargo</h3>
+        <dl id="resumen"></dl>
+        <button type="button" class="boton boton-azul" id="copiar">Copiar encargo</button>
+        <a class="boton boton-rojo" href="tel:+34916177368">Llamar para confirmarlo</a>
+        <p class="nota" id="copiado" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="google" aria-labelledby="t-google">
+    <h2 id="t-google"><span class="nota-grande">4,5</span> sobre 5 en Google</h2>
+    <div class="google-dato">
+      <div class="nota-azulejos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Con 380 reseñas</p>
+      <a data-ficha href="#visita">Leerlas en Google</a>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <img class="fachada" src="img/fachada.webp" width="1284" height="711" loading="lazy" alt="Fachada de la pastelería en esquina, con toldos naranjas y el rótulo amarillo de Horno, Pastelería, Panadería">
+    <div class="visita-texto">
+      <h2 id="t-visita">Busca el rótulo amarillo</h2>
+      <address>C. Pintor Velázquez, 16, posterior<br>28933 Móstoles</address>
+      <p><a class="telefono" href="tel:+34916177368">916 17 73 68</a></p>
+      <table>
+        <caption class="oculto">Horario de la semana</caption>
+        <tbody id="horario">
+          <tr data-dia="1"><th scope="row">Lunes</th><td>8:00-14:30 <span>17:00-20:00</span></td></tr>
+          <tr data-dia="2"><th scope="row">Martes</th><td>8:00-14:30 <span>17:00-20:00</span></td></tr>
+          <tr data-dia="3"><th scope="row">Miércoles</th><td>8:00-14:30 <span>17:00-20:00</span></td></tr>
+          <tr data-dia="4"><th scope="row">Jueves</th><td>8:00-14:30 <span>17:00-20:00</span></td></tr>
+          <tr data-dia="5"><th scope="row">Viernes</th><td>8:00-14:30 <span>17:00-20:00</span></td></tr>
+          <tr data-dia="6"><th scope="row">Sábado</th><td>8:00-14:30</td></tr>
+          <tr data-dia="0"><th scope="row">Domingo</th><td>8:00-14:30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mapa">
+      <iframe title="Mapa de Pastelería Velázquez en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pasteler%C3%ADa%20Vel%C3%A1zquez%2C%20C.%20Pintor%20Vel%C3%A1zquez%2C%2016%2C%2028933%20M%C3%B3stoles&amp;z=17&amp;hl=es&amp;output=embed"></iframe>
+      <a class="boton boton-amarillo" data-ruta href="#visita">Cómo llegar</a>
+    </div>
+  </section>
+</main>
+
+<nav class="barra" aria-label="Acciones rápidas">
+  <a href="tel:+34916177368">Llamar</a>
+  <a href="#encargo">Encargar</a>
+  <a data-ruta href="#visita">Cómo llegar</a>
+</nav>
+
+<dialog id="visor" aria-labelledby="visor-nombre">
+  <img id="visor-foto" alt="">
+  <div class="visor-pie">
+    <p id="visor-nombre"></p>
+    <a class="boton boton-amarillo" id="visor-pedir" href="#encargo">Encargar</a>
+    <button type="button" class="boton boton-blanco" id="visor-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<script src="main.js" defer></script>
+</body>
+</html>
