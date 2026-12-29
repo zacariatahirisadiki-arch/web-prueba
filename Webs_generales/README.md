@@ -32,6 +32,7 @@ Cada web trae su propio `LEEME.md`, que explica qué datos de ejemplo cambiar (n
 | 24 | Móviles / reparación | Neón tecnológico (azul noche y cian) |
 | 25 | Tintorería / lavandería | Ola de espuma (lavanda y aguamarina) |
 | 26 | Mascotas / peluquería canina | Revista alegre (girasol y chocolate) |
+| 27 | Ferretería (segunda opción) | Mueble de cajones con piezas en 3D (verde taller y naranja) |
 
 ## Fotos
 Las webs no llevan fotos. Su diseño se apoya en la tipografía, los colores y los iconos, para que cada cliente ponga las suyas. Las fotos van en `assets/img/` en formato `.webp`.
